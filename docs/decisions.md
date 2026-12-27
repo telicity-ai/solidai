@@ -115,7 +115,7 @@
 - 실제 모델과 연결한 동작. 지금까지는 가짜 모델 응답으로 시험했다.
 - TanStack에서 **하위 에이전트 안의** 승인에 답하기. 최상위 승인만 확인했다.
 - TanStack에서 승인 답을 보내다 네트워크가 끊긴 뒤의 복구.
-- 서버 렌더링과 hydration. 어댑터와 마크다운 모두 브라우저 환경(jsdom)에서만 돌렸다.
+- 어댑터의 서버 렌더링과 hydration. 마크다운은 별도 서버 빌드와 Chromium에서 확인했다([시험](../packages/markdown/test/ssr.test.mjs)).
 - Button과 Collapsible 이외의 Kobalte 컴포넌트.
 - `@solidual/theme`이 설치된 실제 화면.
 
