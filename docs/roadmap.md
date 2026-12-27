@@ -45,7 +45,7 @@ flowchart LR
 | WP6 primitives | `packages/primitives` | WP0 | 완료 (2026-12-28) |
 | WP7a Trace 계열 | `registry/agent/{state-icon,trace,reasoning,tool,terminal,subagent}.tsx`, `registry/lib/stick-to-bottom.ts` | WP1, 2 | 완료 (2026-12-28) |
 | WP7b 대화 | `registry/agent/{message-scroller,message,stream-text,marker,prompt-input}.tsx` | WP2, 5, 6 | 완료 (2026-12-28) |
-| WP7c 사람의 차례 | `registry/agent/{approval,question,context-meter}.tsx` | WP6, 7a | 시작 전 |
+| WP7c 사람의 차례 | `registry/agent/{approval,question,context-meter}.tsx` | WP6, 7a | 완료 (2026-12-28) |
 | WP8 사이트와 레지스트리 | `apps/www` | WP2 | 완료 (2026-12-28) |
 | WP9 P1 마무리 | 고치는 곳은 각 담당에게 맡긴다 | WP3, 4, 7, 8 | 시작 전 |
 | WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 시작 전 |
