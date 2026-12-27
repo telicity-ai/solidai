@@ -220,7 +220,7 @@ interface ApprovalProps {
 
 답할 때 쓰는 id는 `step.request.id`다. `step.id`는 도구 호출의 id라서 아무 일도 일어나지 않는다.
 
-- **실행될 것을 그대로 보여준다.** 명령을 줄이거나 바꿔 쓰지 않는다. 길면 스크롤한다. 잘린 명령을 승인하게 하면 안 된다.
+- **실행될 것을 그대로 보여준다.** 명령을 줄이거나 바꿔 쓰지 않는다. 길면 줄을 감아 전부 보인다. 제어 문자나 방향 제어 문자, 폭 없는 문자, 앞뒤 공백이 있으면 원문과 함께 JSON 이스케이프 표기도 보인다.
 - Deny는 outline, Approve는 primary. 순서는 Deny, Approve. 빨강을 쓰지 않는다.
 - `waiting`일 때만 주황 테두리가 있다. 답하는 순간 사라진다.
 - 누르면 두 버튼을 바로 비활성으로 만들고 `state`가 바뀔 때까지 기다린다. 두 번 답할 수 없다. **시간이 지났다고 다시 열지 않는다.** 느린 서버에 승인과 거절이 모두 갈 수 있다. `onRespond`가 돌려준 Promise가 실패했을 때만 다시 누를 수 있게 하고 "Could not send. Try again"을 보인다.
@@ -228,7 +228,7 @@ interface ApprovalProps {
 - "Nothing was changed"는 거절한 경우에만 쓴다. 실행하다 멈춘 경우에는 사실이 아닐 수 있다.
 - `queued`면 "Approved. Waiting for the other requests"를 보인다.
 - 자동으로 승인된 요청(`request.automatic`)은 "Approved automatically"로 적는다. "You approved"라고 쓰지 않는다.
-- 포커스를 옮기지 않고 `role="status"`로 질문을 한 번 알린다. **Enter나 단축키 하나로 승인되는 전역 글쇠를 넣지 않는다.** 입력 중 실수로 승인하는 일을 막는다.
+- 처음에는 포커스를 옮기지 않고 `role="status"`로 질문을 한 번 알린다. 포커스가 있는 버튼으로 답하면 카드에 포커스를 둔다. **Enter나 단축키 하나로 승인되는 전역 글쇠를 넣지 않는다.** 입력 중 실수로 승인하는 일을 막는다.
 
 ### Question · `question` · S E A
 Asks when it needs a choice
@@ -245,7 +245,7 @@ interface QuestionProps {
 
 `@solidual/primitives/questionnaire`를 쓴다. 질문이 하나이고 하나만 고르며 직접 입력이 없으면 **누르는 즉시 제출한다.** 그 밖에는 Next와 Submit이 나온다. 고른 답은 바탕이 ink로 바뀌고 나머지는 50%로 흐려진다. 답한 뒤에도 무엇을 골랐는지 남는다. `allowOther`면 "Something else" 입력이 붙는다. 여기에는 이름표가 있어야 한다.
 
-즉시 제출은 마우스와 Enter에만 적용한다. 진짜 radio는 화살표로 움직이기만 해도 선택되므로, 화살표로 바뀐 것을 제출하면 안 된다.
+즉시 제출은 클릭(보조 기술 포함), Enter와 글자 단축키에 적용한다. 진짜 radio는 화살표로 움직이기만 해도 선택되므로, 화살표로 바뀐 것을 제출하면 안 된다.
 
 ## Insight
 
@@ -256,7 +256,7 @@ What fills the context window
 interface ContextMeterProps { usage: ContextUsage; compact?: boolean }
 ```
 
-"124k of 200k"와 8px 막대. 구간은 ink와 회색으로만 나눈다. `role="meter"`, 값은 글로도 읽힌다("124k of 200k tokens used"). 90%를 넘으면 숫자 옆에 "Almost full"을 적는다. 주황을 쓰지 않는다. 사람이 답할 일이 아니다. `limit`을 넘거나 0이어도 깨지지 않는다. `compact`는 Prompt Input 옆에 두는 작은 원이고, 눌러서 자세히 본다(P2의 Popover가 생긴 뒤).
+"124k of 200k"와 8px 막대. 구간은 ink와 회색으로만 나눈다. `role="meter"`, 값은 글로도 읽힌다("124k of 200k tokens used"). 90%를 넘으면 숫자 옆에 "Almost full"을 적는다. 주황을 쓰지 않는다. 사람이 답할 일이 아니다. `limit`을 넘거나 0이어도 깨지지 않는다. `compact`는 Prompt Input 옆에 두는 작은 원이다. P2의 Popover가 생기기 전까지는 읽기 전용이다. 사용량은 구간 합계가 기본이며, 별도 집계가 있으면 `usage.used`를 우선한다.
 
 ---
 

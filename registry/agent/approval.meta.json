@@ -1,0 +1,20 @@
+{
+  "name": "approval",
+  "type": "registry:component",
+  "description": "Asks before it acts",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/button",
+    "@solidual/state-icon",
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/approval.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/approval.tsx"
+    }
+  ]
+}
