@@ -131,11 +131,15 @@ AI SDK와 TanStack AI 각각으로, 실제 모델로 한 번씩 확인한다. AP
 
 ## WP10에서 WP12
 
-[components.md](components.md)의 P2, P3, 블록. P1을 만들며 배운 것으로 명세를 먼저 고친 뒤 시작한다. WP10은 다음 셋으로 나눌 수 있다.
+[components.md](components.md)의 P2, P3, 블록. P1을 만들며 배운 것으로 명세를 먼저 고친 뒤 시작한다. WP10은 다음 셋으로 나눠 동시에 한다.
 
-- 10a: Sources, Attachment, Suggestion, Model Selector와 남은 부품
-- 10b: Diff, Test Results, Plan, Plan Review, Queue, Checkpoint, Autonomy
-- 10c: Agent Inbox, Run Card, Agent Tree, File Tree
+| 묶음 | 소유 파일 |
+|---|---|
+| 10a 입력과 부품 | `registry/agent/{sources,attachment,suggestion,model-selector}`, Prompt Input에 넣는 `PromptInputAttach`, `registry/ui/{select,popover,dropdown-menu,command,combobox,dialog,sheet,tabs,switch,resizable,toast}` |
+| 10b 변경과 계획 | `registry/agent/{diff,test-results,plan,plan-review,queue,checkpoint,autonomy}`, `registry/lib/{patch,reorder}`, `registry/ui/segmented-control` |
+| 10c 여러 에이전트 | `registry/agent/{agent-inbox,run-card,agent-tree,file-tree}`, `registry/lib/tree` |
+
+각자 자기 파일과 시험만 고친다. 상태 표는 리뷰하는 쪽이 고친다.
 
 ---
 
