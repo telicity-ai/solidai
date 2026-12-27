@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>solidual interface mockup</title>
+<meta name="claude:search" content="Clickable site mockup for solidual, an agent UI component library for Solid 2. The home page runs one sample agent task across a wall of live components and waits for the visitor to approve it. Also has a component gallery, component pages, four full-screen blocks and a getting started page. Neutral shadcn-style look, light and dark.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c0c0e);--wall:light-dark(#f5f5f6,#121215);--card:light-dark(#fff,#19191d);--fill:light-dark(#f3f3f5,#242429);--fill2:light-dark(#e9e9ec,#2e2e34);
+--fg:light-dark(#111114,#f2f2f4);--mut:light-dark(#62626b,#a2a2ac);--ring:light-dark(rgb(17 17 20/.09),rgb(255 255 255/.1));
+--wait:light-dark(#c2410c,#ff9a5c);--waitbg:light-dark(#fff3ea,#33211a);--bad:light-dark(#c01c28,#ff8088);--badbg:light-dark(#fdeeef,#351c20);--add:light-dark(#0a6640,#7fd6ab);--addbg:light-dark(#e9f7ef,#16291f);
+--sh:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.04),transparent),0 6px 16px -8px light-dark(rgb(17 17 20/.1),transparent);
+--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);
+--sans:Geist,system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,pre,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(36px,4.6vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.12;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}.w{max-width:1240px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left))}
+.lede{color:var(--mut);font-size:18px;line-height:1.5;text-wrap:pretty}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 1px 0 var(--ring)}
+header .w{display:flex;align-items:center;gap:4px;height:60px}
+.logo{font-weight:600;font-size:18px;letter-spacing:-.04em;margin-right:16px;padding:8px 0}
+nav a{font-size:15px;color:var(--mut);padding:10px 12px;border-radius:10px;transition:color 150ms ease}nav a[aria-current]{color:var(--fg)}
+.find{margin-left:auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 12px;border-radius:18px;background:var(--fill);color:var(--mut);font-size:14px}
+.find kbd{margin-left:28px}kbd{font:500 12px/20px var(--sans);padding:0 6px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--ring);color:var(--mut)}
+/* primitives */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border-radius:16px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--fg);color:var(--bg);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease;position:relative}
+.btn:active,.ib:active,.opt:active{transform:scale(.97)}
+.btn::after,.ib::after{content:"";position:absolute;inset:-6px -2px}
+.btn.o{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.05),transparent)}.btn.s{background:var(--fill)}.btn.s,.btn.g{color:var(--fg)}.btn.g{background:none}
+.btn.lg{height:40px;border-radius:20px;padding:0 18px;font-size:15px}.btn:disabled{opacity:.4;cursor:default;transform:none}
+.ib{width:32px;height:32px;border-radius:16px;display:grid;place-items:center;flex:none;position:relative;background:var(--fill);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ib.k{background:var(--fg);color:var(--bg)}.ib.g{background:none;color:var(--mut)}.ib:disabled{opacity:.35;cursor:default}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px}
+.ui{font-size:14px;line-height:20px}.row{display:flex;align-items:center;gap:8px}.e{margin-left:auto}.col{display:grid;gap:12px}
+.t{font-weight:500}.code{font:13px/20px var(--mono);background:var(--fill);border-radius:10px;padding:9px 12px;overflow-wrap:anywhere}
+.bub{background:var(--fill);border-radius:18px;padding:8px 14px;width:fit-content;max-width:85%;margin-left:auto}
+.bdg{font-size:12px;line-height:20px;font-weight:500;padding:0 8px;border-radius:10px;background:var(--fill);color:var(--mut);white-space:nowrap}.bdg.wait{background:var(--waitbg);color:var(--wait)}.bdg.fail{background:var(--badbg);color:var(--bad)}
+.av{width:20px;height:20px;border-radius:7px;background:var(--fill2);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+/* trace */
+.tr{display:grid;gap:10px}.tl{display:flex;align-items:center;gap:8px;min-height:20px;color:var(--mut);max-width:100%}
+.tl b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl small{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .i{transition:color 200ms ease}.tl.queued{color:light-dark(#6a6a74,#92929c)}.tl.waiting{color:var(--fg)}.tl.waiting .i{color:var(--wait)}.tl.failed{color:var(--bad)}
+.tl.running .i{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.tl.running b{background:linear-gradient(90deg,var(--sb,var(--mut)) 35%,var(--sl,var(--fg)) 50%,var(--sb,var(--mut)) 65%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.8s linear infinite}@keyframes shim{to{background-position:-50% 0}}
+.sess .tl.failed .i,.ag .tl.failed .i{color:var(--bad)}
+.wall .seg,.pv .seg,.stage .seg{background:var(--fill2)}.pv .bub,.stage .bub{background:var(--card);box-shadow:0 0 0 1px var(--ring)}
+.sess,.ag{--sb:var(--fg);--sl:light-dark(#a0a0aa,#7c7c86)}
+.nest{margin-left:7.5px;padding-left:16.5px;border-left:1px solid var(--ring)}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px;border-radius:11px;background:var(--fill);text-align:left;transition:transform 160ms var(--out),background-color 150ms ease}
+.opt[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.meter{height:8px;border-radius:4px;background:var(--fill2);overflow:hidden;display:flex;gap:2px}.meter i{height:100%;flex:none}
+.term{font:13px/20px var(--mono);white-space:pre;overflow-x:auto}#term{min-height:160px}.term span{display:block}.term .bad{color:var(--bad)}
+.df{font:13px/22px var(--mono);white-space:pre;overflow-x:auto;margin-inline:-16px}.df div{padding:0 16px;width:max-content;min-width:100%}.df .a{background:var(--addbg);color:var(--add)}.df .d{background:var(--badbg);color:var(--bad)}
+.pi textarea,.pi .ph{display:block;width:100%;border:0;outline:0;resize:none;background:none;height:44px;font-size:14px;line-height:20px;padding:0}.pi textarea::placeholder,.pi .ph{color:var(--mut)}.pi:focus-within{box-shadow:0 0 0 1px var(--fg),0 0 0 4px var(--ring)}
+@media(pointer:coarse){.pi textarea{font-size:16px}}
+.seg{display:inline-flex;background:var(--fill);border-radius:18px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg>*{height:30px;line-height:30px;padding:0 13px;border-radius:15px;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap;flex:none;transition:color 150ms ease}.seg>[aria-pressed=true],.seg>.on{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.06),transparent)}
+.swap{display:grid}.swap>*{grid-area:1/1;transition:opacity 200ms var(--out),transform 200ms var(--out),filter 200ms var(--out),visibility 200ms}.swap>[data-off]{opacity:0;visibility:hidden;transform:scale(.98);filter:blur(2px)}
+.in{transition:opacity 300ms var(--out),transform 300ms var(--out)}@starting-style{.in{opacity:0;transform:translateY(4px)}}
+/* home */
+.hero{text-align:center;padding-block:clamp(48px,6vw,72px) clamp(36px,4vw,48px)}.hero .lede{margin:16px 0 24px}.hero .row{justify-content:center}
+.wall{background:var(--wall);padding-block:32px 36px}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cols>div{display:flex;flex-direction:column;gap:20px}.cols>div>:last-child,#chat{flex:1 0 auto}#ques{flex:none!important}
+.cols>.wallfoot{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-height:32px;font-size:14px;color:var(--mut)}.cols>.wallfoot>:last-child{flex:none}
+#appr{transition:box-shadow 250ms ease}#appr.live,.card.live{box-shadow:0 0 0 1.5px var(--wait),0 8px 20px -10px light-dark(rgb(194 65 12/.35),transparent)}
+section.p{padding-block:clamp(72px,9vw,120px)}
+.big>div{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--ring)}.big>div:first-child{border:0;padding-top:4px}
+.big .tl{gap:14px;font-size:clamp(21px,2.3vw,28px);line-height:36px;letter-spacing:-.03em;color:var(--fg)}.big .tl.queued,.big .tl.stopped{color:var(--mut)}.big .tl.failed{color:var(--bad)}.big .tl b{font-weight:500}.big .i{width:24px;height:24px}.big small{font-size:16px;letter-spacing:-.01em;color:var(--mut)}.big code{font:13px/20px var(--mono);color:var(--mut);margin-left:auto}.big .running b{background:none;color:inherit;animation:none}
+.split{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-bottom:28px}
+.app{container-type:inline-size;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+.names{display:grid}.names li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-top:1px solid var(--ring)}.names p{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:20px;letter-spacing:-.02em;font-weight:500}.names p a{padding:3px 0;color:var(--mut);transition:color 150ms ease}.names h3{line-height:36px}
+.cb{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}.cb .hd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;font:13px/20px var(--mono);color:var(--mut);box-shadow:0 1px 0 var(--ring)}.cb pre{padding:18px;font:13px/22px var(--mono);overflow-x:auto}.cb i,.cb u{font-style:normal;text-decoration:none;color:var(--mut)}.cb .ib{background:none;color:var(--mut)}
+.inst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,88px);align-items:center}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:22px;padding:6px 6px 6px 18px;font:14px/20px var(--mono);width:fit-content;max-width:100%}.cmd code{font:inherit;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.cmd .ib{background:none}
+footer{border-top:1px solid var(--ring);padding-block:28px;font-size:14px;color:var(--mut)}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap}footer .e{margin-left:auto}
+/* pages */
+main{min-height:100dvh}.view{display:none}.view.on{display:block}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;max-width:1240px;margin:auto;padding:40px 24px 96px}
+.side{font-size:14px;display:grid;gap:22px;align-content:start;position:sticky;top:84px;max-height:calc(100dvh - 84px);padding-bottom:48px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--fill2) transparent;-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent);mask:linear-gradient(#000 calc(100% - 56px),transparent)}.side p{font-weight:500;padding:0 10px 4px}.side a{display:block;padding:5px 10px;border-radius:9px;color:var(--mut);transition:color 150ms ease}.side a[aria-current]{background:var(--fill);color:var(--fg)}
+.shell h1{font-size:36px;letter-spacing:-.035em}.shell h2{font-size:22px;letter-spacing:-.025em;margin:44px 0 14px}.shell .lede{margin-top:10px;font-size:17px;max-width:62ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px 20px}
+.gi{position:relative}.gi .pv{background:var(--wall);border-radius:20px;height:224px;padding:16px;display:grid;align-content:center;overflow:hidden;transition:background-color 150ms ease}.gi .pv>div{width:100%}.pv .btn{padding:0 11px}.pv .code{font-size:12px;padding-inline:11px}.pv .mut{white-space:nowrap}.pv .nest.mut,.pv p.mut{white-space:normal}.gi a{display:block;padding:12px 4px 0;font-size:15px;font-weight:500;letter-spacing:-.01em}.gi a::after{content:"";position:absolute;inset:0;border-radius:20px}.gi>p{padding:0 4px;font-size:14px;color:var(--mut)}
+.gi a:focus-visible{outline:0}.gi a:focus-visible::after{outline:2px solid var(--fg);outline-offset:3px}
+.stage{background:var(--wall);border-radius:24px;padding:clamp(24px,6vw,64px) 20px;display:grid;justify-items:center;align-items:center;min-height:340px}.stage>*{width:min(100%,460px)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid var(--ring);vertical-align:top}th{font-weight:500;color:var(--mut)}td code{font:13px/20px var(--mono)}.sc{overflow-x:auto}
+.pn{display:flex;justify-content:space-between;margin-top:56px}
+/* blocks */
+.ws{display:grid;grid-template-columns:240px minmax(0,1fr) 296px;min-height:640px}.ws.short{min-height:500px}.ws>*{padding:20px}.ws>.l{background:var(--wall);padding:14px 10px;display:grid;gap:2px;align-content:start}.ws>.r{box-shadow:-1px 0 0 var(--ring);display:grid;gap:24px;align-content:start}.ws>.m{display:flex;flex-direction:column;gap:18px;padding:24px clamp(20px,4cqw,44px)}
+.ws .pi{margin-top:auto}.sess{padding:9px 10px;border-radius:12px;display:grid;gap:1px}.sess.on{background:var(--card);box-shadow:var(--sh)}.sess .tl:not(.failed){color:var(--fg)}.sess small{padding-left:24px;font-size:13px;color:var(--mut)}.lbl{font-weight:500;padding:4px 10px 8px;display:flex;justify-content:space-between}
+@container(max-width:980px){.ws{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr}.ws>.l{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;padding:10px;scrollbar-width:none}.ws>.l .lbl{display:none}.sess{flex:none;padding-right:16px}}@container(max-width:680px){.ws{grid-template-columns:minmax(0,1fr)}.ws>.r{box-shadow:0 -1px 0 var(--ring)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:440px}.two>*{padding:24px}.two>.r{box-shadow:-1px 0 0 var(--ring);display:grid;gap:14px;align-content:start}@container(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>.r{box-shadow:0 -1px 0 var(--ring)}}
+.ag{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 52px;gap:16px;align-items:center;min-height:44px;border-top:1px solid var(--ring)}.ag:first-of-type{border:0}.ag .tl{color:var(--fg)}.ag.sub .tl{padding-left:20px}.trk{position:relative;height:20px}.trk i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--fill2)}.trk i.now{background:var(--fg)}.trk i.waiting{background:var(--wait)}.trk i.failed{background:var(--bad)}.ag .num{text-align:right;color:var(--mut)}
+@container(max-width:560px){.ag{grid-template-columns:112px minmax(0,1fr) 44px;gap:10px}}
+.feed h3{margin-bottom:4px}.feed{margin-top:32px;display:grid;gap:10px}.feed>div{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 52px;gap:16px}.feed>div>:last-child{text-align:right}@container(max-width:560px){.feed>div{grid-template-columns:86px minmax(0,1fr) 34px;gap:10px}}
+.stat{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:24px}.stat dt{color:var(--mut)}.stat dd{font-size:26px;line-height:32px;letter-spacing:-.035em;font-weight:600}
+/* command */
+dialog{border:0;padding:0;width:min(560px,calc(100vw - 32px));border-radius:22px;background:var(--card);color:var(--fg);box-shadow:var(--sh),0 24px 60px -20px rgb(0 0 0/.35);margin-top:14vh}dialog::backdrop{background:rgb(0 0 0/.32)}dialog input:focus-visible{outline:0}dialog input{width:100%;height:54px;padding:0 20px;border:0;outline:0;background:none;font-size:16px;box-shadow:0 1px 0 var(--ring)}#res{max-height:340px;overflow-y:auto;padding:8px}#res a{display:flex;gap:10px;justify-content:space-between;padding:9px 12px;border-radius:13px;font-size:14px}#res a span{color:var(--mut)}#res a.on{background:var(--fill)}#res p{padding:22px;text-align:center;color:var(--mut);font-size:14px}
+@media(hover:hover) and (pointer:fine){nav a:hover,.side a:hover,.names p a:hover,footer a:hover,.seg>button:hover{color:var(--fg)}.btn:not(:disabled):hover{background:light-dark(#33333a,#d6d6db)}.btn.o:not(:disabled):hover,.btn.g:hover,.ib.g:hover{background:var(--fill)}.btn.s:not(:disabled):hover,.ib:not(.k,.g):hover,.opt:not([aria-pressed=true]):not(:disabled):hover,.find:hover{background:var(--fill2)}.gi:hover .pv{background:var(--fill2)}.cb .ib:hover{background:var(--fill)}}
+@media(max-width:1020px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:nth-child(3)>:last-child{grid-column:1/-1}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:20px}.side{position:static;padding-bottom:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);display:flex;gap:0;overflow-x:auto;margin-inline:-24px;padding-inline:14px}.side>div{display:flex;flex:none}.side p{display:none}.inst{grid-template-columns:minmax(0,1fr)}.names li{grid-template-columns:minmax(0,1fr)}.names h3{line-height:24px}}
+@media(max-width:680px){.w{padding-inline:16px}.cols{grid-template-columns:minmax(0,1fr)}.cols>div:not(.wallfoot),.cols>div:nth-child(3){display:contents}#chat{order:-5}#appr{order:-4}#chg{order:-3}#ques{order:-2}.wallfoot{order:1}.cmd{font-size:12.5px;padding-left:14px}.seg[role=group]{padding-right:28px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}.find kbd,.find span{display:none}.find{padding:0 10px}nav a{padding:10px 8px}.logo{margin-right:6px}.gal{gap:24px}footer .e{margin-left:0}.shell{padding-inline:16px}.side{margin-inline:-16px;padding-inline:6px}}
+@media(max-width:400px){nav a{font-size:14px;padding:10px 6px}}@media(max-width:350px){nav a{padding-inline:4px}.logo{margin-right:2px}.find{width:32px;height:32px;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.tl.running .i,.tl.running b{animation:none}.tl.running b{background:none;color:var(--fg)}.swap>[data-off]{transform:none;filter:none}@starting-style{.in{transform:none}}.btn:active,.ib:active,.opt:active{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#home">solidual</a><nav aria-label="Main"><a href="#docs">Docs</a><a href="#components">Components</a><a href="#blocks">Blocks</a></nav><button class="find" id="find" aria-label="Search components"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0M21 21l-4.3-4.3"/></svg><span>Search</span><kbd>⌘K</kbd></button></div></header>
+
+<main>
+<div class="view" id="v-home">
+<div class="w hero"><h1>Agent UI components for Solid 2</h1><p class="lede">Copy the source into your project and change anything.</p><div class="row"><a class="btn lg" href="#docs">Get started</a><a class="btn o lg" href="#components">Browse components</a></div></div>
+<section class="wall ui" aria-label="Live example"><div class="w cols">
+<div>
+<div class="card" id="chat"><div class="col" style="gap:16px;min-height:236px;align-content:start"><div class="bub">Some payments go through twice. Find out why and fix it.</div><div class="tr" id="trace"></div><p id="ans"></p></div></div>
+<div class="card" id="ques"></div>
+</div>
+<div>
+<div class="card" id="appr"></div>
+<div class="card" id="chg"></div>
+<form class="card pi" id="prompt"><textarea id="msg" aria-label="Message the agent" placeholder="Add something for the agent"></textarea><div class="tl" id="note" style="min-height:20px;margin-block:4px 8px" aria-live="polite"></div><div class="row"><button type="button" class="btn s" id="mode">Ask before running</button><button class="ib k e" aria-label="Send" id="send" disabled></button></div></form>
+</div>
+<div>
+<div class="card"><div class="tr" id="plan"></div></div>
+<div class="card" id="ctx"></div>
+<div class="card"><div class="term" id="term"></div></div>
+</div>
+<div class="wallfoot"><span id="live" aria-live="polite"></span><button class="btn g" id="again">Restart</button></div>
+</div></section>
+
+<section class="p"><div class="w inst" style="align-items:start"><h2>Every step reads the same way</h2><div class="big" id="big"></div></div></section>
+
+<section class="p wall" style="padding-block:clamp(64px,8vw,104px)"><div class="w"><div class="split"><h2>Whole screens, ready to wire up</h2><div class="seg" id="hb" role="group" aria-label="Block"></div></div><div class="app ui" id="hbs"></div></div></section>
+
+<section class="p"><div class="w inst"><div><h2>It lands as your code</h2><p class="lede" style="margin:14px 0 22px">One command adds the file. Your coding agent can run it too.</p><div class="cmd"><code>npx shadcn@latest add @solidual/approval</code><button class="ib" data-copy="npx shadcn@latest add @solidual/approval" aria-label="Copy command"></button></div></div><div class="cb" id="src"></div></div></section>
+
+<section class="w" style="padding-bottom:clamp(72px,9vw,120px)"><h2 style="margin-bottom:28px">37 components</h2><ul class="names" id="names"></ul></section>
+</div>
+
+<div class="view" id="v-components"><div class="shell"><aside class="side" data-side aria-label="Components"></aside><div><h1>Components</h1><div class="seg" id="flt" role="group" aria-label="Filter" style="margin:20px 0 32px"></div><div class="gal ui" id="gal"></div></div></div></div>
+<div class="view" id="v-one"><div class="shell"><aside class="side" data-side aria-label="Components"></aside><article id="one"></article></div></div>
+<div class="view" id="v-blocks"><div class="w" style="padding-block:40px 96px"><div class="split"><h1 style="font-size:36px">Blocks</h1><div class="seg" id="bb" role="group" aria-label="Block"></div></div><div class="app ui" id="bbs"></div><div class="row" style="margin-top:20px;justify-content:space-between;flex-wrap:wrap"><p class="mut" id="bd"></p><div class="cmd" id="bc"></div></div></div></div>
+<div class="view" id="v-docs"><div class="shell"><aside class="side" aria-label="Docs"><div><p>Getting started</p><a href="#docs" aria-current="page">Installation</a></div><div><p>Reference</p><a href="#docs" data-to="d-sdk">Connect your SDK</a><a href="#docs" data-to="d-step">Step data</a><a href="#docs" data-to="d-states">States</a><a href="#docs" data-to="d-agents">For coding agents</a></div></aside><article style="max-width:720px">
+<h1>Installation</h1><p class="lede">You need a Solid 2 project with Tailwind CSS. The shadcn CLI does the rest.</p>
+<h2>Add the registry</h2><div class="cb"><div class="hd">components.json</div><pre>{
+  <u>"registries"</u>: {
+    <u>"@solidual"</u>: <u>"https://example.com/r/{name}.json"</u>
+  }
+}</pre></div>
+<h2>Add a component</h2><div class="cmd"><code>npx shadcn@latest add @solidual/trace</code><button class="ib" data-copy="npx shadcn@latest add @solidual/trace" aria-label="Copy command"></button></div>
+<h2 id="d-sdk">Connect your SDK</h2><p class="mut" style="margin-bottom:14px">These packages are built for Solid 2 and turn each SDK's messages into steps.</p><div class="seg" id="sdk" role="group" aria-label="SDK" style="margin-bottom:14px"></div><div id="sdkc"></div><h2 id="d-step">Pass it steps</h2><p class="mut" style="margin-bottom:14px">Every component reads the same plain object. With your own backend, build it yourself.</p><div class="cb"><div class="hd">step.ts</div><pre>type Step = {
+  id: string
+  kind: <u>"reasoning"</u> | <u>"tool"</u> | <u>"terminal"</u> | <u>"subagent"</u> | <u>"approval"</u>
+  state: StepState
+  title: string
+  steps?: Step[]
+}</pre></div>
+<h2 id="d-states">States</h2><div class="card ui"><div class="tr" id="dst"></div></div>
+<h2 id="d-agents">For coding agents</h2><p class="mut">Each page will also ship as Markdown, with an MCP server and an llms.txt index, so an agent can find and add components on its own.</p>
+</article></div></div>
+</main>
+<footer><div class="w"><a href="#docs">Docs</a><a href="#components">Components</a><a href="#blocks">Blocks</a><span class="e">Design mockup. Tasks, prices and times are sample data.</span></div></footer>
+<dialog id="cmd" aria-label="Search components"><input id="q" placeholder="Search components" aria-label="Search components" autocomplete="off"><div id="res"></div></dialog>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const O='M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0';
+const I={queued:'M10.1 2.18a10 10 0 0 1 3.8 0M13.9 21.82a10 10 0 0 1-3.8 0M17.6 3.72a10 10 0 0 1 2.7 2.7M2.18 13.9a10 10 0 0 1 0-3.8M20.28 17.6a10 10 0 0 1-2.7 2.7M21.82 10.1a10 10 0 0 1 0 3.8M3.72 6.4a10 10 0 0 1 2.7-2.7M6.4 20.28a10 10 0 0 1-2.7-2.7',running:'M21 12a9 9 0 1 1-6.2-8.56',waiting:O+'M10 15V9M14 15V9',done:O+'m-13 0 2 2 4-4',failed:O+'m-7-3-6 6m0-6 6 6',stopped:O+'M9 9h6v6H9z',
+check:'M20 6 9 17l-5-5',x:'M18 6 6 18M6 6l12 12',up:'m5 12 7-7 7 7M12 19V5',down:'m6 9 6 6 6-6',right:'m9 18 6-6-6-6',plus:'M5 12h14M12 5v14',term:'m4 17 6-6-6-6M12 19h8',file:'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v5h6',folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z',undo:'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',copy:'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2',globe:O+'M2 12h20M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20',grip:'M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01',arrow:'M5 12h14M12 5l7 7-7 7',flag:'M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1',git:'M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M18 9a9 9 0 0 1-9 9',refresh:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const tl=(s,t,d='',icon)=>`<div class="tl ${s}">${ic(icon||s)}<b>${t}</b>${d?`<small>${d}</small>`:''}</div>`;
+const btn=(t,c='',a='')=>`<button type="button" class="btn ${c}" ${a}>${t}</button>`;
+const seg=(el,items,fn,start=0)=>{el.innerHTML=items.map(t=>`<button type="button">${t}</button>`).join('');const bs=$$('button',el);const go=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));fn(i)};bs.forEach((b,i)=>b.onclick=()=>{go(i);el.scrollLeft=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2});go(start);return go};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+/* shared pieces */
+const askTop=`<div class="row t">${ic('term')}<span>Run the migration on staging?</span></div><div class="code">pnpm db:migrate --env staging</div>`;
+const approval=`<div class="col">${askTop}<div class="row"><span class="mut">Adds 1 table</span>${btn('Deny','o e')}${btn('Approve')}</div></div>`;
+const meter=(a,b,c)=>`<div class="meter"><i style="width:${a}%;background:var(--fg)"></i><i style="width:${b}%;background:var(--mut)"></i><i style="width:${c}%;background:light-dark(#b4b4bd,#5b5b65)"></i></div>`;
+const context=(k=124)=>`<div class="col" style="gap:10px"><div class="row"><span class="t">Context</span><span class="mut num e">${k}k of 200k</span></div>${meter(9,18,(k-54)/2)}</div>`;
+const plan=(s=['done','done','waiting','queued'])=>['Find the duplicate events','Claim each event once','Run the migration','Run the tests'].map((t,i)=>tl(s[i],t)).join('');
+const diffb=`<div class="df"><div>const id = event.id</div><div class="d">if (seen.has(id)) return</div><div class="a">const fresh = await claim(id)</div><div class="a">if (!fresh) return</div></div>`;
+const input=`<div class="pi"><div class="ph">Ask for a change</div><div class="row" style="margin-top:8px"><button class="ib" aria-label="Attach">${ic('plus')}</button><button class="btn g">Sonnet 5.6 ${ic('down')}</button><button class="ib k e" aria-label="Send">${ic('up')}</button></div></div>`;
+const files=`<div class="tr"><div class="tl">${ic('folder')}<b>src</b></div><div class="nest tr"><div class="tl">${ic('file')}<b>webhook.ts</b><small class="e">+18 -4</small></div><div class="tl">${ic('file')}<b>claim.ts</b><small class="e">+31</small></div></div></div>`;
+const c=h=>`<div class="card">${h}</div>`;
+const trk=(...b)=>`<div class="trk">${b.map(x=>`<i class="${x[2]||''}" style="left:${x[0]}%;width:${x[1]}%"></i>`).join('')}</div>`;
+const reorder=(a,d)=>a.map((t,i)=>`<div class="tl">${ic('grip')}<b style="color:var(--fg)">${t}</b><small class="e">${d[i]||''}</small></div>`).join('');
+
+/* name, line, preview */
+const G=[['Conversation',[
+['Message Scroller','Follows the reply, keeps your place',`<div class="col" style="justify-items:center"><div style="width:100%" class="col"><div class="bub">Is it safe to deploy?</div><div>Almost. One check is still open.</div></div>${btn(ic('down')+'Latest','o')}</div>`],
+['Message','One turn from either side',`<div class="col"><div class="bub">Fix the login error</div><div>The session cookie expired too early. I fixed it.</div><div class="row mut">${ic('copy')}${ic('refresh')}</div></div>`],
+['Stream Text','Markdown that renders as it arrives',c(`The session refresh runs <span class="t">twice per request</span>, so the second one <span style="display:inline-block;width:7px;height:15px;border-radius:2px;background:var(--fg);vertical-align:-2px"></span>`)],
+['Marker','A note between turns',`<div class="row mut"><hr style="flex:1;border:0;border-top:1px solid var(--ring)">Conversation summarized<hr style="flex:1;border:0;border-top:1px solid var(--ring)"></div>`],
+['Prompt Input','Write, attach, stop',c(input)],
+['Sources','What the answer is based on',c(`<div class="tr"><div class="tl">${ic('globe')}<b>Solid 2 migration guide</b></div><div class="tl">${ic('globe')}<b>Kobalte changelog</b></div><div class="tl">${ic('file')}<b>docs/auth.md</b></div></div>`)],
+['Attachment','Files sent with a message',`<div class="col" style="gap:8px">${c(`<div class="row">${ic('file')}error.log<span class="mut e">24 KB</span></div>`)}${c(tl('running','screenshot.png','Uploading'))}</div>`],
+['Suggestion','A next step, one tap away',`<div class="row" style="flex-wrap:wrap">${btn('Add a test','o')}${btn('Explain the change','o')}${btn('Open a pull request','o')}</div>`],
+['Model Selector','Pick a model and effort',c(`<div class="tr"><div class="row"><span>Opus 5.6</span><span class="mut e">Slower</span></div><div class="row t"><span>Sonnet 5.6</span><span class="e" style="display:flex">${ic('check')}</span></div><div class="row"><span>Haiku 5.5</span><span class="mut e">Fastest</span></div></div>`)]]],
+['Activity',[
+['Trace','The line every step is built on',c(`<div class="tr">${tl('done','Read 4 files')}${tl('running','Running tests','8s')}${tl('queued','Write the summary')}</div>`)],
+['Reasoning','How long it thought, and about what',c(`<div class="tr">${tl('done','Thought for 12s')}<div class="nest mut">It only happens when two requests arrive together.</div></div>`)],
+['Tool','A call, its result or its error',c(`<div class="tr">${tl('done','Searched issues','3 results')}${tl('failed','Could not read issue 218')}<div class="nest">${btn('Reconnect GitHub','o')}</div></div>`)],
+['Terminal','A command and its live output',c(`<div class="term"><span class="mut">$ pnpm test webhook</span><span>14 passed</span><span class="bad">1 failed</span><span class="bad">handles the same event twice</span></div>`)],
+['Code Block','Code you can copy',c(`<div class="row" style="margin-bottom:8px"><span class="mut">claim.ts</span><span class="e mut" style="display:flex">${ic('copy')}</span></div><div class="term" style="min-height:0">export function claim(id) {
+  return db.insert(id)
+}</div>`)],
+['Subagent','Work handed to another agent',c(`<div class="tr">${tl('running','Researcher is reading docs','31s')}<div class="nest tr">${tl('done','Read 4 pages')}${tl('running','Comparing APIs')}</div></div>`)],
+['Diff','Changed lines to accept or reject',c(diffb)],
+['Test Results','What passed and what did not',c(`<div class="col" style="gap:10px"><div class="row"><span class="t">15 tests</span><span class="bdg fail e">1 failed</span></div>${tl('failed','handles the same event twice')}</div>`)],
+['Plan','The steps, and how far along',c(`<div class="tr">${plan()}</div>`)]]],
+['Your turn',[
+['Approval','Asks before it acts',c(approval)],
+['Question','Asks when it needs a choice',c(`<div class="col"><span class="t">Where should this go?</span><div style="display:grid;gap:6px"><button class="opt">${ic('git')}A new branch</button><button class="opt">${ic('git')}Straight to main</button></div></div>`)],
+['Plan Review','Edit the plan before it starts',c(`<div class="col"><div class="tr">${reorder(['Change the schema','Update the API','Connect the page'],[])}</div>${btn('Start')}</div>`)],
+['Autonomy','How far it can go alone',`<div class="col" style="justify-items:center"><div class="seg"><span>Ask</span><span class="on">Edit freely</span><span>Full access</span></div><span class="mut">Commands still need approval</span></div>`],
+['Queue','Messages waiting their turn',c(`<div class="tr">${reorder(['Mention it in the README','Add a changelog entry'],['Next',''])}</div>`)],
+['Checkpoint','A point you can go back to',`<div class="row">${ic('flag')}<span>Tests passing</span><hr style="flex:1;border:0;border-top:1px dashed var(--ring)">${btn('Restore','o')}</div>`],
+['Ledger','What it changed, with undo',c(`<div class="tr"><div class="row"><span>Closed 3 issues</span>${btn(ic('undo')+'Undo','s e')}</div><div class="row"><span>Posted to Slack</span><span class="mut e">Can't be undone</span></div></div>`)]]],
+['Many agents',[
+['Agent Inbox','Every task, yours first',c(`<div class="tr">${tl('waiting','Payment fix','Needs approval')}${tl('running','Search speed','4m')}${tl('done','Dependency update')}</div>`)],
+['Run Card','One run at a glance',c(`<div class="col"><div class="row"><span class="t">Search speed</span><span class="mut num e">$0.38</span></div>${tl('running','Running benchmarks','4m 12s')}</div>`)],
+['Agent Tree','Who started whom',c(`<div class="tr">${tl('running','Lead')}<div class="nest tr">${tl('done','Log analyst')}${tl('waiting','Fixer','Needs approval')}${tl('running','Tester')}</div></div>`)],
+['Handoff','What was passed on, what was not',c(`<div class="col"><div class="row t">Researcher ${ic('arrow')} Writer</div><div class="tr">${tl('done','Summary and 8 sources')}${tl('stopped','Original PDFs left out')}</div></div>`)],
+['Lanes','Who worked when',c(`<div class="col">${[['Fixer',trk([0,44],[46,54,'waiting'])],['Tester',trk([24,30],[56,44,'now'])]].map(r=>`<div style="display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center"><span>${r[0]}</span>${r[1]}</div>`).join('')}</div>`)]]],
+['Insight',[
+['Context Meter','What fills the context window',c(context())],
+['Waterfall','Where the time went',c(`<div style="display:grid;gap:6px">${trk([0,26])}${trk([26,14])}${trk([40,56,'now'])}</div>`)],
+['Usage','Tokens and cost against a budget',c(`<div class="col" style="gap:10px"><div class="row"><span class="t num">$1.84</span><span class="mut e">of $5.00</span></div><div class="meter"><i style="width:36.8%;background:var(--fg)"></i></div></div>`)],
+['Recap','What happened while you were away',c(`<div class="tr">${tl('waiting','2 things need you')}${tl('failed','1 run failed')}${tl('done','6 runs finished')}</div>`)]]],
+['Output',[
+['File Tree','Files it made or changed',c(files)],
+['Artifact','A document beside the chat',c(`<div class="col" style="gap:6px"><div class="row"><span class="t">Incident report</span><span class="bdg e">Version 3</span></div><p class="mut">Some payment events were processed twice after the 02:10 deploy.</p></div>`)],
+['Web Preview','The page it just built, running',`<div class="card" style="padding:0;overflow:hidden"><div class="row mut" style="padding:9px 14px;box-shadow:0 1px 0 var(--ring)">${ic('refresh')}localhost:3000/checkout</div><div class="col" style="padding:16px"><span class="t">Review your order</span>${btn('Pay $24.00')}</div></div>`]]]];
+const all=G.flatMap(g=>g[1].map(x=>({n:x[0],d:x[1],p:x[2],g:g[0],s:x[0].toLowerCase().replaceAll(' ','-')})));
+
+/* blocks */
+const sess=[['waiting','Payment fix','Needs approval'],['running','Search speed','Running benchmarks'],['running','Broken links','52 of 87 checked'],['done','Dependency update','12 minutes ago'],['failed','Image upload','Build failed']];
+const list=a=>a.map((s,i)=>`<div class="sess ${i?'':'on'}"><div class="tl ${s[0]}">${ic(s[0])}<b>${s[1]}</b></div><small>${s[2]}</small></div>`).join('');
+const live=`<div class="card live">${approval}</div>`;
+const B=[
+['Workspace','workspace','One agent, its plan and its changes.',`<div class="ws"><div class="l"><div class="lbl">Tasks<span class="bdg wait">1 needs you</span></div>${list(sess)}</div><div class="m"><div class="bub">Some payments go through twice. Find out why and fix it.</div><div class="tr">${tl('done','Thought for 12s')}${tl('done','Read 4 files')}${tl('done','Log analyst finished','6 tools, 48s')}</div><p>Two copies of the same event arrive 40ms apart. Each server keeps its own list of seen events, so both go through.</p>${live}<div class="card pi">${input.replace('<div class="pi">','<div>')}</div></div><div class="r"><div class="col"><span class="t">Plan</span><div class="tr">${plan()}</div></div><div class="col"><span class="t">Changes</span>${files}<div style="background:var(--wall);border-radius:14px;padding:10px 16px;overflow:hidden">${diffb}</div></div>${context()}</div></div>`],
+['Mission control','mission-control','Several agents on one task, and what needs you.',`<div class="two"><div><div class="row" style="margin-bottom:16px"><h3>Payment fix</h3><span class="mut num">4m, $1.84</span>${btn('Stop all','o e')}</div>${[['running','Lead',trk([0,12],[88,12,'now']),'$0.42',''],['done','Log analyst',trk([12,23.5]),'$0.41','sub'],['waiting','Fixer',trk([36,29.5],[66,34,'waiting']),'$0.72','sub'],['running','Tester',trk([50,15.5,'failed'],[70,30,'now']),'$0.29','sub']].map(r=>`<div class="ag ${r[4]}">${tl(r[0],r[1])}${r[2]}<span class="num">${r[3]}</span></div>`).join('')}<div class="feed"><h3>Latest</h3>${[['Fixer','Asked to run the migration','now'],['Tester','Started the retry tests again','40s'],['Fixer','Added claim.ts','1m'],['Log analyst','Found the same event 40ms apart','2m']].map(r=>`<div><span class="t">${r[0]}</span><span class="mut">${r[1]}</span><span class="mut num">${r[2]}</span></div>`).join('')}</div></div><div class="r"><div class="row"><h3>Needs you</h3><span class="mut num">2</span></div>${live}${c(`<div class="col"><span class="t">Skip the failing retry test?</span><div class="row">${btn('Fix it instead')}${btn('Skip','o')}</div></div>`)}</div></div>`],
+['Run inspector','run-inspector','Where a finished run spent its time and money.',`<div class="two"><div><dl class="stat">${[['Time','2m 35s'],['Cost','$1.60'],['Errors','1']].map(s=>`<div><dt>${s[0]}</dt><dd class="num">${s[1]}</dd></div>`).join('')}</dl>${[['done','Model',trk([0,14]),'$0.31',''],['done','Read files',trk([14,3]),'',''],['done','Log analyst',trk([17,31]),'$0.41',''],['done','Model',trk([48,34,'now']),'$0.88',''],['failed','pnpm test',trk([82,18,'failed']),'','']].map(r=>`<div class="ag">${tl(r[0],r[1])}${r[2]}<span class="num">${r[3]}</span></div>`).join('')}</div><div class="r"><div class="row"><h3>Model</h3><span class="bdg e">Slowest step</span></div><table><tr><th>Name</th><td>Sonnet 5.6</td></tr><tr><th>Time</th><td class="num">53s</td></tr><tr><th>Input</th><td class="num">112k tokens</td></tr><tr><th>Output</th><td class="num">4.1k tokens</td></tr></table>${btn('Rerun from here','o')}</div></div>`],
+['Approval inbox','approval-inbox','Every open request, with the reason beside it.',`<div class="ws short"><div class="l"><div class="lbl">Requests</div>${list([['waiting','Run a migration','Fixer, just now'],['waiting','Skip a test','Tester, 2m ago'],['waiting','Email a customer','Writer, 9m ago']])}</div><div class="m">${live}<div class="col"><h3>Why it's needed</h3><p class="mut">The new claim check stores each event ID in a table that doesn't exist yet.</p><div style="background:var(--wall);border-radius:14px;padding:10px 16px;overflow:hidden">${diffb}</div></div></div><div class="r"><div class="col"><h3>So far</h3><div class="tr">${tl('done','Found the cause')}${tl('done','Added claim.ts')}${tl('waiting','Run the migration')}</div></div><div class="col"><h3>Your past answers</h3><div class="tr">${tl('done','Approved on staging','Yesterday')}${tl('stopped','Denied on production','3 days ago')}</div></div></div></div>`]];
+
+/* copy buttons */
+const wire=r=>$$('[data-copy]',r).forEach(x=>{x.innerHTML=`<span class="swap"><span>${ic('copy')}</span><span data-off>${ic('check')}</span></span>`;x.querySelectorAll('.swap>span').forEach(s=>s.style.display='flex');x.onclick=async()=>{try{await navigator.clipboard.writeText(x.dataset.copy)}catch{const t=document.createElement('textarea');t.value=x.dataset.copy;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();x.focus();if(!ok)return}const[a,z]=x.querySelectorAll('.swap>span');a.toggleAttribute('data-off',true);z.removeAttribute('data-off');clearTimeout(x.t);x.t=setTimeout(()=>{z.toggleAttribute('data-off',true);a.removeAttribute('data-off')},1600)}});
+const cmd=n=>`<code>npx shadcn@latest add @solidual/${n}</code><button class="ib" data-copy="npx shadcn@latest add @solidual/${n}" aria-label="Copy command"></button>`;
+
+/* home: one run across the wall */
+let tok=0;
+$('#chg').innerHTML=`<div class="row" style="margin-bottom:8px"><span class="t">webhook.ts</span><span class="mut num e">+18 -4</span></div>${diffb}`;
+const live$=t=>$('#live').textContent=t,fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const card=(el,a,z)=>{el.innerHTML=`<div class="swap"><div>${a}</div><div data-off class="col" style="align-content:center">${z}</div></div>`;const[x,y]=el.firstElementChild.children;return{flip:(h)=>{if(h!=null)y.innerHTML=h;x.toggleAttribute('data-off',true);y.removeAttribute('data-off')},back:()=>{y.toggleAttribute('data-off',true);x.removeAttribute('data-off')},x,y}};
+async function run(){
+ const me=++tok,ok=()=>me==tok,wait=ms=>new Promise((r,j)=>setTimeout(()=>ok()?r():j(0),ms));
+ const count=async(put,from,n,ms=420)=>{for(let i=0;i<n;i++){put(from+i);await wait(ms)}};
+ const T=$('#trace'),P=$('#plan'),A=$('#ans'),term=$('#term');
+ T.innerHTML=tl('done','Thought for 12s')+tl('done','Read 4 files')+tl('done','Checked the logs','6 tools')+tl('running','Editing webhook.ts','1s');A.textContent='';$('#note').innerHTML='';P.innerHTML=plan(['done','running','queued','queued']);$('#ctx').innerHTML=context(96);
+ const first='<span class="mut">$ pnpm test webhook</span><span>14 passed</span><span class="bad">1 failed</span><span class="bad">handles the same event twice</span><span>&nbsp;</span>';term.innerHTML=first+'<span class="mut">Next run after the migration</span>';
+ const cmdl='<div class="code">pnpm db:migrate --env staging</div>',after=(l,f)=>`${l}${cmdl}<div class="row" style="min-height:32px"><span class="mut">${f}</span></div>`;
+ const ap=card($('#appr'),`<div class="col">${askTop}<div class="row"><span class="mut">Adds 1 table</span>${btn('Deny','o e','data-n disabled')}${btn('Approve','','data-y disabled')}</div></div>`,'');
+ $('#appr').classList.remove('live');
+ const qs=card($('#ques'),`<div class="col"><span class="t">Where should this go?</span><div style="display:grid;gap:6px"><button type="button" class="opt" disabled>${ic('git')}A new branch</button><button type="button" class="opt" disabled>${ic('git')}Straight to main</button></div></div>`,'');
+ $('#ques').classList.remove('live');qs.x.style.opacity=.55;
+ live$('The agent is working');
+ try{
+  const line=()=>T.lastElementChild;
+  await count(n=>line().querySelector('small').textContent=n+'s',1,4);
+  line().outerHTML=tl('done','Edited webhook.ts','4s');
+  const words='The same event can arrive twice, 40ms apart. I added a check so each one is handled once.'.split(' ');
+  if(fast)A.textContent=words.join(' ');else for(let i=0;i<words.length;i++){A.textContent=words.slice(0,i+1).join(' ');await wait(38)}
+  $('#ctx').innerHTML=context(124);
+  await wait(300);P.innerHTML=plan();$('#appr').classList.add('live');
+  const y=$('[data-y]',ap.x),n=$('[data-n]',ap.x);y.disabled=n.disabled=false;live$('Waiting for your approval');
+  let yes=false;
+  while(!yes){
+   yes=await new Promise(r=>{y.onclick=()=>r(true);n.onclick=()=>r(false)});if(!ok())return;
+   if(!yes){$('#appr').classList.remove('live');P.innerHTML=plan(['done','done','stopped','queued']);ap.flip(tl('stopped','You denied the migration')+cmdl+`<div class="row"><span class="mut">Nothing was changed</span>${btn(ic('undo')+'Ask again','o e','data-u')}</div>`);live$('Stopped');await new Promise(r=>$('[data-u]',ap.y).onclick=r);if(!ok())return;ap.back();P.innerHTML=plan();$('#appr').classList.add('live');live$('Waiting for your approval')}
+  }
+  $('#appr').classList.remove('live');ap.flip(after(tl('running','Running the migration','1s'),'Adding 1 table'));P.innerHTML=plan(['done','done','running','queued']);live$('The agent is working');
+  T.innerHTML=tl('done','Found and fixed the cause','4 steps')+tl('running','Running the migration','1s');const add=h=>{T.insertAdjacentHTML('beforeend',h);T.lastElementChild.classList.add('in')};
+  await count(k=>{$('small',ap.y).textContent=k+'s';line().querySelector('small').textContent=k+'s'},1,4);line().outerHTML=tl('done','Ran the migration','You approved');add(tl('running','Running tests'));
+  ap.y.innerHTML=after(tl('done','Ran the migration','You approved'),'Added 1 table');P.innerHTML=plan(['done','done','done','running']);
+  term.innerHTML=first+'<span class="mut">$ pnpm test webhook</span>';
+  for(const s of ['ignores the second copy','15 passed']){await wait(520);term.insertAdjacentHTML('beforeend',`<span class="in">${s}</span>`)}
+  P.innerHTML=plan(['done','done','done','done']);$('#ctx').innerHTML=context(138);line().outerHTML=tl('done','Tests passed','15 of 15');await wait(300);
+  $('#ques').classList.add('live');qs.x.style.opacity='';live$('Waiting for your answer');
+  const os=$$('.opt',qs.x);os.forEach(o=>o.disabled=false);
+  const pick=await new Promise(r=>os.forEach((o,i)=>o.onclick=()=>r(i)));if(!ok())return;
+  $('#ques').classList.remove('live');os.forEach((o,i)=>{o.disabled=true;o.setAttribute('aria-pressed',i==pick);if(i!=pick)o.style.opacity=.5});$('.t',qs.x).outerHTML=tl('done',pick?'Pushed to main':'Pushed to fix/duplicate-events');add(tl('done',pick?'Pushed to main':'Pushed to fix/duplicate-events'));A.textContent='Fixed. Each payment event is now handled once, and all 15 tests pass.';const nb=$('#note b');if(nb)$('#note').innerHTML=ic('done')+`<b>${nb.innerHTML.replace('Queued:','Picked up:')}</b>`;live$('Done in 2m 35s');
+ }catch(e){if(e!==0)throw e}
+}
+$('#again').onclick=run;
+$('#send').innerHTML=ic('up');
+const modes=['Ask before running','Edit freely','Full access'];let mi=0;$('#mode').onclick=e=>e.currentTarget.textContent=modes[mi=(mi+1)%3];
+$('#msg').oninput=e=>$('#send').disabled=!e.target.value.trim();
+$('#msg').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#prompt').requestSubmit()}};
+$('#prompt').onsubmit=e=>{e.preventDefault();const v=$('#msg').value.trim();if(!v)return;$('#note').innerHTML=ic('queued')+`<b>Queued: ${esc(v)}</b>`;$('#msg').value='';$('#send').disabled=true};
+
+/* home: rest */
+const S=[['queued','Tests are next',''],['running','Running tests','8s'],['waiting','Run the tests?',''],['done','Tests passed','8s'],['failed','1 test failed',''],['stopped','Tests stopped','']];
+$('#big').innerHTML=S.map(s=>`<div>${tl(...s)}<code>${s[0]}</code></div>`).join('');
+const K=[['AI SDK','npm install @solidual/ai-sdk ai',`import { createChat, toSteps } from "@solidual/ai-sdk"
+
+const chat = createChat()
+
+<For each={chat.messages}>
+  {(message) => <Trace steps={toSteps(message, { status: chat.status() })} />}
+</For>`],['TanStack AI','npm install @solidual/tanstack-ai @tanstack/ai-client',`import { createChat, toSteps } from "@solidual/tanstack-ai"
+
+const chat = createChat({ threadId: "payments", connection })
+
+<For each={chat.messages}>
+  {(message) => <Trace steps={toSteps(message, { status: chat.status() })} />}
+</For>`],['Your own','npm install @solidual/core',`import type { Step } from "@solidual/core"
+
+const steps: Step[] = [
+  { id: "1", kind: "tool", state: "done", title: "Read 4 files" },
+  { id: "2", kind: "terminal", state: "running", title: "Running tests" },
+]
+
+<Trace steps={steps} />`]];
+$('#dst').innerHTML=S.map(s=>`<div class="row">${tl(s[0],s[1],s[2])}<code class="e mut" style="font:13px/20px var(--mono)">${s[0]}</code></div>`).join('');
+seg($('#hb'),B.map(b=>b[0]),i=>$('#hbs').innerHTML=B[i][3],1);
+seg($('#bb'),B.map(b=>b[0]),i=>{$('#bbs').innerHTML=B[i][3];$('#bd').textContent=B[i][2];$('#bc').innerHTML=cmd(B[i][1]);wire($('#bc'))});
+const srcCode=`import { Show } from "solid-js"
+import { Button } from "~/components/ui/button"
+import { Item, ItemActions, ItemContent } from "~/components/ui/item"
+
+export function Approval(props: ApprovalProps) {
+  return (
+    <Item variant="outline" data-state={props.state}>
+      <ItemContent>{props.children}</ItemContent>
+      <Show when={props.state === "waiting"}>
+        <ItemActions>
+          <Button variant="outline" onClick={() => props.onRespond(false)}>
+            Deny
+          </Button>
+          <Button onClick={() => props.onRespond(true)}>Approve</Button>
+        </ItemActions>
+      </Show>
+    </Item>
+  )
+}
+
+export { ItemTitle as ApprovalTitle } from "~/components/ui/item"
+export { CodeBlock as ApprovalPreview } from "./code-block"`;
+const paint=s=>esc(s).replace(/&quot;.*?&quot;/g,'<u>$&</u>').replace(/\b(export|function|return|import|from)\b/g,'<i>$1</i>');
+$('#src').innerHTML=`<div class="hd">src/components/agent/approval.tsx<button class="ib e" data-copy="${esc(srcCode)}" aria-label="Copy source"></button></div><pre>${paint(srcCode)}</pre>`;
+seg($('#sdk'),K.map(k=>k[0]),i=>{$('#sdkc').innerHTML=`<div class="cmd" style="margin-bottom:14px"><code>${K[i][1]}</code><button class="ib" data-copy="${K[i][1]}" aria-label="Copy command"></button></div><div class="cb"><pre>${paint(K[i][2])}</pre></div>`;wire($('#sdkc'))});
+$('#names').innerHTML=G.map(g=>`<li><h3>${g[0]}</h3><p>${g[1].map(x=>`<a href="#c-${x[0].toLowerCase().replaceAll(' ','-')}">${x[0]}</a>`).join('')}</p></li>`).join('');
+
+/* gallery and component pages */
+seg($('#flt'),['All',...G.map(g=>g[0])],i=>$('#gal').innerHTML=all.filter(x=>!i||x.g==G[i-1][0]).map(x=>`<div class="gi"><div class="pv" inert><div>${x.p}</div></div><a href="#c-${x.s}">${x.n}</a><p>${x.d}</p></div>`).join(''));
+const states=[['Waiting',c(approval)],['Running',c(tl('running','Running the migration','3s'))],['Done',c(tl('done','Ran the migration','You approved'))],['Denied',c(`<div class="col">${tl('stopped','You denied the migration')}<div>${btn(ic('undo')+'Ask again','o')}</div></div>`)],['Failed',c(`<div class="col">${tl('failed','The migration failed')}<div class="code">relation "events" already exists</div><div>${btn('Try again','o')}</div></div>`)]];
+const one=s=>{const i=all.findIndex(x=>x.s==s),x=all[i],pas=x.n.replaceAll(' ',''),p=all[i-1],n=all[i+1],ap=s=='approval';
+ $('#one').innerHTML=`<h1>${x.n}</h1><p class="lede">${x.d}.</p>${ap?'<div class="seg" id="as" role="group" aria-label="State" style="margin-top:24px"></div>':''}<div class="stage ui" id="stage" style="margin-top:${ap?14:28}px"><div>${x.p}</div></div><h2>Install</h2><div class="cmd">${cmd(s)}</div><h2>Use</h2><div class="cb"><pre>${paint(ap?`import { Approval, ApprovalPreview, ApprovalTitle } from "~/components/agent/approval"
+
+<Approval state={step.state} onRespond={(ok) => chat.respond(step.request.id, ok)}>
+  <ApprovalTitle>Run the migration on staging?</ApprovalTitle>
+  <ApprovalPreview>pnpm db:migrate --env staging</ApprovalPreview>
+</Approval>`:`import { ${pas} } from "~/components/agent/${s}"`)}</pre></div>${ap?`<h2>Props</h2><div class="sc"><table><thead><tr><th>Name</th><th>Type</th><th>What it does</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>StepState</code></td><td>One of the six shared states</td></tr><tr><td><code>onRespond</code></td><td><code>(ok: boolean) =&gt; void</code></td><td>Called when the person answers</td></tr><tr><td><code>children</code></td><td><code>Element</code></td><td>The question and its preview</td></tr></tbody></table></div><h2>Keyboard</h2><p class="mut">Tab moves between Deny and Approve. A new request is announced once and never takes focus.</p>`:''}<div class="pn">${p?`<a class="btn o" href="#c-${p.s}">${p.n}</a>`:'<span></span>'}${n?`<a class="btn o" href="#c-${n.s}">${n.n}</a>`:''}</div>`;
+ if(ap){let t;const go=seg($('#as'),states.map(q=>q[0]),k=>{clearTimeout(t);$('#stage').innerHTML=`<div>${states[k][1]}</div>`;const b=$$('#stage .btn'),yes=()=>{go(1);t=setTimeout(()=>{if($('#stage .running'))go(2)},1600)};if(!k){b[0].onclick=()=>go(3);b[1].onclick=yes}if(k==3)b[0].onclick=()=>go(0);if(k==4)b[0].onclick=yes})}wire($('#one'))};
+$$('[data-side]').forEach(e=>e.innerHTML=G.map(g=>`<div><p>${g[0]}</p>${g[1].map(x=>{const s=x[0].toLowerCase().replaceAll(' ','-');return`<a href="#c-${s}" data-s="${s}">${x[0]}</a>`}).join('')}</div>`).join(''));
+wire(document);
+
+/* search */
+const D=$('#cmd'),q=$('#q');let hit=[],sel=0;
+const draw=()=>{const v=q.value.trim().toLowerCase();hit=all.filter(x=>(x.n+' '+x.d+' '+x.g).toLowerCase().includes(v));sel=Math.min(sel,Math.max(hit.length-1,0));$('#res').innerHTML=hit.length?hit.map((x,i)=>`<a href="#c-${x.s}" class="${i==sel?'on':''}">${x.n}<span>${x.g}</span></a>`).join(''):'<p>No component matches that. Try "trace" or "approval".</p>';$('#res .on')?.scrollIntoView({block:'nearest'})};
+const open=()=>{q.value='';sel=0;draw();D.showModal();q.focus()};
+$('#find').onclick=open;q.oninput=()=>{sel=0;draw()};
+q.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:-1)+hit.length)%Math.max(hit.length,1);draw()}if(e.key=='Enter'&&hit[sel]){D.close();nav('c-'+hit[sel].s)}};
+D.onclick=e=>{if(e.target==D||e.target.closest('a'))D.close()};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='k'){e.preventDefault();D.open?D.close():open()}});
+
+/* routes */
+let cur;const show=h=>{cur=h;const cs=h.startsWith('c-')&&all.some(x=>x.s==h.slice(2)),v=cs?'one':['home','components','blocks','docs'].includes(h)?h:'home';
+ if(cs)one(h.slice(2));$$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+ $$('nav a').forEach(a=>{a.hash=='#'+(cs?'components':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$$('[data-s]').forEach(a=>{const on=cs&&a.dataset.s==h.slice(2);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(cs){const e=$('#v-one .side'),a=$('[aria-current]',e),x=a.getBoundingClientRect(),y=e.getBoundingClientRect();e.scrollTop+=x.top-y.top-e.clientHeight/2;e.scrollLeft+=x.left-y.left-e.clientWidth/3}
+ if(v=='home')run();else tok++};
+const nav=h=>{show(h);scrollTo(0,0);try{history.pushState(null,'','#'+h)}catch{}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(a.dataset.to)return $('#'+a.dataset.to).scrollIntoView();nav(a.getAttribute('href').slice(1))});
+for(const x of['popstate','hashchange'])addEventListener(x,()=>{const h=location.hash.slice(1);if(h!=cur)show(h)});
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

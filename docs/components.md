@@ -1,0 +1,380 @@
+# 컴포넌트 명세
+
+기본 부품 23개, 에이전트 컴포넌트 37개, 블록 4개. 이름과 한 줄 설명은 목업의 Components 화면과 같다.
+
+이 문서는 **무엇을 만족해야 하는지**를 정한다. 모양은 [DESIGN.md](../DESIGN.md)와 목업, 쓰는 방식은 [architecture.md](architecture.md#컴포넌트-쓰는-법)를 따른다. 데이터 타입은 모두 `@solidual/core`에서 온다([정의](reference/src/core.ts)).
+
+표기: **S** shadcn/ui, **E** AI Elements, **A** affectUI. 구조를 참고할 곳이다. 원본은 React이므로 동작과 접근성을 읽고 코드는 새로 쓴다. A의 유료 항목은 개념만 참고한다.
+
+## 모든 컴포넌트에 해당하는 것
+
+- 데이터를 prop으로 받고 이벤트를 밖으로 보낸다. 불러오기, 저장, 전송은 하지 않는다.
+- 아래 `interface`는 주된 prop만 적었다. 모두 `class`와 해당 요소의 나머지 속성을 받는다.
+- 배열 prop은 매번 새로 만들어져 들어온다고 가정한다. 목록은 `<For keyed={(x) => x.id}>`로 그린다. 그래야 단계 하나가 바뀔 때 열린 행이 닫히지 않는다.
+- 비어 있음, 오류, 아주 긴 글(제목 200자, 띄어쓰기 없는 경로), 좁은 폭(280px)에서 깨지지 않는다.
+- 완료 조건은 [roadmap.md](roadmap.md#컴포넌트-하나의-완료-조건)에 있다.
+
+---
+
+## 기본 부품 23개
+
+`registry/ui/`. 이름과 부분 구성은 shadcn/ui를 따른다. 사용자가 이미 아는 이름이기 때문이다. 동작은 Kobalte에서 가져온다.
+
+| 부품 | Kobalte 경로 | 단계 | 메모 |
+|---|---|---|---|
+| Button | `button` | P1 | 변형 `default outline soft ghost`, 크기 `default(32) lg(40) icon(32)`. 눌릴 때 0.97배 |
+| Badge | `badge` | P1 | `neutral waiting failed` |
+| Item | 직접 | P1 | 아이콘, 제목, 설명, 오른쪽 자리로 된 한 줄 |
+| Kbd | 직접 | P1 | `<kbd>` |
+| Input Group | 직접 | P1 | 입력과 버튼을 한 테두리로 묶는다. Prompt Input이 쓴다 |
+| Textarea | `text-field` | P1 | 높이는 `field-sizing: content`. 터치 화면은 16px 글자 |
+| Collapsible | `collapsible` | P1 | Trace의 펼침 |
+| Tooltip | `tooltip` | P1 | |
+| Scroll Area | 직접(CSS) | P1 | `scrollbar-width: thin`과 가장자리 흐림. 스크롤을 흉내 내지 않는다 |
+| Skeleton | `skeleton` | P1 | |
+| Checkbox | `checkbox` | P1 | Question이 쓴다 |
+| Segmented Control | `segmented-control` | P2 | Autonomy |
+| Select | `select` | P2 | |
+| Popover | `popover` | P2 | |
+| Dropdown Menu | `dropdown-menu` | P2 | |
+| Command | `search`나 `listbox`로 조립 | P2 | Model Selector와 문서 사이트 검색. 어느 쪽이 맞는지 먼저 시험한다 |
+| Combobox | `combobox` | P2 | |
+| Dialog | `dialog` | P2 | |
+| Sheet | `drawer`나 `dialog` | P2 | 좁은 화면의 Agent Inbox |
+| Tabs | `tabs` | P2 | |
+| Switch | `switch` | P2 | |
+| Resizable | `resizable` | P2 | Workspace |
+| Toast | `toast` | P2 | |
+
+그 밖에 `registry/ui/icon.tsx`(lucide 데이터를 그림), `registry/lib/cn.ts`(`cn`), `registry/lib/now.ts`(`createNow`)가 있다. 셋 다 [pattern.tsx](reference/src/pattern.tsx)에 시험한 코드가 있다. Kobalte 경로는 2.1.2 패키지에서 확인했지만 Button과 Collapsible 말고는 실행해 보지 않았다.
+
+상태 아이콘은 `registry/agent/state-icon.tsx`에 둔다. 여섯 모양의 path는 목업 `index.html`의 `I` 객체에 있다. 모든 컴포넌트가 이것만 쓴다.
+
+---
+
+# P1: 대화하고, 보고, 승인한다 (14개)
+
+## Conversation
+
+### Message Scroller · `message-scroller` · S
+Follows the reply, keeps your place
+
+`@solidual/primitives/message-scroller`에 모양을 입힌다. 부분 이름은 `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`.
+
+- 동작은 [packages.md](packages.md#message-scroller)의 아홉 가지. 여기서 다시 구현하지 않는다.
+- 버튼은 아래로 갈 때 "Latest" 글자와 화살표가 있는 알약 모양이다. 갈 곳이 없으면 사라지고 자리를 차지하지 않는다.
+- 항목에 `content-visibility: auto`와 `contain-intrinsic-size: auto 120px`를 준다. 이 상태에서 위치 유지가 깨지지 않는지 브라우저 시험으로 확인한다.
+
+### Message · `message` · S E
+One turn from either side
+
+```ts
+interface MessageProps { from: "user" | "assistant" }
+```
+
+부분: `Message`, `MessageContent`, `MessageActions`. 사용자는 오른쪽 말풍선(최대 폭 85%), 에이전트는 바탕 없는 글이다. 동작 버튼은 포인터가 없는 기기에서 항상 보이고, 있는 기기에서는 올리거나 포커스가 들어올 때 나타난다. 나타나도 줄 높이는 그대로다. 보낸 사람은 `sr-only` 글자로도 알린다("You said", "Agent said").
+
+### Stream Text · `stream-text` · E
+Markdown that renders as it arrives
+
+```ts
+interface StreamTextProps { text: string; streaming?: boolean }
+```
+
+`@solidual/markdown`에 글자 모양을 입히고 `code`에 Code Block을 넣는다. `streaming`이면 글 끝에 커서를 붙이고 `aria-busy="true"`를 준다. 커서는 마지막 블록의 마지막 글자 뒤에 온다. 표와 코드는 가로로 스크롤되고 바깥 폭을 넓히지 않는다. 글자를 하나씩 늦춰 보이는 효과는 넣지 않는다. 받은 것은 바로 보인다.
+
+### Marker · `marker` · S
+A note between turns
+
+대화 사이의 한 줄 알림. "Conversation summarized", "Switched to Opus 5.6". `variant: "plain" | "separator"`. 줄은 장식이라 읽히지 않는다.
+
+### Prompt Input · `prompt-input` · E
+Write, attach, stop
+
+```ts
+interface PromptInputProps {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  status?: "ready" | "submitted" | "streaming" | "error"
+  onSubmit: (text: string) => void
+  onStop?: () => void
+  disabled?: boolean
+}
+```
+
+부분: `PromptInput`(form), `PromptInputTextarea`, `PromptInputActions`, `PromptInputSubmit`. 첨부와 모델 선택은 P2에서 `PromptInputActions` 안에 넣는다.
+
+- Enter로 보내고 Shift+Enter로 줄을 바꾼다. **한글 조합 중 Enter는 무시한다**(`event.isComposing`).
+- 빈 글(공백만 있는 글 포함)은 보낼 수 없고 버튼이 비활성이다.
+- 실행 중이고 글이 비어 있으면 보내기 버튼이 Stop으로 바뀐다. 글이 있으면 보내기로 남고, 어댑터의 `queue()`에 들어간다. 줄을 보여주는 Queue는 P2라서 P1에서는 입력창 위에 "1 queued"만 적는다. 보낼 수 없는 상태(TanStack의 `blocked()`)는 `disabled`로 받는다. 이때도 글은 쓸 수 있고 보내기만 막힌다.
+- 보내기와 Stop은 같은 버튼 자리를 쓰되, 바뀐 직후 300ms 동안은 누름을 무시한다. 보내려고 두 번 누르다 멈추는 일을 막는다.
+- 보낸 뒤 입력을 비우고 포커스를 유지한다.
+- Escape는 아무 일도 하지 않는다. 쓰던 글을 잃지 않게 한다.
+
+### Code Block · `code-block` · S
+Code you can copy
+
+```ts
+interface CodeBlockProps { code: string; lang?: string; title?: string; highlight?: (code: string, lang: string) => Promise<HighlightedLine[]> }
+```
+
+- 색칠이 없어도 완전한 컴포넌트다. 색칠은 나중에 붙는 덤이고, 붙을 때 크기가 바뀌지 않는다.
+- `shiki`는 따로 `registry/lib/highlight.ts`에 두고 필요한 언어만 늦게 불러온다. 결과는 **토큰 배열**로 받아 `<span>`으로 그린다. `codeToHtml`의 문자열을 `innerHTML`에 넣지 않는다.
+- 스트리밍 중에는 색칠하지 않고, 글이 150ms 멈추면 한다. 늦게 끝난 옛 결과는 버린다.
+- 복사하면 아이콘이 체크로 바뀌고 1.6초 뒤 돌아온다. 실패하면 바꾸지 않는다. "Copied"를 `role="status"`로 알린다.
+
+## Activity
+
+### Trace · `trace` · S
+The line every step is built on
+
+**가장 먼저 만든다.** Reasoning, Tool, Terminal, Subagent, Plan, Agent Inbox가 모두 이 줄을 쓴다.
+
+```ts
+interface TraceProps { steps?: Step[]; children?: Element; renderStep?: (step: () => Step) => Element }
+interface TraceLineProps { state?: StepState; children: Element }
+```
+
+부분: `Trace`(목록), `TraceItem`(펼쳐지는 묶음), `TraceTrigger`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDetail`, `TraceContent`. `children`과 `steps` 중 하나를 준다. 둘 다 있으면 `children`이 이긴다.
+
+- `steps`를 주면 `kind`에 맞는 컴포넌트로 그린다. 여기서 Reasoning과 Tool을 직접 import하면 Trace 하나를 설치해도 전부 딸려 온다. **기본 행은 제목을 보이고, 펼치면 `error`(글자 그대로)와 `steps`가 나온다. 종류별 모양은 `renderStep`으로 받는다.** 기본 행에서는 승인에 답할 수 없으니, 문서의 첫 예제에 `waiting` 단계를 Approval로 그리는 `renderStep`을 넣는다.
+- 상태와 모양은 `DESIGN.md`의 상태 표를 그대로 따른다. 반짝임은 `running` 제목에만.
+- 보여줄 내용이 없으면 버튼이 아니라 글로 그린다. Tab이 멈추지 않는다.
+- 펼친 상태는 단계가 갱신되어도 유지된다. `id`가 같으면 같은 행이다.
+- `failed`와 `waiting` 행은 처음에 펼쳐 둔다. 사용자가 한 번이라도 손대면 그 뒤로는 자동으로 여닫지 않는다.
+- 들여쓰기는 두 단계까지만 하고 그 아래는 같은 깊이로 둔다. 좁은 화면에서 글이 남는다.
+- 숫자는 `tabular-nums`. 초가 올라가도 옆이 흔들리지 않는다.
+
+### Reasoning · `reasoning` · E
+How long it thought, and about what
+
+```ts
+interface ReasoningProps { state: StepState; text?: string; startedAt?: number; endedAt?: number; open?: boolean; onOpenChange?: (open: boolean) => void }
+```
+
+`running`이면 "Thinking"과 초, 끝나면 "Thought for 12s". 시간을 모르면 "Thought"만 쓴다. 지어내지 않는다. 기본은 접힘이다. 펼치면 흐린 글로 내용이 나오고, 진행 중에는 높이를 제한해 끝부분이 보이게 한다. 글이 없으면 펼칠 수 없다.
+
+### Tool · `tool` · E A
+A call, its result or its error
+
+```ts
+interface ToolProps { step: Step; children?: Element }
+```
+
+부분: `Tool`, `ToolInput`, `ToolOutput`, `ToolError`. 접으면 Trace 한 줄이고 펼치면 입력과 결과가 나온다.
+
+- 입력이 객체면 짧은 값은 이름과 값의 목록, 나머지는 JSON 코드로 보인다. 결과가 글이면 글로, 객체면 JSON으로 보인다. 10KB를 넘으면 앞부분과 "Show all"을 둔다.
+- 오류는 `failed` 제목 아래 **무엇을 할 수 있는지**와 함께 보인다. 버튼은 `children`으로 받는다. 목업의 "Reconnect GitHub"가 그 예다.
+- 결과의 HTML은 글자로 보인다.
+
+### Terminal · `terminal` · E
+A command and its live output
+
+```ts
+interface TerminalProps { command: string; output: string; state: StepState; exitCode?: number; cwd?: string }
+```
+
+- 출력은 `role="log"`로 두되 실행 중에는 `aria-busy`. 끝나면 결과 한 문장만 알린다.
+- 맨 아래를 보고 있으면 따라가고, 위로 올리면 멈춘다. `message-scroller`는 쓰지 않는다. 질문 고정이나 위쪽 추가가 필요 없어 `registry/lib/stick-to-bottom.ts`의 작은 함수로 충분하다. Reasoning도 같은 함수를 쓴다.
+- ANSI 색은 기본 8색과 굵게만 해석하고 나머지 제어 문자는 지운다. 파서는 순수 함수로 떼어 시험한다. 캐리지 리턴(`\r`)은 그 줄을 덮어쓴다(진행 막대).
+- 줄이 많으면 마지막 1,000줄만 그리고 위에 "Show earlier output"을 둔다.
+- `failed`면 종료 코드를 글로 적는다. "Exited with 1".
+
+### Subagent · `subagent` · E
+Work handed to another agent
+
+```ts
+interface SubagentProps { step: Step; onOpen?: (id: string) => void }
+```
+
+제목은 이름과 하는 일("Researcher is reading docs"), 옆에 걸린 시간. 펼치면 `step.steps`가 Trace로 나온다. 안쪽 단계가 `waiting`이면 바깥도 `waiting`으로 보인다(`summarize`). 접혀 있어도 사람이 필요한 것을 놓치지 않게 한다.
+
+## Your turn
+
+### Approval · `approval` · E A
+Asks before it acts
+
+**대표 컴포넌트다.** 목업 홈의 가운데 카드가 기준이다.
+
+```ts
+interface ApprovalProps {
+  state: StepState
+  onRespond: (approved: boolean) => void | Promise<void>
+  request?: StepRequest
+  onAskAgain?: () => void
+  children: Element
+}
+```
+
+부분: `Approval`, `ApprovalTitle`(질문), `ApprovalPreview`(실제로 실행할 내용), `ApprovalNote`(영향), `ApprovalActions`, `ApprovalResult`(답한 뒤의 면. `title`, `note`, `children`).
+
+```tsx
+<Approval state={step.state} request={step.request} onRespond={(ok) => void chat.respond(step.request!.id, ok)}>
+  <ApprovalTitle>Run the migration on staging?</ApprovalTitle>
+  <ApprovalPreview>pnpm db:migrate --env staging</ApprovalPreview>
+  <ApprovalNote>Adds 1 table</ApprovalNote>
+  <ApprovalResult title={step.title} note={step.detail} />
+</Approval>
+```
+
+답할 때 쓰는 id는 `step.request.id`다. `step.id`는 도구 호출의 id라서 아무 일도 일어나지 않는다.
+
+- **실행될 것을 그대로 보여준다.** 명령을 줄이거나 바꿔 쓰지 않는다. 길면 스크롤한다. 잘린 명령을 승인하게 하면 안 된다.
+- Deny는 outline, Approve는 primary. 순서는 Deny, Approve. 빨강을 쓰지 않는다.
+- `waiting`일 때만 주황 테두리가 있다. 답하는 순간 사라진다.
+- 누르면 두 버튼을 바로 비활성으로 만들고 `state`가 바뀔 때까지 기다린다. 두 번 답할 수 없다. **시간이 지났다고 다시 열지 않는다.** 느린 서버에 승인과 거절이 모두 갈 수 있다. `onRespond`가 돌려준 Promise가 실패했을 때만 다시 누를 수 있게 하고 "Could not send. Try again"을 보인다.
+- 답한 뒤 카드 크기가 같다. "Running…", "Ran the migration · You approved", "You denied the migration · Nothing was changed".
+- "Nothing was changed"는 거절한 경우에만 쓴다. 실행하다 멈춘 경우에는 사실이 아닐 수 있다.
+- `queued`면 "Approved. Waiting for the other requests"를 보인다.
+- 자동으로 승인된 요청(`request.automatic`)은 "Approved automatically"로 적는다. "You approved"라고 쓰지 않는다.
+- 포커스를 옮기지 않고 `role="status"`로 질문을 한 번 알린다. **Enter나 단축키 하나로 승인되는 전역 글쇠를 넣지 않는다.** 입력 중 실수로 승인하는 일을 막는다.
+
+### Question · `question` · S E A
+Asks when it needs a choice
+
+```ts
+interface QuestionProps {
+  questions: Question[]
+  state: StepState
+  answers?: Record<string, string[]>
+  onSubmit: (answers: Record<string, string[]>) => void
+  onSkip?: () => void
+}
+```
+
+`@solidual/primitives/questionnaire`를 쓴다. 질문이 하나이고 하나만 고르며 직접 입력이 없으면 **누르는 즉시 제출한다.** 그 밖에는 Next와 Submit이 나온다. 고른 답은 바탕이 ink로 바뀌고 나머지는 50%로 흐려진다. 답한 뒤에도 무엇을 골랐는지 남는다. `allowOther`면 "Something else" 입력이 붙는다. 여기에는 이름표가 있어야 한다.
+
+즉시 제출은 마우스와 Enter에만 적용한다. 진짜 radio는 화살표로 움직이기만 해도 선택되므로, 화살표로 바뀐 것을 제출하면 안 된다.
+
+## Insight
+
+### Context Meter · `context-meter` · E A
+What fills the context window
+
+```ts
+interface ContextMeterProps { usage: ContextUsage; compact?: boolean }
+```
+
+"124k of 200k"와 8px 막대. 구간은 ink와 회색으로만 나눈다. `role="meter"`, 값은 글로도 읽힌다("124k of 200k tokens used"). 90%를 넘으면 숫자 옆에 "Almost full"을 적는다. 주황을 쓰지 않는다. 사람이 답할 일이 아니다. `limit`을 넘거나 0이어도 깨지지 않는다. `compact`는 Prompt Input 옆에 두는 작은 원이고, 눌러서 자세히 본다(P2의 Popover가 생긴 뒤).
+
+---
+
+# P2: 계획하고, 고치고, 여러 일을 본다 (15개)
+
+## Conversation
+
+### Sources · `sources` · E
+What the answer is based on
+
+`{ sources: Source[] }`. "3 sources"를 펼치면 목록이 나온다. 링크는 `safeHref`를 거치고 새 탭으로 열며 `sr-only`로 "(opens in a new tab)"을 붙인다. 바깥 사이트의 아이콘을 불러오지 않는다. 무엇을 읽는지 제3자에게 알려지기 때문이다.
+
+### Attachment · `attachment` · S
+Files sent with a message
+
+`{ attachment: Attachment; onRemove?: (id: string) => void; onRetry?: (id: string) => void }`. 이름, 크기, 상태. `uploading`이면 진행률(모르면 회전 아이콘), `failed`면 이유와 Retry. 긴 이름은 **가운데를** 줄여 확장자가 보이게 한다. 그림은 미리 보기를 넣고 크기를 먼저 잡아 둔다. 파일 고르기, 끌어 놓기, 붙여넣기는 `PromptInputAttach`가 받아 `onFiles(files)`로 넘긴다. 올리기는 사용자 코드가 한다.
+
+### Suggestion · `suggestion` · E
+A next step, one tap away
+
+`{ suggestions: string[]; onSelect: (text: string) => void }`. 알약 버튼들. 넘치면 줄을 바꾸고, `scroll`이면 한 줄로 옆으로 넘긴다. 누르면 바로 보낼지 입력창에 채울지는 사용자 코드가 정한다.
+
+### Model Selector · `model-selector` · E A
+Pick a model and effort
+
+`{ models: ModelOption[]; value: string; onValueChange: (id: string) => void; effort?: …; onEffortChange?: … }`. 8개 이하면 Dropdown Menu, 넘으면 검색이 있는 Command. 힌트는 "Slower", "Fastest"처럼 짧게. 특정 회사의 모델 목록을 코드에 넣지 않는다.
+
+## Activity
+
+### Diff · `diff` · S A
+Changed lines to accept or reject
+
+`{ file: FileChange; onDecide?: (hunkId: string, decision: "accepted" | "rejected" | undefined) => void }`. 줄마다 앞에 `+`, `-`를 넣어 색 없이도 구분된다. 줄 번호는 선택되지 않게 해서 복사하면 코드만 나온다. `onDecide`가 있으면 묶음마다 Reject, Accept가 나온다. 결정한 뒤 Undo를 누르면 `undefined`로 알린다. 500줄이 넘으면 접어 둔다. unified diff 글을 `FileChange`로 바꾸는 `parsePatch()`를 `registry/lib/patch.ts`에 두고 이름 변경, 새 파일, 끝 줄바꿈 없음까지 시험한다.
+
+### Test Results · `test-results` · E
+What passed and what did not
+
+`{ report: TestReport; onOpen?: (id: string) => void }`. 실패를 먼저, 통과는 접어서 "14 passed". 실패를 펼치면 오류가 나온다. 합계는 `cases`에서 센다. 따로 받지 않는다. 어긋날 수 있기 때문이다.
+
+### Plan · `plan` · E A
+The steps, and how far along
+
+`{ steps: Step[] }`. Trace를 쓴다. 제목 옆에 "2 of 4". 실행하면서 단계가 추가되면 목록이 자연스럽게 늘어난다. 끝난 단계를 숨기지 않는다.
+
+## Your turn
+
+### Plan Review · `plan-review` · A(개념)
+Edit the plan before it starts
+
+`{ steps: Step[]; onChange: (steps: Step[]) => void; onStart: () => void; onReject?: () => void }`. 순서 바꾸기, 고치기, 지우기, 추가. 끌기는 포인터로, 키보드는 손잡이에서 Space로 집고 화살표로 옮긴다. 옮긴 위치를 글로 알린다("Moved to 2 of 3"). 지운 단계는 바로 되돌릴 수 있다. 시작한 뒤에는 Plan으로 바뀐다.
+
+### Autonomy · `autonomy` · A(개념)
+How far it can go alone
+
+`{ value: string; levels: { value: string; label: string; description: string; confirm?: boolean }[]; onValueChange: … }`. Segmented Control 아래에 지금 설정이 뜻하는 바를 한 줄로 적는다("Commands still need approval"). `confirm`이 켜진 단계로 바꿀 때는 한 번 더 묻는다. 이 컴포넌트는 표시만 한다. **실제 제한은 서버가 해야 한다고 문서에 적는다.**
+
+### Queue · `queue` · E A
+Messages waiting their turn
+
+`{ items: QueueItem[]; onReorder: …; onRemove: …; onEdit?: …; onSendNow?: … }`. 첫 항목에 "Next". 순서 바꾸기는 Plan Review와 같은 코드(`registry/lib/reorder.ts`)를 쓴다. 비면 아무것도 그리지 않는다.
+
+### Checkpoint · `checkpoint` · E A
+A point you can go back to
+
+`{ checkpoint: Checkpoint; onRestore: (id: string) => void }`. 대화 사이의 점선과 이름. Restore를 누르면 무엇이 사라지는지 말하고 확인받는다("Later changes will be removed"). 확인은 같은 자리에서 버튼이 바뀌는 방식이다.
+
+## Many agents
+
+### Agent Inbox · `agent-inbox` · A(개념)
+Every task, yours first
+
+`{ runs: Run[]; value?: string; onValueChange?: (id: string) => void }`. `byAttention`으로 정렬한다. 위에 "1 needs you"(`needsYou`의 합). 포인터나 포커스가 목록 안에 있는 동안에는 순서를 바꾸지 않는다. 누르려던 줄이 도망가지 않게 한다. 지금 보는 줄은 `aria-current="true"`. 위아래 화살표로 옮긴다.
+
+### Run Card · `run-card` · A
+One run at a glance
+
+`{ run: Run; actions?: Element }`. 제목, 상태, 지금 하는 일, 시간, 비용. 비용을 모르면 자리를 비운다. `$0.00`으로 적지 않는다.
+
+### Agent Tree · `agent-tree` · A
+Who started whom
+
+`{ run: Run; value?: string; onValueChange?: … }`. `role="tree"`와 화살표 글쇠. 접힌 부모는 `summarize`로 아래 상태를 보인다. 좌우 화살표로 접고 편다.
+
+## Output
+
+### File Tree · `file-tree` · E
+Files it made or changed
+
+`{ files: FileChange[]; value?: string; onValueChange?: … }`. 경로 목록에서 폴더를 만든다. 하위가 하나뿐인 폴더는 `src/lib`처럼 합친다. 지운 파일은 취소선과 "Deleted". Agent Tree와 글쇠 동작을 공유한다(`registry/lib/tree.ts`).
+
+---
+
+# P3: 돌아보고, 분석하고, 결과를 연다 (8개)
+
+| 컴포넌트 | 참고 | 받는 것 | 꼭 지킬 것 |
+|---|---|---|---|
+| **Ledger** `ledger`<br>What it changed, with undo | A(개념) | `entries: LedgerEntry[]`, `onUndo(id)` | 되돌릴 수 없는 것은 버튼을 숨기지 않고 "Can't be undone"이라고 적는다. 되돌리는 동안 상태가 보인다 |
+| **Handoff** `handoff`<br>What was passed on, what was not | A(개념) | `handoff: Handoff` | 빠진 것(`omitted`)을 넘긴 것과 똑같이 잘 보이게 한다. 이유가 있으면 함께 |
+| **Lanes** `lanes`<br>Who worked when | A(개념) | `lanes: { id; title; spans: Span[] }[]`, `now?` | 모든 줄이 같은 시간축을 쓴다. 최소 폭 2px. 같은 내용을 표로도 읽을 수 있다 |
+| **Waterfall** `waterfall`<br>Where the time went | A | `spans: Span[]`, `value?`, `onValueChange?` | 제목과 시간은 막대 밖에 둔다. 가장 오래 걸린 단계를 글로 표시한다. 1,000개까지 끊기지 않는다 |
+| **Usage** `usage`<br>Tokens and cost against a budget | A | `cost`, `budget?`, `usage?: TokenUsage`, `format?` | 예산을 넘으면 "Over budget"을 적는다. 예산이 없으면 막대도 없다 |
+| **Recap** `recap`<br>What happened while you were away | A(개념) | `runs: Run[]`, `since`, `onOpen(state)` | 필요한 것, 실패, 완료 순. 수는 `runs`에서 센다. 아무 일도 없으면 "Nothing new" |
+| **Artifact** `artifact`<br>A document beside the chat | E | `title`, `version?`, `versions?`, `children`, `onClose?` | 새 판이 와도 보던 판을 유지하고 "New version"만 알린다 |
+| **Web Preview** `web-preview`<br>The page it just built, running | E | `url`, `sandbox?`, `onNavigate?`, `onReload?` | 아래 |
+
+**Web Preview의 보안.** `iframe`의 기본 `sandbox`는 `allow-scripts allow-forms`다. `allow-same-origin`은 기본으로 주지 않는다. 앱과 같은 출처의 페이지에서 `allow-scripts`와 함께 쓰면 격리가 풀린다. 필요한 사람만 켜고, 미리 보기는 다른 출처에서 내보내라고 문서에 적는다. `http`와 `https`만 열고 `referrerpolicy="no-referrer"`를 준다.
+
+---
+
+# 블록 4개
+
+`registry/blocks/`. 컴포넌트를 조립한 한 화면이다. 데이터는 `data.ts`의 예시로 두고 prop으로 바꿀 수 있게 한다. 창이 아니라 **자기 폭**에 맞춰 바뀐다(container query 980, 860, 680, 560px). 모양은 목업의 Blocks 화면이 기준이다.
+
+| 블록 | 설명 | 쓰는 컴포넌트 | 언제 |
+|---|---|---|---|
+| **Workspace** `workspace` | One agent, its plan and its changes. | agent-inbox, message-scroller, message, stream-text, reasoning, tool, subagent, approval, prompt-input, plan, file-tree, diff, context-meter | P2 뒤 |
+| **Approval inbox** `approval-inbox` | Every open request, with the reason beside it. | agent-inbox, approval, diff, trace | P2 뒤 |
+| **Mission control** `mission-control` | Several agents on one task, and what needs you. | agent-tree, lanes, approval, question | P3 뒤 |
+| **Run inspector** `run-inspector` | Where a finished run spent its time and money. | waterfall, usage, context-meter | P3 뒤 |
+
+좁은 폭에서 가장 먼저 남는 것은 사람이 답할 것이다. Workspace는 대화와 승인을, Mission control은 "Needs you"를 위로 올린다.

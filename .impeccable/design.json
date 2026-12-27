@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T16:42:59Z",
+  "title": "Design System: solidual",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "light-dark(#fff,#0c0c0e)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ],
+        "cssVariable": "--bg"
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark)",
+        "canonical": "light-dark(#fff,#0c0c0e)",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(73% 0.003 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--bg"
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "light-dark(#f5f5f6,#121215)",
+        "tonalRamp": [
+          "oklch(15% 0.000 286)",
+          "oklch(27% 0.001 286)",
+          "oklch(38% 0.001 286)",
+          "oklch(50% 0.001 286)",
+          "oklch(61% 0.001 286)",
+          "oklch(73% 0.001 286)",
+          "oklch(84% 0.001 286)",
+          "oklch(95% 0.000 286)"
+        ],
+        "cssVariable": "--wall"
+      },
+      "wall-dark": {
+        "role": "neutral",
+        "displayName": "Wall (dark)",
+        "canonical": "light-dark(#f5f5f6,#121215)",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(50% 0.006 286)",
+          "oklch(61% 0.006 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--wall"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "light-dark(#fff,#19191d)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ],
+        "cssVariable": "--card"
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Card (dark)",
+        "canonical": "light-dark(#fff,#19191d)",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(27% 0.005 286)",
+          "oklch(38% 0.007 286)",
+          "oklch(50% 0.008 286)",
+          "oklch(61% 0.008 286)",
+          "oklch(73% 0.006 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.002 286)"
+        ],
+        "cssVariable": "--card"
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "light-dark(#f3f3f5,#242429)",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(38% 0.002 286)",
+          "oklch(50% 0.003 286)",
+          "oklch(61% 0.003 286)",
+          "oklch(73% 0.002 286)",
+          "oklch(84% 0.001 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--fill"
+      },
+      "fill-dark": {
+        "role": "neutral",
+        "displayName": "Fill (dark)",
+        "canonical": "light-dark(#f3f3f5,#242429)",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(38% 0.008 286)",
+          "oklch(50% 0.009 286)",
+          "oklch(61% 0.009 286)",
+          "oklch(73% 0.007 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.002 286)"
+        ],
+        "cssVariable": "--fill"
+      },
+      "fill-strong": {
+        "role": "neutral",
+        "displayName": "Fill Strong",
+        "canonical": "light-dark(#e9e9ec,#2e2e34)",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(38% 0.003 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(73% 0.003 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--fill2"
+      },
+      "fill-strong-dark": {
+        "role": "neutral",
+        "displayName": "Fill Strong (dark)",
+        "canonical": "light-dark(#e9e9ec,#2e2e34)",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(38% 0.009 286)",
+          "oklch(50% 0.011 286)",
+          "oklch(61% 0.011 286)",
+          "oklch(73% 0.008 286)",
+          "oklch(84% 0.005 286)",
+          "oklch(95% 0.002 286)"
+        ],
+        "cssVariable": "--fill2"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "light-dark(#111114,#f2f2f4)",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(50% 0.006 286)",
+          "oklch(61% 0.006 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--fg"
+      },
+      "ink-dark": {
+        "role": "primary",
+        "displayName": "Ink (dark)",
+        "canonical": "light-dark(#111114,#f2f2f4)",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(38% 0.002 286)",
+          "oklch(50% 0.003 286)",
+          "oklch(61% 0.003 286)",
+          "oklch(73% 0.002 286)",
+          "oklch(84% 0.001 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--fg"
+      },
+      "ink-hover": {
+        "role": "primary",
+        "displayName": "Ink Hover",
+        "canonical": "light-dark(#33333a,#d6d6db)",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.007 286)",
+          "oklch(38% 0.010 286)",
+          "oklch(50% 0.012 286)",
+          "oklch(61% 0.012 286)",
+          "oklch(73% 0.009 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "ink-hover-dark": {
+        "role": "primary",
+        "displayName": "Ink Hover (dark)",
+        "canonical": "light-dark(#33333a,#d6d6db)",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.006 286)",
+          "oklch(50% 0.007 286)",
+          "oklch(61% 0.007 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "light-dark(#62626b,#a2a2ac)",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(27% 0.008 286)",
+          "oklch(38% 0.012 286)",
+          "oklch(50% 0.014 286)",
+          "oklch(61% 0.014 286)",
+          "oklch(73% 0.011 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.003 286)"
+        ],
+        "cssVariable": "--mut"
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "light-dark(#62626b,#a2a2ac)",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(27% 0.009 286)",
+          "oklch(38% 0.012 286)",
+          "oklch(50% 0.014 286)",
+          "oklch(61% 0.014 286)",
+          "oklch(73% 0.011 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.003 286)"
+        ],
+        "cssVariable": "--mut"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(rgb(17 17 20/.09),rgb(255 255 255/.1))",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(50% 0.006 286)",
+          "oklch(61% 0.006 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ],
+        "cssVariable": "--ring"
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "light-dark(rgb(17 17 20/.09),rgb(255 255 255/.1))",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ],
+        "cssVariable": "--ring"
+      },
+      "your-turn": {
+        "role": "secondary",
+        "displayName": "Your Turn",
+        "canonical": "light-dark(#c2410c,#ff9a5c)",
+        "tonalRamp": [
+          "oklch(15% 0.061 38)",
+          "oklch(27% 0.104 38)",
+          "oklch(38% 0.148 38)",
+          "oklch(50% 0.174 38)",
+          "oklch(61% 0.174 38)",
+          "oklch(73% 0.130 38)",
+          "oklch(84% 0.078 38)",
+          "oklch(95% 0.035 38)"
+        ],
+        "cssVariable": "--wait"
+      },
+      "your-turn-dark": {
+        "role": "secondary",
+        "displayName": "Your Turn (dark)",
+        "canonical": "light-dark(#c2410c,#ff9a5c)",
+        "tonalRamp": [
+          "oklch(15% 0.061 38)",
+          "oklch(27% 0.104 38)",
+          "oklch(38% 0.148 38)",
+          "oklch(50% 0.174 38)",
+          "oklch(61% 0.174 38)",
+          "oklch(73% 0.130 38)",
+          "oklch(84% 0.078 38)",
+          "oklch(95% 0.035 38)"
+        ],
+        "cssVariable": "--wait"
+      },
+      "your-turn-tint": {
+        "role": "secondary",
+        "displayName": "Your Turn Tint",
+        "canonical": "light-dark(#fff3ea,#33211a)",
+        "tonalRamp": [
+          "oklch(15% 0.061 38)",
+          "oklch(27% 0.104 38)",
+          "oklch(38% 0.148 38)",
+          "oklch(50% 0.174 38)",
+          "oklch(61% 0.174 38)",
+          "oklch(73% 0.130 38)",
+          "oklch(84% 0.078 38)",
+          "oklch(95% 0.035 38)"
+        ],
+        "cssVariable": "--waitbg"
+      },
+      "your-turn-tint-dark": {
+        "role": "secondary",
+        "displayName": "Your Turn Tint (dark)",
+        "canonical": "light-dark(#fff3ea,#33211a)",
+        "tonalRamp": [
+          "oklch(15% 0.061 38)",
+          "oklch(27% 0.104 38)",
+          "oklch(38% 0.148 38)",
+          "oklch(50% 0.174 38)",
+          "oklch(61% 0.174 38)",
+          "oklch(73% 0.130 38)",
+          "oklch(84% 0.078 38)",
+          "oklch(95% 0.035 38)"
+        ],
+        "cssVariable": "--waitbg"
+      },
+      "failure": {
+        "role": "tertiary",
+        "displayName": "Failure",
+        "canonical": "light-dark(#c01c28,#ff8088)",
+        "tonalRamp": [
+          "oklch(15% 0.068 25)",
+          "oklch(27% 0.117 25)",
+          "oklch(38% 0.166 25)",
+          "oklch(50% 0.196 25)",
+          "oklch(61% 0.196 25)",
+          "oklch(73% 0.147 25)",
+          "oklch(84% 0.088 25)",
+          "oklch(95% 0.039 25)"
+        ],
+        "cssVariable": "--bad"
+      },
+      "failure-dark": {
+        "role": "tertiary",
+        "displayName": "Failure (dark)",
+        "canonical": "light-dark(#c01c28,#ff8088)",
+        "tonalRamp": [
+          "oklch(15% 0.068 25)",
+          "oklch(27% 0.117 25)",
+          "oklch(38% 0.166 25)",
+          "oklch(50% 0.196 25)",
+          "oklch(61% 0.196 25)",
+          "oklch(73% 0.147 25)",
+          "oklch(84% 0.088 25)",
+          "oklch(95% 0.039 25)"
+        ],
+        "cssVariable": "--bad"
+      },
+      "failure-tint": {
+        "role": "tertiary",
+        "displayName": "Failure Tint",
+        "canonical": "light-dark(#fdeeef,#351c20)",
+        "tonalRamp": [
+          "oklch(15% 0.068 25)",
+          "oklch(27% 0.117 25)",
+          "oklch(38% 0.166 25)",
+          "oklch(50% 0.196 25)",
+          "oklch(61% 0.196 25)",
+          "oklch(73% 0.147 25)",
+          "oklch(84% 0.088 25)",
+          "oklch(95% 0.039 25)"
+        ],
+        "cssVariable": "--badbg"
+      },
+      "failure-tint-dark": {
+        "role": "tertiary",
+        "displayName": "Failure Tint (dark)",
+        "canonical": "light-dark(#fdeeef,#351c20)",
+        "tonalRamp": [
+          "oklch(15% 0.068 25)",
+          "oklch(27% 0.117 25)",
+          "oklch(38% 0.166 25)",
+          "oklch(50% 0.196 25)",
+          "oklch(61% 0.196 25)",
+          "oklch(73% 0.147 25)",
+          "oklch(84% 0.088 25)",
+          "oklch(95% 0.039 25)"
+        ],
+        "cssVariable": "--badbg"
+      },
+      "added": {
+        "role": "tertiary",
+        "displayName": "Added",
+        "canonical": "light-dark(#0a6640,#7fd6ab)",
+        "tonalRamp": [
+          "oklch(15% 0.035 159)",
+          "oklch(27% 0.061 159)",
+          "oklch(38% 0.086 159)",
+          "oklch(50% 0.101 159)",
+          "oklch(61% 0.101 159)",
+          "oklch(73% 0.076 159)",
+          "oklch(84% 0.045 159)",
+          "oklch(95% 0.020 159)"
+        ],
+        "cssVariable": "--add"
+      },
+      "added-dark": {
+        "role": "tertiary",
+        "displayName": "Added (dark)",
+        "canonical": "light-dark(#0a6640,#7fd6ab)",
+        "tonalRamp": [
+          "oklch(15% 0.035 159)",
+          "oklch(27% 0.061 159)",
+          "oklch(38% 0.086 159)",
+          "oklch(50% 0.101 159)",
+          "oklch(61% 0.101 159)",
+          "oklch(73% 0.076 159)",
+          "oklch(84% 0.045 159)",
+          "oklch(95% 0.020 159)"
+        ],
+        "cssVariable": "--add"
+      },
+      "added-tint": {
+        "role": "tertiary",
+        "displayName": "Added Tint",
+        "canonical": "light-dark(#e9f7ef,#16291f)",
+        "tonalRamp": [
+          "oklch(15% 0.035 159)",
+          "oklch(27% 0.061 159)",
+          "oklch(38% 0.086 159)",
+          "oklch(50% 0.101 159)",
+          "oklch(61% 0.101 159)",
+          "oklch(73% 0.076 159)",
+          "oklch(84% 0.045 159)",
+          "oklch(95% 0.020 159)"
+        ],
+        "cssVariable": "--addbg"
+      },
+      "added-tint-dark": {
+        "role": "tertiary",
+        "displayName": "Added Tint (dark)",
+        "canonical": "light-dark(#e9f7ef,#16291f)",
+        "tonalRamp": [
+          "oklch(15% 0.035 159)",
+          "oklch(27% 0.061 159)",
+          "oklch(38% 0.086 159)",
+          "oklch(50% 0.101 159)",
+          "oklch(61% 0.101 159)",
+          "oklch(73% 0.076 159)",
+          "oklch(84% 0.045 159)",
+          "oklch(95% 0.020 159)"
+        ],
+        "cssVariable": "--addbg"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home section headings."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Component and docs page titles."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Headings inside docs pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and group headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One muted line under a title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default page text."
+      },
+      "ui": {
+        "displayName": "Ui",
+        "purpose": "Everything inside a component."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges and keyboard hints."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Commands, code, state keys and terminal output."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 0 0 1px var(--ring), 0 1px 2px light-dark(rgb(17 17 20/.04),transparent), 0 6px 16px -8px light-dark(rgb(17 17 20/.1),transparent)",
+        "purpose": "cards, app frames and code blocks."
+      },
+      {
+        "name": "control",
+        "value": "0 0 0 1px var(--ring), 0 1px 2px light-dark(rgb(17 17 20/.05),transparent)",
+        "purpose": "outline buttons."
+      },
+      {
+        "name": "live-request",
+        "value": "0 0 0 1.5px var(--wait), 0 8px 20px -10px light-dark(rgb(194 65 12/.35),transparent)",
+        "purpose": "a card that is waiting for an answer."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 1px var(--fg), 0 0 0 4px var(--ring)",
+        "purpose": "the prompt input while focused."
+      },
+      {
+        "name": "dialog",
+        "value": "var(--sh), 0 24px 60px -20px rgb(0 0 0/.35)",
+        "purpose": "the search dialog, over a 32% black backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "Anything that moves; --out."
+      },
+      {
+        "name": "color-fade",
+        "value": "150ms ease",
+        "purpose": "Color, background and opacity fades."
+      },
+      {
+        "name": "press",
+        "value": "transform 160ms var(--out) to scale(.97)",
+        "purpose": "Buttons, icon buttons and options."
+      },
+      {
+        "name": "swap",
+        "value": "200ms var(--out); opacity, scale(.98), blur(2px)",
+        "purpose": "Changing faces of one card or icon."
+      },
+      {
+        "name": "live-ring",
+        "value": "box-shadow 250ms ease",
+        "purpose": "A request starting or ending."
+      },
+      {
+        "name": "enter",
+        "value": "300ms var(--out); opacity, translateY(4px)",
+        "purpose": "New lines in a run."
+      },
+      {
+        "name": "running-icon",
+        "value": ".8s linear infinite",
+        "purpose": "Only while running; off with reduced motion."
+      },
+      {
+        "name": "running-shimmer",
+        "value": "1.8s linear infinite",
+        "purpose": "14px trace text only; off with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wall-two-columns",
+        "value": "1020px"
+      },
+      {
+        "name": "docs-stack",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "680px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "400px"
+      },
+      {
+        "name": "smallest-phone",
+        "value": "350px"
+      },
+      {
+        "name": "workspace-two-columns (container)",
+        "value": "980px"
+      },
+      {
+        "name": "two-panel-stack (container)",
+        "value": "860px"
+      },
+      {
+        "name": "workspace-stack (container)",
+        "value": "680px"
+      },
+      {
+        "name": "timeline-compact (container)",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The answer that moves the run forward.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Approve</button>",
+      "css": ".ds-btn-primary{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:16px;font:500 14px/20px var(--sans);white-space:nowrap;cursor:pointer;background:var(--fg);color:var(--bg);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ds-btn-primary::after{content:\"\";position:absolute;inset:-6px -2px}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-btn-primary:disabled{opacity:.4;cursor:default;transform:none}@media(hover:hover) and (pointer:fine){.ds-btn-primary:not(:disabled):hover{background:light-dark(#33333a,#d6d6db)}}@media(prefers-reduced-motion:reduce){.ds-btn-primary:active{transform:none}}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The other answer beside a primary button.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Deny</button>",
+      "css": ".ds-btn-outline{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:16px;font:500 14px/20px var(--sans);white-space:nowrap;cursor:pointer;background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.05),transparent);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ds-btn-outline::after{content:\"\";position:absolute;inset:-6px -2px}.ds-btn-outline:active{transform:scale(.97)}.ds-btn-outline:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-btn-outline:disabled{opacity:.4;cursor:default;transform:none}@media(hover:hover) and (pointer:fine){.ds-btn-outline:not(:disabled):hover{background:var(--fill)}}@media(prefers-reduced-motion:reduce){.ds-btn-outline:active{transform:none}}"
+    },
+    {
+      "name": "Soft Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Settings and undo.",
+      "html": "<button type=\"button\" class=\"ds-btn-soft\">Ask before running</button>",
+      "css": ".ds-btn-soft{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:16px;font:500 14px/20px var(--sans);white-space:nowrap;cursor:pointer;background:var(--fill);color:var(--fg);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ds-btn-soft::after{content:\"\";position:absolute;inset:-6px -2px}.ds-btn-soft:active{transform:scale(.97)}.ds-btn-soft:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-btn-soft:disabled{opacity:.4;cursor:default;transform:none}@media(hover:hover) and (pointer:fine){.ds-btn-soft:not(:disabled):hover{background:var(--fill2)}}@media(prefers-reduced-motion:reduce){.ds-btn-soft:active{transform:none}}"
+    },
+    {
+      "name": "Trace",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "The six shared states with their icons.",
+      "html": "<div class=\"ds-trace\"><div class=\"ds-tl ds-queued\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10.1 2.18a10 10 0 0 1 3.8 0M13.9 21.82a10 10 0 0 1-3.8 0M17.6 3.72a10 10 0 0 1 2.7 2.7M2.18 13.9a10 10 0 0 1 0-3.8M20.28 17.6a10 10 0 0 1-2.7 2.7M21.82 10.1a10 10 0 0 1 0 3.8M3.72 6.4a10 10 0 0 1 2.7-2.7M6.4 20.28a10 10 0 0 1-2.7-2.7\"/></svg><span class=\"ds-text\">Tests are next</span></div><div class=\"ds-tl ds-running\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.2-8.56\"/></svg><span class=\"ds-text\">Running tests</span><small>8s</small></div><div class=\"ds-tl ds-waiting\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M10 15V9M14 15V9\"/></svg><span class=\"ds-text\">Run the tests?</span></div><div class=\"ds-tl ds-done\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0m-13 0 2 2 4-4\"/></svg><span class=\"ds-text\">Tests passed</span><small>8s</small></div><div class=\"ds-tl ds-failed\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0m-7-3-6 6m0-6 6 6\"/></svg><span class=\"ds-text\">1 test failed</span></div><div class=\"ds-tl ds-stopped\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9h6v6H9z\"/></svg><span class=\"ds-text\">Tests stopped</span></div></div>",
+      "css": ".ds-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ds-trace{display:grid;gap:10px;font:14px/20px var(--sans)}.ds-tl{display:flex;align-items:center;gap:8px;min-height:20px;color:var(--mut)}.ds-tl small{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-queued{color:light-dark(#6a6a74,#92929c)}.ds-waiting{color:var(--fg)}.ds-waiting .ds-i{color:var(--wait)}.ds-failed{color:var(--bad)}.ds-running .ds-i{animation:ds-spin .8s linear infinite}.ds-running .ds-text{background:linear-gradient(90deg,var(--mut) 35%,var(--fg) 50%,var(--mut) 65%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ds-shimmer 1.8s linear infinite}@keyframes ds-spin{to{transform:rotate(1turn)}}@keyframes ds-shimmer{to{background-position:-50% 0}}@media(prefers-reduced-motion:reduce){.ds-running .ds-i,.ds-running .ds-text{animation:none}.ds-running .ds-text{background:none;color:var(--fg)}}"
+    },
+    {
+      "name": "Approval",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A live request with the exact command and two answers.",
+      "html": "<div class=\"ds-approval\"><div class=\"ds-ask\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m4 17 6-6-6-6M12 19h8\"/></svg><span>Run the migration on staging?</span></div><div class=\"ds-code\">pnpm db:migrate --env staging</div><div class=\"ds-actions\"><span class=\"ds-note\">Adds 1 table</span><button type=\"button\" class=\"ds-btn-outline\">Deny</button><button type=\"button\" class=\"ds-btn-primary\">Approve</button></div></div>",
+      "css": ".ds-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ds-approval{box-sizing:border-box;background:var(--card);color:var(--fg);border-radius:20px;padding:16px;font:14px/20px var(--sans);display:grid;gap:12px;box-shadow:0 0 0 1.5px var(--wait),0 8px 20px -10px light-dark(rgb(194 65 12/.35),transparent);transition:box-shadow 250ms ease}.ds-ask,.ds-actions{display:flex;align-items:center;gap:8px}.ds-ask{font-weight:500}.ds-code{font:13px/20px var(--mono);background:var(--fill);border-radius:10px;padding:9px 12px;overflow-wrap:anywhere}.ds-note{color:var(--mut);margin-right:auto}.ds-btn-primary{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:16px;font:500 14px/20px var(--sans);white-space:nowrap;cursor:pointer;background:var(--fg);color:var(--bg);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ds-btn-primary::after{content:\"\";position:absolute;inset:-6px -2px}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-btn-primary:disabled{opacity:.4;cursor:default;transform:none}@media(hover:hover) and (pointer:fine){.ds-btn-primary:not(:disabled):hover{background:light-dark(#33333a,#d6d6db)}}@media(prefers-reduced-motion:reduce){.ds-btn-primary:active{transform:none}}.ds-btn-outline{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:16px;font:500 14px/20px var(--sans);white-space:nowrap;cursor:pointer;background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.05),transparent);transition:transform 160ms var(--out),background-color 150ms ease,opacity 150ms ease}.ds-btn-outline::after{content:\"\";position:absolute;inset:-6px -2px}.ds-btn-outline:active{transform:scale(.97)}.ds-btn-outline:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-btn-outline:disabled{opacity:.4;cursor:default;transform:none}@media(hover:hover) and (pointer:fine){.ds-btn-outline:not(:disabled):hover{background:var(--fill)}}@media(prefers-reduced-motion:reduce){.ds-btn-outline:active{transform:none}}"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Neutral, request and failure labels.",
+      "html": "<span class=\"ds-badges\"><span class=\"ds-badge\">Version 3</span><span class=\"ds-badge ds-badge-waiting\">1 needs you</span><span class=\"ds-badge ds-badge-failed\">1 failed</span></span>",
+      "css": ".ds-badges{display:inline-flex;gap:8px}.ds-badge{font:500 12px/20px var(--sans);padding:0 8px;border-radius:10px;background:var(--fill);color:var(--mut);white-space:nowrap}.ds-badge-waiting{background:var(--waitbg);color:var(--wait)}.ds-badge-failed{background:var(--badbg);color:var(--bad)}"
+    },
+    {
+      "name": "Question Option",
+      "kind": "button",
+      "refersTo": "option",
+      "description": "One choice in a question; selected inverts to ink.",
+      "html": "<div class=\"ds-options\"><button type=\"button\" class=\"ds-option\" aria-pressed=\"true\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M18 9a9 9 0 0 1-9 9\"/></svg>A new branch</button><button type=\"button\" class=\"ds-option\" aria-pressed=\"false\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M18 9a9 9 0 0 1-9 9\"/></svg>Straight to main</button></div>",
+      "css": ".ds-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ds-options{display:grid;gap:6px}.ds-option{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px;border:0;border-radius:11px;background:var(--fill);color:var(--fg);font:14px/20px var(--sans);text-align:left;cursor:pointer;transition:transform 160ms var(--out),background-color 150ms ease}.ds-option:active{transform:scale(.97)}.ds-option:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-option[aria-pressed=true]{background:var(--fg);color:var(--bg)}@media(hover:hover) and (pointer:fine){.ds-option:not([aria-pressed=true]):hover{background:var(--fill2)}}@media(prefers-reduced-motion:reduce){.ds-option:active{transform:none}}"
+    },
+    {
+      "name": "Prompt Input",
+      "kind": "input",
+      "refersTo": "card",
+      "description": "Message the agent; focus rings the whole card.",
+      "html": "<div class=\"ds-prompt\"><textarea class=\"ds-textarea\" aria-label=\"Message the agent\" placeholder=\"Ask for a change\"></textarea><div class=\"ds-prompt-row\"><button type=\"button\" class=\"ds-send\" aria-label=\"Send\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7M12 19V5\"/></svg></button></div></div>",
+      "css": ".ds-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ds-prompt{box-sizing:border-box;background:var(--card);color:var(--fg);border-radius:20px;padding:16px;font:14px/20px var(--sans);box-shadow:var(--sh)}.ds-prompt:focus-within{box-shadow:0 0 0 1px var(--fg),0 0 0 4px var(--ring)}.ds-textarea{display:block;box-sizing:border-box;width:100%;height:44px;padding:0;border:0;outline:0;resize:none;background:none;color:inherit;font:14px/20px var(--sans)}.ds-textarea::placeholder{color:var(--mut)}@media(pointer:coarse){.ds-textarea{font-size:16px}}.ds-prompt-row{display:flex;justify-content:flex-end;margin-top:8px}.ds-send{width:32px;height:32px;border:0;padding:0;border-radius:16px;display:grid;place-items:center;background:var(--fg);color:var(--bg);cursor:pointer;transition:transform 160ms var(--out)}.ds-send:active{transform:scale(.97)}.ds-send:focus-visible{outline:2px solid var(--fg);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ds-send:active{transform:none}}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "button-soft",
+      "description": "Switches between views of the same thing.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Block\"><button type=\"button\" aria-pressed=\"false\">Workspace</button><button type=\"button\" aria-pressed=\"true\">Mission control</button></div>",
+      "css": ".ds-seg{display:inline-flex;background:var(--fill);border-radius:18px;padding:3px}.ds-seg button{height:30px;padding:0 13px;border:0;border-radius:15px;background:none;font:500 14px/30px var(--sans);color:var(--mut);white-space:nowrap;cursor:pointer;transition:color 150ms ease}.ds-seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 0 0 1px var(--ring),0 1px 2px light-dark(rgb(17 17 20/.06),transparent)}.ds-seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ds-seg button:active{color:var(--fg)}@media(hover:hover) and (pointer:fine){.ds-seg button:hover{color:var(--fg)}}"
+    },
+    {
+      "name": "Diff",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Added and removed lines, edge to edge.",
+      "html": "<div class=\"ds-diff\"><div>const id = event.id</div><div class=\"ds-del\">if (seen.has(id)) return</div><div class=\"ds-add\">const fresh = await claim(id)</div><div class=\"ds-add\">if (!fresh) return</div></div>",
+      "css": ".ds-diff{background:var(--card);color:var(--fg);border-radius:20px;box-shadow:var(--sh);padding:16px 0;font:13px/22px var(--mono);white-space:pre;overflow-x:auto}.ds-diff div{box-sizing:border-box;padding:0 16px;width:max-content;min-width:100%}.ds-add{background:var(--addbg);color:var(--add)}.ds-del{background:var(--badbg);color:var(--bad)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Run",
+    "overview": "The interface is one agent run you can watch, interrupt and answer. Working components carry the page, so the frame around them stays familiar: white cards on a pale neutral wall, hairline rings, near-black actions, and Geist throughout. Nothing decorative competes with the state of the work.\n\nColor is information. Neutral covers everything that is going well, orange marks the moment a person must answer, red marks failure, and green appears only on added code. A screen with no color is a screen that needs nothing from you.\n\nLight and dark are equal. Every color token is a `light-dark()` pair that follows the system setting, and `data-theme` on the root can force either one.",
+    "keyCharacteristics": [
+      "Neutral white and gray surfaces with hairline rings.",
+      "One near-black action color that inverts in dark mode.",
+      "Orange, red and green reserved for meaning.",
+      "Six shared states, each with its own icon and plain words.",
+      "Pill controls inside 20px cards inside 24px frames.",
+      "Short motion that explains a change of state."
+    ],
+    "rules": [
+      {
+        "name": "The Your Turn Rule",
+        "body": "Orange means a person must answer. If nobody has to act, it is not orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Failure Rule",
+        "body": "Red means something failed or a line was removed. Deny, Stop and other cautious actions stay neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Added Lines Rule",
+        "body": "Green belongs to added lines in a diff. Done is a neutral check, never green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shimmer Size Rule",
+        "body": "The running shimmer is only for 14px trace text. At display size the words stay solid and only the icon turns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Numbers Rule",
+        "body": "Times, costs and counts use tabular figures so a ticking value never moves its neighbors.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Ring Rule",
+        "body": "Edges are 1px rings in the hairline color. Only a live request gets a heavier, colored ring, and it loses it the moment the person answers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Six States Rule",
+        "body": "Every component uses these six states, these icons and nothing else. The words always say the state too; color and icon never carry it alone.",
+        "section": "components"
+      },
+      {
+        "name": "The Same Size Rule",
+        "body": "An approval keeps its size when it changes state. Both faces share one grid cell and cross-fade, so nothing around the card moves.",
+        "section": "components"
+      },
+      {
+        "name": "The 300ms Rule",
+        "body": "No transition runs longer than 300ms. Only the running icon and shimmer loop.",
+        "section": "components"
+      },
+      {
+        "name": "The Quiet Motion Rule",
+        "body": "With reduced motion, the running icon and shimmer stop, running text turns solid ink, press scale, swap blur and entry movement go away, and streamed text appears at once. Opacity fades stay.",
+        "section": "components"
+      },
+      {
+        "name": "The Fine Pointer Rule",
+        "body": "Hover styles apply only under `(hover:hover) and (pointer:fine)`, and change color only.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do use orange (#c2410c / #ff9a5c) only when a person must answer.",
+      "Do pair every state with its shared icon and plain words.",
+      "Do define each color as a `light-dark()` pair and check both themes.",
+      "Do keep a card the same size when its state changes, by stacking both faces in one grid cell.",
+      "Do write UI copy in short, plain English with sentence case: \"Run the migration on staging?\", \"You approved\", \"Nothing was changed\".",
+      "Do name the action on a button: Approve, Deny, Ask again, Undo.",
+      "Do say when tasks, prices and times are sample data.",
+      "Do keep 32px controls reachable with a 44px touch height."
+    ],
+    "donts": [
+      "Don't use red for Deny or Stop; red is for failure and removed lines.",
+      "Don't use green for done or success; green is for added lines in a diff.",
+      "Don't put the running shimmer on text larger than 14px trace text.",
+      "Don't add a seventh state or a second icon for an existing one.",
+      "Don't run a transition longer than 300ms, or scale anything on hover.",
+      "Don't let hover styles reach touch devices.",
+      "Don't set prose in Geist Mono; keep it for commands, code and state keys."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "7a44baf2d25aca95a3a600d224bd9208eebb16fca06ad06fa7f8e8cf3b70b54f"
+  }
+}

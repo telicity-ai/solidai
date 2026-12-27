@@ -1,0 +1,26 @@
+{
+  "name": "reference",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "tsc -p . && vitest run" },
+  "dependencies": {
+    "@kobalte/core": "2.1.2",
+    "@solidjs/web": "2.0.6",
+    "@tanstack/ai": "1.16.0",
+    "@tanstack/ai-client": "1.6.0",
+    "ai": "7.1.21",
+    "clsx": "^2",
+    "lucide": "1.96.0",
+    "marked": "18.4.4",
+    "solid-js": "2.0.6",
+    "tailwind-merge": "3.7.3",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "jsdom": "latest",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
