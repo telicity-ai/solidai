@@ -66,8 +66,7 @@ function controller(props: MessageScrollerProviderProps) {
       row.getBoundingClientRect().top - top() + v.scrollTop
     const max = () => Math.max(0, v.scrollHeight - v.clientHeight)
     const isAnchor = (r: HTMLElement) => r.dataset.scrollAnchor === "true"
-    function sample() {
-      last = v.scrollTop
+    function firstVisible() {
       const start = top()
       let lo = 0,
         hi = rows.length
@@ -78,6 +77,38 @@ function controller(props: MessageScrollerProviderProps) {
           lo = mid + 1
         else hi = mid
       }
+      return lo
+    }
+    // Auto-sized rows can resolve after ResizeObserver in WebKit and Firefox.
+    // Measure a bounded window ahead of scrolling, then return rows to CSS.
+    const kept = new Map<HTMLElement, string>()
+    function prepare(lo: number) {
+      const near = rows[lo] ?? rows.at(-1)
+      if (
+        !kept.size &&
+        (!near || getComputedStyle(near).contentVisibility !== "auto")
+      )
+        return
+      const range = new Set(rows.slice(Math.max(0, lo - 40), lo + 40))
+      for (const [el, old] of kept)
+        if (!range.has(el)) {
+          if (el.style.contentVisibility === "visible")
+            el.style.contentVisibility = old
+          kept.delete(el)
+        }
+      const add = Array.from(range).filter(
+        (el) =>
+          !kept.has(el) && getComputedStyle(el).contentVisibility === "auto",
+      )
+      for (const el of add) {
+        kept.set(el, el.style.contentVisibility)
+        el.style.contentVisibility = "visible"
+      }
+    }
+    function sample() {
+      last = v.scrollTop
+      const start = top(),
+        lo = firstVisible()
       reading = rows[lo]
       if (reading) offset = y(reading)
       const threshold = props.scrollEdgeThreshold ?? 8
@@ -129,7 +160,25 @@ function controller(props: MessageScrollerProviderProps) {
       timer = 0
       setMoving(false)
     }
+    let intentFrame = 0
+    function clearIntent() {
+      cancelAnimationFrame(intentFrame)
+      intentFrame = 0
+    }
+    // Pause until the browser has had a chance to scroll this viewport.
+    function intent() {
+      if (!following && !anchor && !frame) return
+      stop()
+      clearIntent()
+      intentFrame = requestAnimationFrame(() => {
+        intentFrame = requestAnimationFrame(() => {
+          intentFrame = 0
+          layout()
+        })
+      })
+    }
     function interrupt() {
+      clearIntent()
       stop()
       following = false
       anchor = undefined
@@ -182,13 +231,16 @@ function controller(props: MessageScrollerProviderProps) {
         : ""
     }
     function edge(end: boolean, o?: Options) {
+      clearIntent()
       anchor = undefined
       following = end
       space(0)
+      prepare(end ? rows.length : 0)
       move(end ? max() : 0, o)
       return true
     }
     function place(row: HTMLElement, keep: boolean, o?: Options) {
+      clearIntent()
       const style = getComputedStyle(content)
       const a = parseFloat(style.paddingTop) || 0,
         b = parseFloat(style.paddingBottom) || 0
@@ -243,8 +295,13 @@ function controller(props: MessageScrollerProviderProps) {
         sample()
         return
       }
-      if (frame) return
-      if (v.scrollTop < last && v.scrollTop < max()) interrupt()
+      const current = v.scrollTop
+      const limit = max()
+      // Collapsing a reply clamps scrollTop without any user motion.
+      const clamped = current < last && current >= limit - 0.5
+      if (current < last && !clamped) interrupt()
+      if (frame || intentFrame) return
+      if (current !== last && !clamped) prepare(firstVisible())
       if (anchor && content.contains(anchor)) place(anchor, true)
       else if (following && props.autoScroll) {
         if (v.scrollTop !== max()) move(max())
@@ -252,7 +309,10 @@ function controller(props: MessageScrollerProviderProps) {
       } else {
         if (reading && content.contains(reading) && preserve()) {
           const delta = y(reading) - offset
-          if (Math.abs(delta) >= 0.5) write(last + delta)
+          if (Math.abs(delta) >= 0.5) {
+            write((clamped ? last : current) + delta)
+            return
+          }
         }
         sample()
         if (max() - last > 0.5) following = false
@@ -262,9 +322,17 @@ function controller(props: MessageScrollerProviderProps) {
     const resize =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => {
-            // Scrolling can reveal auto-sized rows and resize the log again.
-            cancelAnimationFrame(resizeFrame)
-            resizeFrame = requestAnimationFrame(layout)
+            const before = v.scrollTop
+            layout()
+            // A correction may reveal more auto-sized rows in this delivery.
+            // Keep the correction synchronous and defer only the next observation.
+            if (before !== v.scrollTop) {
+              resize?.unobserve(content)
+              cancelAnimationFrame(resizeFrame)
+              resizeFrame = requestAnimationFrame(() =>
+                resize?.observe(content),
+              )
+            }
           })
         : undefined
     resize?.observe(v)
@@ -288,13 +356,13 @@ function controller(props: MessageScrollerProviderProps) {
     function scroll() {
       if (v.scrollTop === last) return
       if (!v.clientHeight) return
-      if (frame || v.scrollTop < last) interrupt()
+      if (frame) interrupt()
       else if (
         v.scrollTop > last &&
         max() - v.scrollTop <= (props.scrollEdgeThreshold ?? 8)
       )
         following = true
-      sample()
+      layout()
     }
     const abort = new AbortController()
     const options = { signal: abort.signal, passive: true }
@@ -303,11 +371,39 @@ function controller(props: MessageScrollerProviderProps) {
     v.addEventListener(
       "wheel",
       (e) => {
-        if (e.deltaY < 0) interrupt()
+        if (e.deltaY >= 0 || e.ctrlKey || e.defaultPrevented) return
+        for (const child of e.composedPath()) {
+          if (child === v) break
+          if (
+            !(child instanceof HTMLElement) ||
+            child.scrollHeight <= child.clientHeight
+          )
+            continue
+          const style = getComputedStyle(child)
+          if (
+            /auto|scroll/.test(style.overflowY) &&
+            (child.scrollTop > 0 || style.overscrollBehaviorY !== "auto")
+          )
+            return
+        }
+        // A pending programmatic scroll can swallow the first wheel delta in WebKit.
+        if (
+          e.cancelable &&
+          e.isTrusted &&
+          timer &&
+          following &&
+          v.scrollTop > 0 &&
+          e.deltaMode === 0
+        ) {
+          e.preventDefault()
+          intent()
+          v.scrollTo({ top: v.scrollTop + e.deltaY, behavior: "instant" })
+          layout()
+        } else intent()
       },
-      options,
+      { ...options, passive: false },
     )
-    v.addEventListener("touchmove", interrupt, options)
+    v.addEventListener("touchmove", intent, options)
     v.addEventListener(
       "keydown",
       (e) => {
@@ -315,7 +411,7 @@ function controller(props: MessageScrollerProviderProps) {
           ["ArrowUp", "PageUp", "Home"].includes(e.key) ||
           (e.key === " " && e.shiftKey)
         )
-          interrupt()
+          intent()
       },
       options,
     )
@@ -326,6 +422,10 @@ function controller(props: MessageScrollerProviderProps) {
       sample,
       dispose() {
         cancelAnimationFrame(resizeFrame)
+        clearIntent()
+        for (const [el, old] of kept)
+          if (el.style.contentVisibility === "visible")
+            el.style.contentVisibility = old
         abort.abort()
         changes.disconnect()
         resize?.disconnect()
