@@ -42,7 +42,7 @@ flowchart LR
 | WP3 ai-sdk | `packages/ai-sdk` | WP1 | 완료 (2026-12-28) |
 | WP4 tanstack-ai | `packages/tanstack-ai` | WP1 | 완료 (2026-12-28) |
 | WP5 markdown | `packages/markdown` | WP0 | 완료 (2026-12-28) |
-| WP6 primitives | `packages/primitives` | WP0 | 시작 전 |
+| WP6 primitives | `packages/primitives` | WP0 | 질문지 완료, 스크롤 수정 중 |
 | WP7a Trace 계열 | `registry/agent/{state-icon,trace,reasoning,tool,terminal,subagent}.tsx`, `registry/lib/stick-to-bottom.ts` | WP1, 2 | 시작 전 |
 | WP7b 대화 | `registry/agent/{message-scroller,message,stream-text,marker,prompt-input}.tsx` | WP2, 5, 6 | 시작 전 |
 | WP7c 사람의 차례 | `registry/agent/{approval,question,context-meter}.tsx` | WP6, 7a | 시작 전 |

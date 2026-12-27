@@ -46,6 +46,15 @@ export function registryStyles(): Plugin {
 
 export default defineConfig({
   plugins: [registryStyles(), tailwind(), solid()],
+  // Found late, these would reload the browser tests half way.
+  optimizeDeps: {
+    include: [
+      "axe-core",
+      "shiki/core",
+      "shiki/engine/javascript",
+      "shiki/langs",
+    ],
+  },
   resolve: { alias: { "~": import.meta.dirname } },
   test: {
     setupFiles: ["./test/setup.ts"],
@@ -67,6 +76,12 @@ export default defineConfig({
           exclude: ["**/node_modules/**"],
           browser: {
             enabled: true,
+            commands: {
+              async wheelUp({ page, iframe }) {
+                await iframe.getByRole("region", { name: "Messages" }).hover()
+                await page.mouse.wheel(0, -320)
+              },
+            },
             headless: true,
             provider: playwright({ launchOptions: { channel: "chromium" } }),
             instances: [{ browser: "chromium" }],
