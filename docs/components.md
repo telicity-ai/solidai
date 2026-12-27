@@ -463,7 +463,7 @@ The page it just built, running
 |---|---|---|---|
 | **Workspace** `workspace` | One agent, its plan and its changes. | agent-inbox, message-scroller, message, stream-text, reasoning, tool, subagent, approval, prompt-input, plan, file-tree, diff, context-meter | P2 뒤 |
 | **Approval inbox** `approval-inbox` | Every open request, with the reason beside it. | agent-inbox, approval, diff, trace | P2 뒤 |
-| **Mission control** `mission-control` | Several agents on one task, and what needs you. | agent-tree, lanes, approval, question | P3 뒤 |
+| **Mission control** `mission-control` | Several agents on one task, and what needs you. | lanes, approval, question | P3 뒤 |
 | **Run inspector** `run-inspector` | Where a finished run spent its time and money. | waterfall, usage, context-meter | P3 뒤 |
 
 좁은 폭에서 가장 먼저 남는 것은 사람이 답할 것이다. Workspace는 대화와 승인을, Mission control은 "Needs you"를 위로 올린다.
@@ -479,5 +479,5 @@ The page it just built, running
 
 두 블록도 `onAction` 하나로 알리고, 예시와 빈 목록 규칙은 위와 같다. 두 칸(본문, 360px)이고 860px 이하에서 한 칸이 된다.
 
-- **Mission control**은 실행 하나와 그 아래 에이전트를 본다. 왼쪽에 제목, 전체 시간과 비용, Stop all, Agent Tree와 Lanes, 최근 일("Latest")이 있다. 오른쪽 "Needs you"에는 답을 기다리는 승인과 질문을 모두 놓고 수를 적는다. 한 칸이 되면 "Needs you"가 맨 위로 온다. DOM 순서와 보이는 순서가 같아야 한다. Stop all은 되돌릴 수 없으니 같은 자리에서 한 번 더 확인한다. 실행 중인 것이 없으면 버튼이 없다.
+- **Mission control**은 실행 하나와 그 아래 에이전트를 본다. 왼쪽에 제목, 전체 시간과 비용, Stop all, Lanes, 최근 일("Latest")이 있다. Agent Tree를 따로 두면 같은 이름이 두 번 나오므로 Lanes 한 줄에 상태 아이콘, 들여쓴 이름, 막대, 비용을 함께 놓는다. 이를 위해 Lanes의 줄에 `level?: number`, `state?: StepState`, `note?: string`을 더한다. 셋 다 표에도 나온다. 오른쪽 "Needs you"에는 답을 기다리는 승인과 질문을 모두 놓고 수를 적는다. 한 칸이 되면 "Needs you"가 맨 위로 온다. DOM 순서와 보이는 순서가 같아야 한다. Stop all은 되돌릴 수 없으니 같은 자리에서 한 번 더 확인한다. 실행 중인 것이 없으면 버튼이 없다.
 - **Run inspector**는 끝난 실행 하나를 본다. 위에 시간, 비용, 오류 수, 그 아래 Waterfall. 고른 단계의 이름, 시간, 비용, 토큰과 오류가 오른쪽에 나온다. 처음에는 가장 오래 걸린 단계를 고른다. "Rerun from here"는 `onAction`으로만 알린다. 합계는 데이터에서 센다. 하위 실행의 비용을 두 번 더하지 않는다.
