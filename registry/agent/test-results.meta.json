@@ -2,10 +2,12 @@
   "name": "test-results",
   "type": "registry:component",
   "description": "What passed and what did not",
-  "dependencies": ["@solidual/core", "clsx"],
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidual/cn",
     "@solidual/button",
+    "@solidual/icon",
+    "@solidual/state-icon",
     "@solidual/tokens"
   ],
   "files": [

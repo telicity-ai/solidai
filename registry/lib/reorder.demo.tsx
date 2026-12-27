@@ -10,8 +10,8 @@ export default function Example() {
   return (
     <div data-reorder-list="">
       <For each={items()} keyed={(x) => x.id}>
-        {(x) => (
-          <div data-reorder-row="">
+        {(x, i) => (
+          <div {...sort.row(x().id, i())}>
             <button
               type="button"
               class="touch-none p-2"

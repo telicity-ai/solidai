@@ -32,14 +32,15 @@ export function Queue(p: QueueProps) {
       sort,
       (id, text) => p.onEdit?.(id, text),
     )
-  function remove(id: string) {
+  // The row goes away on success, so focus moves on to its neighbor.
+  function leave(id: string, action?: (id: string) => Action) {
     const index = items().findIndex((x) => x.id === id),
       item = items()[index]
     if (!item) return
     const focused = root.contains(document.activeElement)
     if (focused) root.focus()
     void sort.run(
-      () => p.onRemove(id),
+      () => action?.(id),
       () => {
         if (confirm() !== undefined && confirm() !== id) return
         ask(undefined)
@@ -70,15 +71,14 @@ export function Queue(p: QueueProps) {
           "onSendNow",
         )}
       >
-        <div data-reorder-list="" class="@container grid min-w-0 gap-1">
+        <div data-reorder-list="" class="@container grid min-w-0">
           <For each={items()} keyed={(x) => x.id}>
             {(item, i) => {
               const id = () => item().id
               return (
                 <div
-                  data-reorder-row=""
-                  data-id={id()}
-                  class="grid min-w-0 items-center"
+                  {...sort.row(id(), i())}
+                  class="grid min-w-0 items-center rounded-option motion-reduce:transition-none! data-lifted:relative data-lifted:z-10 data-lifted:bg-muted"
                 >
                   <div
                     class="col-start-1 row-start-1 flex min-w-0 items-center gap-1 inert:invisible"
@@ -86,7 +86,7 @@ export function Queue(p: QueueProps) {
                   >
                     <button
                       type="button"
-                      class="flex h-11 w-8 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground aria-pressed:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                      class="flex h-8 w-8 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground aria-pressed:cursor-grabbing pointer-coarse:h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                       aria-label={`Move ${item().text}`}
                       aria-pressed={sort.lifted() === id() ? "true" : "false"}
                       onKeyDown={(e) => sort.key(e, id())}
@@ -112,10 +112,9 @@ export function Queue(p: QueueProps) {
                             <Button
                               variant="ghost"
                               size="icon"
+                              class="text-muted-foreground"
                               aria-label={`Send now ${item().text}`}
-                              onClick={() =>
-                                sort.run(() => p.onSendNow?.(id()))
-                              }
+                              onClick={() => leave(id(), p.onSendNow)}
                             >
                               <Icon icon={Send} />
                             </Button>
@@ -124,6 +123,7 @@ export function Queue(p: QueueProps) {
                             <Button
                               variant="ghost"
                               size="icon"
+                              class="text-muted-foreground"
                               aria-label={`Edit ${item().text}`}
                               disabled={sort.busy()}
                               onClick={() => edit(id(), item().text)}
@@ -134,6 +134,7 @@ export function Queue(p: QueueProps) {
                           <Button
                             variant="ghost"
                             size="icon"
+                            class="text-muted-foreground"
                             aria-label={`Remove ${item().text}`}
                             onClick={(e) => {
                               const row =
@@ -221,7 +222,7 @@ export function Queue(p: QueueProps) {
                     </Button>
                     <Button
                       onClick={() => {
-                        if (confirm() === id()) remove(id())
+                        if (confirm() === id()) leave(id(), p.onRemove)
                       }}
                     >
                       Remove
@@ -232,10 +233,7 @@ export function Queue(p: QueueProps) {
             }}
           </For>
         </div>
-        <span
-          role="status"
-          class={sort.lifted() ? "text-muted-foreground" : "sr-only"}
-        >
+        <span role="status" class="sr-only">
           {sort.message()}
         </span>
         <Show when={sort.error()}>

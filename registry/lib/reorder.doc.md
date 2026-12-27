@@ -13,8 +13,8 @@ export default function Example() {
   return (
     <div data-reorder-list="">
       <For each={items()} keyed={(x) => x.id}>
-        {(x) => (
-          <div data-reorder-row="">
+        {(x, i) => (
+          <div {...sort.row(x().id, i())}>
             <button
               type="button"
               class="touch-none p-2"
@@ -34,7 +34,7 @@ export default function Example() {
 
 ## Parts
 
-`createReorder` handles movement. `createListEditor` manages the shared draft and restores handle focus.
+`createReorder` handles movement. Spread `row(id, index)` on each row so it slides to its new place while lifted. `createListEditor` manages the shared draft and restores handle focus.
 
 ## Props
 

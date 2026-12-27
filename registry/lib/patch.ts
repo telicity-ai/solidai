@@ -1,4 +1,4 @@
-import type { DiffHunk, FileChange } from "@solidual/core"
+import type { DiffHunk, DiffLine, FileChange } from "@solidual/core"
 
 // Git quotes path bytes, including multi-byte UTF-8 characters, in octal.
 function path(raw: string, prefix = true) {
@@ -85,6 +85,8 @@ export function parsePatch(source: string): FileChange[] {
       gitHeader = false
       let old = Number(range[2] ?? 1),
         next = Number(range[4] ?? 1)
+      let before = Number(range[1]),
+        after = Number(range[3])
       const hunk: DiffHunk = {
         id: String(file.hunks?.length),
         header: row,
@@ -94,13 +96,21 @@ export function parsePatch(source: string): FileChange[] {
       while (old || next) {
         const line = rows[cursor++]
         if (line?.startsWith("\\ No newline")) continue
-        if (!line || !/^[-+ ]/.test(line)) break
+        // Editors and models often strip the space from an empty context line.
+        if (line === undefined || !/^([-+ ]|$)/.test(line)) break
         const type =
           line[0] === "+" ? "added" : line[0] === "-" ? "removed" : "context"
-        if (type !== "added") old--
-        if (type !== "removed") next--
+        const entry: DiffLine = { type, text: line.slice(1) }
+        if (type !== "added") {
+          entry.oldLine = before++
+          old--
+        }
+        if (type !== "removed") {
+          entry.newLine = after++
+          next--
+        }
         if (old < 0 || next < 0) break
-        hunk.lines.push({ type, text: line.slice(1) })
+        hunk.lines.push(entry)
       }
       if (old || next) continue
       for (const line of hunk.lines)

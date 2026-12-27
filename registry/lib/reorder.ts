@@ -9,6 +9,7 @@ export function createReorder<T extends { id: string }>(
   const [busy, setBusy] = createSignal(false)
   const [error, setError] = createSignal(false)
   const [lifted, lift] = createSignal<string>()
+  const [shifts, shift] = createSignal<number[]>([])
   const order = createMemo(() => JSON.stringify(items().map((x) => x.id)))
   let drag:
     | {
@@ -16,6 +17,9 @@ export function createReorder<T extends { id: string }>(
         index: number
         handle: HTMLElement
         order: string
+        root: Element | null
+        // Row edges before anything moved, measured from the top of the list.
+        edges: { top: number; bottom: number }[]
       }
     | undefined
   let locked = false,
@@ -26,6 +30,7 @@ export function createReorder<T extends { id: string }>(
     clear = () => {}
     drag = undefined
     lift(undefined)
+    shift([])
   }
   onCleanup(() => {
     disposed = true
@@ -55,15 +60,49 @@ export function createReorder<T extends { id: string }>(
   function begin(handle: HTMLElement, id: string) {
     const index = items().findIndex((x) => x.id === id)
     if (locked || drag || index < 0) return false
-    drag = { id, index, handle, order: order() }
+    const root = handle.closest("[data-reorder-list]")
+    const top = root?.getBoundingClientRect().top ?? 0
+    const edges = Array.from(
+      root?.querySelectorAll("[data-reorder-row]") ?? [],
+      (row) => {
+        const rect = row.getBoundingClientRect()
+        return { top: rect.top - top, bottom: rect.bottom - top }
+      },
+    )
+    drag = { id, index, handle, order: order(), root, edges }
     lift(id)
     say(`Lifted ${index + 1} of ${items().length}`)
     return true
+  }
+  // Slide the rows to where they would land. The list itself changes on drop.
+  function preview() {
+    if (!drag) return
+    const { edges, index, id } = drag
+    const from = items().findIndex((x) => x.id === id)
+    const own = edges[from],
+      target = edges[index]
+    if (!own || !target) return
+    const next = edges[from + 1],
+      last = edges[from - 1]
+    const gap = next ? next.top - own.bottom : last ? own.top - last.bottom : 0
+    const size = own.bottom - own.top + gap
+    shift(
+      edges.map((_, i) => {
+        if (i === from)
+          return index > from
+            ? target.bottom - own.bottom
+            : target.top - own.top
+        if (i > from && i <= index) return -size
+        if (i < from && i >= index) return size
+        return 0
+      }),
+    )
   }
   function move(index: number) {
     if (!drag || index < 0 || index >= items().length || drag.index === index)
       return
     drag.index = index
+    preview()
     say(`Moved to ${index + 1} of ${items().length}`)
   }
   function cancel() {
@@ -114,8 +153,7 @@ export function createReorder<T extends { id: string }>(
     } else if (event.key === " " && !event.repeat) drop()
     else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       move(drag.index + (event.key === "ArrowUp" ? -1 : 1))
-      handle
-        .closest("[data-reorder-list]")
+      drag.root
         ?.querySelectorAll("[data-reorder-row]")
         [drag.index]?.scrollIntoView?.({ block: "nearest" })
     } else return
@@ -151,14 +189,11 @@ export function createReorder<T extends { id: string }>(
             : 0
       if (scroll && edge && Math.abs(y - startY) > 4)
         scroll.scrollTop += edge * 10
-      const rows = root?.querySelectorAll("[data-reorder-row]")
-      if (rows?.length && Math.abs(y - startY) > 4) {
-        let target = 0
-        for (const row of rows) {
-          if (y < row.getBoundingClientRect().bottom) break
-          target++
-        }
-        move(Math.min(target, rows.length - 1))
+      const { edges } = drag
+      if (edges.length && Math.abs(y - startY) > 4) {
+        const at = y - (root?.getBoundingClientRect().top ?? 0)
+        const target = edges.findIndex((edge) => at < edge.bottom)
+        move(target < 0 ? edges.length - 1 : target)
       }
       frame = requestAnimationFrame(tick)
     }
@@ -186,7 +221,20 @@ export function createReorder<T extends { id: string }>(
     }
     frame = requestAnimationFrame(tick)
   }
-  return { key, pointer, lifted, message, busy, error, run, cancel }
+  // Spread on each row. Rows glide only during a move, so a drop never replays it.
+  const row = (id: string, index: number) => ({
+    "data-reorder-row": "",
+    "data-id": id,
+    "data-lifted": lifted() === id ? "true" : undefined,
+    style: {
+      translate: shifts()[index] ? `0 ${shifts()[index]}px` : undefined,
+      transition:
+        lifted() === undefined
+          ? undefined
+          : "translate 160ms var(--ease-out-strong)",
+    },
+  })
+  return { key, pointer, row, lifted, message, busy, error, run, cancel }
 }
 
 // A single editor per list keeps a failed save open with its draft intact.

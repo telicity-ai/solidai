@@ -3,7 +3,15 @@ import type { ComponentProps } from "@solidjs/web"
 import type { Step } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { GripVertical, Pencil, X } from "lucide"
-import { createSignal, createUniqueId, For, omit, Show } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  omit,
+  Show,
+} from "solid-js"
 import { Plan } from "~/registry/agent/plan"
 import { cn } from "~/registry/lib/cn"
 import {
@@ -53,6 +61,15 @@ export function PlanReview(p: PlanReviewProps) {
   const [started, start] = createSignal(false),
     [rejected, reject] = createSignal(false)
   const [deleted, remember] = createSignal<{ item: Step; index: number }>()
+  createEffect(
+    createMemo(() => p.id),
+    () => {
+      start(false)
+      reject(false)
+      remember(undefined)
+    },
+    { defer: true },
+  )
   const prefix = createUniqueId()
   let serial = 0
   function undo() {
@@ -122,20 +139,19 @@ export function PlanReview(p: PlanReviewProps) {
           </Show>
         }
       >
-        <div data-reorder-list="" class="grid min-w-0 gap-1">
+        <div data-reorder-list="" class="grid min-w-0">
           <For each={items()} keyed={(x) => x.id}>
-            {(item, _i) => {
+            {(item, index) => {
               const id = () => item().id
               return (
                 <div
-                  data-reorder-row=""
-                  data-id={id()}
-                  class="grid min-w-0 items-center"
+                  {...sort.row(id(), index())}
+                  class="grid min-w-0 items-center rounded-option motion-reduce:transition-none! data-lifted:relative data-lifted:z-10 data-lifted:bg-muted"
                 >
                   <div class="col-start-1 row-start-1 flex min-w-0 items-center gap-1">
                     <button
                       type="button"
-                      class="flex h-11 w-8 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground aria-pressed:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                      class="flex h-8 w-8 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground aria-pressed:cursor-grabbing pointer-coarse:h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                       aria-label={`Move ${item().title}`}
                       aria-pressed={sort.lifted() === id() ? "true" : "false"}
                       onKeyDown={(e) => sort.key(e, id())}
@@ -154,6 +170,7 @@ export function PlanReview(p: PlanReviewProps) {
                           <Button
                             variant="ghost"
                             size="icon"
+                            class="text-muted-foreground"
                             aria-label={`Edit ${item().title}`}
                             disabled={sort.busy()}
                             onClick={() => edit(id(), item().title)}
@@ -163,6 +180,7 @@ export function PlanReview(p: PlanReviewProps) {
                           <Button
                             variant="ghost"
                             size="icon"
+                            class="text-muted-foreground"
                             aria-label={`Remove ${item().title}`}
                             onClick={() => remove(id())}
                           >
@@ -214,10 +232,7 @@ export function PlanReview(p: PlanReviewProps) {
             }}
           </For>
         </div>
-        <span
-          role="status"
-          class={sort.lifted() ? "text-muted-foreground" : "sr-only"}
-        >
+        <span role="status" class="sr-only">
           {sort.message()}
         </span>
         <Show when={sort.error()}>

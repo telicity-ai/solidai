@@ -187,6 +187,10 @@ test("restore keeps height, cancels locally and retries", async () => {
   expect(get("[role=alert]")).toBeTruthy()
   await click("Confirm")
   expect(button("Restored")).toBeTruthy()
+  await vi.waitFor(() => expect(button("Restore")).toBeTruthy(), 3000)
+  await click("Restore")
+  await click("Confirm")
+  expect(restore).toHaveBeenCalledTimes(3)
 })
 test("diff keeps gutters out of selections, retries and undoes", async () => {
   const [decision, set] = createSignal<DiffHunk["decision"]>()
@@ -295,7 +299,7 @@ test("empty and running reports count duplicate names independently", () => {
   expect(host.textContent).toContain("0 tests")
   set(true)
   flush()
-  expect(host.textContent).toMatch(/2 tests.*failed.*running/)
+  expect(host.textContent).toMatch(/2 tests.*Failed.*Running/)
 })
 test("queue confirmation is local and retryable", async () => {
   const remove = vi
@@ -448,4 +452,59 @@ test("queue keeps the draft after a failed edit", async () => {
   await click("Save")
   expect(edit).toHaveBeenLastCalledWith("a", "Updated")
   expect(host.querySelector("input")).toBeNull()
+})
+test("rows preview the drop and settle without a replayed slide", async () => {
+  const [items, set] = createSignal(
+    ["One", "Two\nlines", "Three"].map((text) => ({ id: text, text })),
+  )
+  mount(() => (
+    <Queue
+      items={items()}
+      onReorder={(v) => {
+        set(v)
+      }}
+      onRemove={() => {}}
+    />
+  ))
+  const tops = () =>
+    [...host.querySelectorAll<HTMLElement>("[data-reorder-row]")]
+      .map((row) => ({
+        id: row.dataset.id,
+        top: Math.round(row.getBoundingClientRect().top),
+      }))
+      .sort((a, b) => a.top - b.top)
+  const height = host.offsetHeight
+  button("Move One").focus()
+  await userEvent.keyboard(" {ArrowDown}{ArrowDown}")
+  await vi.waitFor(() =>
+    expect(tops().map((r) => r.id)).toEqual(["Two\nlines", "Three", "One"]),
+  )
+  await new Promise((r) => setTimeout(r, 200))
+  const preview = tops()
+  expect(host.offsetHeight).toBe(height)
+  await userEvent.keyboard(" ")
+  expect(items().at(-1)?.id).toBe("One")
+  expect(tops()).toEqual(preview)
+})
+test("lines carry only the numbers they have", () => {
+  mount(() => (
+    <Diff
+      file={{
+        path: "a.ts",
+        status: "modified",
+        added: 1,
+        removed: 0,
+        hunks: [
+          { id: "1", lines: [{ type: "added", text: "one" }] },
+          {
+            id: "2",
+            header: "@@ -9 +12,2 @@",
+            lines: [{ type: "context", text: "two" }],
+          },
+        ],
+      }}
+    />
+  ))
+  const gutters = [...host.querySelectorAll<HTMLElement>("[data-gutter]")]
+  expect(gutters.map((el) => el.dataset.gutter)).toEqual([" 9 12"])
 })

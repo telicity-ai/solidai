@@ -36,7 +36,8 @@ export function Diff(p: DiffProps) {
           {p.file.path}
         </span>
         <span class="text-muted-foreground">
-          {p.file.status} · +{p.file.added} −{p.file.removed}
+          {p.file.status.charAt(0).toUpperCase() + p.file.status.slice(1)} · +
+          {p.file.added} −{p.file.removed}
         </span>
         <Show when={large()}>
           <Button
@@ -83,14 +84,23 @@ export function DiffSection(p: {
   }
   const rows = createMemo(() => {
     const range = p.hunk.header?.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)/)
-    let before = Number(range?.[1] ?? 1),
-      after = Number(range?.[2] ?? 1)
-    return p.hunk.lines.map((line) => ({
-      ...line,
-      old: line.type === "added" ? "" : before++,
-      next: line.type === "removed" ? "" : after++,
-    }))
+    let before = Number(range?.[1]),
+      after = Number(range?.[2])
+    return p.hunk.lines.map((line) => {
+      const old = line.type === "added" ? undefined : before++
+      const next = line.type === "removed" ? undefined : after++
+      return { ...line, old: line.oldLine ?? old, next: line.newLine ?? next }
+    })
   })
+  // Without a header or line numbers the position is unknown, so show none.
+  const width = createMemo(
+    () =>
+      rows()
+        .reduce((max, r) => Math.max(max, r.old || 0, r.next || 0), 0)
+        .toString().length,
+  )
+  const numbered = createMemo(() => rows().some((r) => r.old || r.next))
+  const gutter = (n?: number) => String(n || "").padStart(width())
   return (
     <div data-slot="diff-section" class="grid min-w-0 gap-2">
       <Show when={p.hunk.header}>
@@ -110,22 +120,25 @@ export function DiffSection(p: {
               <div
                 data-slot="diff-line"
                 data-state={row().type}
-                class="whitespace-pre px-3 data-[state=added]:bg-added-tint data-[state=added]:text-added data-[state=removed]:bg-failure-tint data-[state=removed]:text-failure"
+                class="whitespace-pre px-4 data-[state=added]:bg-added-tint data-[state=added]:text-added data-[state=removed]:bg-failure-tint data-[state=removed]:text-failure"
               >
-                <span
-                  aria-hidden="true"
-                  class="inline-block min-w-[10ch] select-none pr-2 text-right before:content-[attr(data-gutter)]"
-                  data-gutter={`${String(row().old).padStart(4)} ${String(row().next).padStart(4)}`}
-                />
+                <Show when={numbered()}>
+                  <span
+                    aria-hidden="true"
+                    class="inline-block select-none pr-3 text-muted-foreground before:content-[attr(data-gutter)]"
+                    data-gutter={`${gutter(row().old)} ${gutter(row().next)}`}
+                  />
+                </Show>
                 <span
                   role="img"
                   aria-label={row().type}
+                  aria-hidden={row().type === "context" ? "true" : undefined}
                   class="inline-block w-[2ch] select-none before:content-[attr(data-sign)]"
                   data-sign={
                     row().type === "added"
                       ? "+"
                       : row().type === "removed"
-                        ? "-"
+                        ? "−"
                         : " "
                   }
                 />

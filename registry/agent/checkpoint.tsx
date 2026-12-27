@@ -3,7 +3,7 @@ import type { ComponentProps } from "@solidjs/web"
 import type { Checkpoint as Point } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { Flag } from "lucide"
-import { createMemo, createSignal, omit, Show } from "solid-js"
+import { createMemo, createSignal, omit, onCleanup, Show } from "solid-js"
 import { cn } from "~/registry/lib/cn"
 import { Button } from "~/registry/ui/button"
 import { Icon } from "~/registry/ui/icon"
@@ -32,8 +32,10 @@ function Restore(p: CheckpointProps) {
     [error, fail] = createSignal(false),
     [done, finish] = createSignal(false)
   let lock = false,
+    timer: ReturnType<typeof setTimeout> | undefined,
     trigger!: HTMLButtonElement,
     cancel!: HTMLButtonElement
+  onCleanup(() => clearTimeout(timer))
   function toggle(next: boolean) {
     if (lock) return
     ask(next)
@@ -50,11 +52,13 @@ function Restore(p: CheckpointProps) {
       const focused = cancel.parentElement?.contains(document.activeElement)
       finish(true)
       ask(false)
+      clearTimeout(timer)
+      timer = setTimeout(() => finish(false), 2000)
       if (focused) queueMicrotask(() => trigger.focus())
     } catch {
-      lock = false
       fail(true)
     } finally {
+      lock = false
       setBusy(false)
     }
   }
@@ -84,11 +88,13 @@ function Restore(p: CheckpointProps) {
           type="button"
           ref={trigger}
           class="rounded-full bg-card px-3 py-1.5 shadow-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          aria-disabled={done() ? "true" : "false"}
           onClick={() => toggle(true)}
         >
           {done() ? "Restored" : "Restore"}
         </button>
+        <span role="status" class="sr-only">
+          {done() && "Restored"}
+        </span>
       </div>
       <div
         class="col-start-1 row-start-1 flex flex-wrap items-center gap-2 inert:invisible"

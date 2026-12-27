@@ -27,4 +27,4 @@ export default function Example() {
 
 ## Accessibility
 
-Restore focuses Cancel. Escape dismisses only the confirmation.
+Restore focuses Cancel. The button says Restored for two seconds, then the point can be restored again. Escape dismisses only the confirmation.

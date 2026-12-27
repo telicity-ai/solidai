@@ -91,3 +91,14 @@ test("malformed headers do not create phantom files or consume later hunks", () 
   ])
   expect(files[1]?.hunks?.map((h) => h.id)).toEqual(["0", "1"])
 })
+test("numbers lines and accepts context lines that lost their space", () => {
+  const [file] = parsePatch(
+    "--- a/a\n+++ b/a\n@@ -3,3 +3,3 @@\n one\n\n-old\n+new\n",
+  )
+  expect(file?.hunks?.[0]?.lines).toEqual([
+    { type: "context", text: "one", oldLine: 3, newLine: 3 },
+    { type: "context", text: "", oldLine: 4, newLine: 4 },
+    { type: "removed", text: "old", oldLine: 5 },
+    { type: "added", text: "new", newLine: 5 },
+  ])
+})

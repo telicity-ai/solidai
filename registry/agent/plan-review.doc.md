@@ -29,13 +29,14 @@ export default function Example() {
 
 ## Props
 
-| Name       | Description                                 |
-| ---------- | ------------------------------------------- |
-| `steps`    | Controlled Step[] with stable ids.          |
-| `onChange` | Store the updated Step[] including new ids. |
-| `onStart`  | Starts the reviewed plan on success.        |
-| `onReject` | Optional rejection action.                  |
+| Name       | Description                                        |
+| ---------- | -------------------------------------------------- |
+| `steps`    | Controlled Step[] with stable ids.                 |
+| `onChange` | Store the updated Step[] including new ids.        |
+| `onStart`  | Starts the reviewed plan on success.               |
+| `onReject` | Optional rejection action.                         |
+| `id`       | A new id opens a new review after Start or Reject. |
 
 ## Accessibility
 
-Space lifts and drops. Arrows move and Escape cancels. Undo returns focus to the restored step.
+Space lifts and drops. Arrows move and Escape cancels. Rows slide to show where the step will land. Undo returns focus to the restored step.

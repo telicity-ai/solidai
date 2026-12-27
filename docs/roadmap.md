@@ -48,8 +48,8 @@ flowchart LR
 | WP7c 사람의 차례 | `registry/agent/{approval,question,context-meter}.tsx` | WP6, 7a | 완료 (2026-12-28) |
 | WP8 사이트와 레지스트리 | `apps/www` | WP2 | 완료 (2026-12-28) |
 | WP9 P1 마무리 | 고치는 곳은 각 담당에게 맡긴다 | WP3, 4, 7, 8 | 구현과 자동 시험 완료 (2026-12-28). 실제 모델과 VoiceOver 확인이 남았다 |
-| WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 진행 중. 10a, 10c는 합쳤고 10b를 구현하고 있다 |
-| WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 시작 전 |
+| WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 완료 |
+| WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 구현 중 |
 | WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 시작 전 |
 
 `registry.json`은 모두가 고치는 파일이라 충돌하기 쉽다. **WP0에서 항목마다 `registry/**/<이름>.meta.json`을 두고 스크립트로 합치게 만든다.** 그러면 각자 자기 파일만 고친다. 합쳐진 `registry.json`은 커밋하지 않는다.
