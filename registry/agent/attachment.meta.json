@@ -1,0 +1,20 @@
+{
+  "name": "attachment",
+  "type": "registry:component",
+  "description": "Files sent with a message",
+  "dependencies": ["clsx", "lucide", "@solidual/core", "@solidual/markdown"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/state-icon",
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/attachment.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/attachment.tsx"
+    }
+  ]
+}

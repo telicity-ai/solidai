@@ -1,0 +1,19 @@
+{
+  "name": "sources",
+  "type": "registry:component",
+  "description": "What the answer is based on",
+  "dependencies": ["clsx", "lucide", "@solidual/core", "@solidual/markdown"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/collapsible",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/sources.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/sources.tsx"
+    }
+  ]
+}

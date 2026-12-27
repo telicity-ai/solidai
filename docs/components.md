@@ -54,7 +54,7 @@ P1 리뷰에서 실제로 나온 문제다. P2부터는 처음부터 지킨다.
 | Select | `select` | P2 | |
 | Popover | `popover` | P2 | |
 | Dropdown Menu | `dropdown-menu` | P2 | |
-| Command | `search`나 `listbox`로 조립 | P2 | Model Selector와 문서 사이트 검색. 어느 쪽이 맞는지 먼저 시험한다 |
+| Command | `listbox`와 검색 입력 | P2 | [Search와 비교한 결과](decisions.md#wp10a-입력과-선택) |
 | Combobox | `combobox` | P2 | |
 | Dialog | `dialog` | P2 | |
 | Sheet | `drawer`나 `dialog` | P2 | 좁은 화면의 Agent Inbox |
@@ -292,7 +292,7 @@ What the answer is based on
 ### Attachment · `attachment` · S
 Files sent with a message
 
-`{ attachment: Attachment; onRemove?: (id: string) => void; onRetry?: (id: string) => void }`. 이름, 크기, 상태. `uploading`이면 진행률(모르면 회전 아이콘), `failed`면 이유와 Retry. 긴 이름은 **가운데를** 줄여 확장자가 보이게 한다. 그림은 미리 보기를 넣고 크기를 먼저 잡아 둔다. 파일 고르기, 끌어 놓기, 붙여넣기는 `PromptInputAttach`가 받아 `onFiles(files)`로 넘긴다. 올리기는 사용자 코드가 한다.
+`{ attachment: Attachment; onRemove?: (id: string) => void; onRetry?: (id: string) => void }`. 이름, 크기, 상태. `uploading`이면 진행률(모르면 회전 아이콘), `failed`면 이유와 Retry. 긴 이름은 **가운데를** 줄여 확장자가 보이게 한다. 그림은 미리 보기를 넣고 크기를 먼저 잡아 둔다. 파일 고르기, 끌어 놓기, 붙여넣기는 `PromptInputAttach`가 받아 `onFiles(files)`로 넘긴다. 올리기는 사용자 코드가 한다. `prompt-input-attach`를 따로 설치하고 폼 안에 하나만 둔다. 로컬 그림은 Attachment에 `file?: File`로 넘기면 미리 보기 URL을 교체하거나 해제할 때 반납한다.
 
 ### Suggestion · `suggestion` · E
 A next step, one tap away
@@ -302,7 +302,7 @@ A next step, one tap away
 ### Model Selector · `model-selector` · E A
 Pick a model and effort
 
-`{ models: ModelOption[]; value: string; onValueChange: (id: string) => void; effort?: …; onEffortChange?: … }`. 8개 이하면 Dropdown Menu, 넘으면 검색이 있는 Command. 힌트는 "Slower", "Fastest"처럼 짧게. 특정 회사의 모델 목록을 코드에 넣지 않는다.
+`{ models: ModelOption[]; value: string; onValueChange: (id: string) => void; effort?: string; efforts?: ModelOption[]; onEffortChange?: (id: string) => void }`. 8개 이하면 Dropdown Menu, 넘으면 검색이 있는 Command. 힌트는 "Slower", "Fastest"처럼 짧게. 특정 회사의 모델 목록을 코드에 넣지 않는다. `onEffortChange`를 주면 강도를 선택한다. 기본값은 low, medium, high이고 `efforts`로 바꿀 수 있다.
 
 ## Activity
 

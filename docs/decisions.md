@@ -72,7 +72,7 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 | `solid-js`, `@solidjs/web` | 2.0.6 | 기반. Node 22.12 이상 | MIT | 시험함 |
 | `@solidjs/vite-plugin` | 3.0.1 | 컴파일. Vite 8 이상 | MIT | start 모드까지 시험함 |
 | `@solidjs/router` | 2.0.1 | 문서 사이트 경로 매칭과 SSR | MIT | 시험함 |
-| `@kobalte/core` | 2.1.2 | 대화상자, 메뉴, 선택 등의 동작 | MIT | P1 부품 시험함 |
+| `@kobalte/core` | 2.1.2 | 대화상자, 메뉴, 선택 등의 동작 | MIT | P1과 WP10a 부품 시험함 |
 | `ai` | 7.1.21 | `AbstractChat`, `ChatState` | Apache-2.0 | 시험함 |
 | `@tanstack/ai-client` | 1.6.0 | `ChatClient` | MIT | 시험함(`@tanstack/ai` 1.16.0 서버와 함께) |
 | `marked` | 18.4.4 | 마크다운을 토큰으로 나누기 | MIT | 시험함 |
@@ -114,11 +114,16 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 | shadcn CLI는 React가 없는 Solid 2 프로젝트에 설치되고 React를 추가하지 않는다. | CLI 4.24.1로 빈 프로젝트에 설치 |
 | 레지스트리 코드의 `~/registry/...` import는 그 파일이 **같은 설치에 포함될 때만** 바뀐다. 그래서 모든 import를 `registryDependencies`에 적는다. | 같은 시험에서 빠뜨린 `utils`가 그대로 남았다 |
 
+### WP10a 입력과 선택
+
+- Chromium에서 Kobalte 2.1.2의 Search와 Listbox에 같은 두 항목을 넣었다. Search는 처음에 옵션이 0개이고 아래 화살표로 열면 2개였다. Listbox는 처음부터 2개였다. Command는 대화상자를 열자마자 목록이 보여야 하고 Escape 한 번에 닫혀야 해서 별도 팝업이 없는 Listbox와 검색 입력을 조합했다.
+- PromptInputAttach는 별도 레지스트리 항목이다. 가장 가까운 폼에서 파일을 받아 기존 Prompt Input을 단독 설치할 때 파일 처리 코드가 들어가지 않는다.
+
 ## 아직 확인하지 못한 것
 
 - 실제 모델과 연결한 동작. 지금까지는 가짜 모델 응답으로 시험했다.
 - TanStack 어댑터의 서버 렌더링과 hydration. AI SDK 어댑터, 마크다운, P1 부품은 확인했다.
-- P2용 Kobalte 컴포넌트.
+- WP10a 외의 P2용 Kobalte 컴포넌트.
 - `@solidual/theme`이 설치된 실제 화면.
 
 ## 라이선스와 출처
