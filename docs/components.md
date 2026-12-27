@@ -62,6 +62,7 @@ Follows the reply, keeps your place
 `@solidual/primitives/message-scroller`에 모양을 입힌다. 부분 이름은 `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`.
 
 - 동작은 [packages.md](packages.md#message-scroller)의 아홉 가지. 여기서 다시 구현하지 않는다.
+- `MessageScrollerContent`에 `messages`를 주면 `anchor={(m) => m.role === "user"}`로 방금 보낸 글을 화면에 올린다. 읽던 위치가 위쪽이어도 자기가 보낸 글은 보여야 한다.
 - 버튼은 아래로 갈 때 "Latest" 글자와 화살표가 있는 알약 모양이다. 갈 곳이 없으면 사라지고 자리를 차지하지 않는다.
 - 항목에 `content-visibility: auto`와 `contain-intrinsic-size: auto 120px`를 준다. 이 상태에서 위치 유지가 깨지지 않는지 브라우저 시험으로 확인한다.
 

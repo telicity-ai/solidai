@@ -39,8 +39,13 @@ type Content = ComponentProps<typeof S.MessageScrollerContent>
 export function MessageScrollerContent<T extends { id: string }>(
   props: Omit<Content, "children"> &
     (
-      | { messages: readonly T[]; children: (message: () => T) => Element }
-      | { messages?: never; children?: Element }
+      | {
+          messages: readonly T[]
+          /** A new message that matches is brought into view, usually the person's own. */
+          anchor?: (message: T) => boolean
+          children: (message: () => T) => Element
+        }
+      | { messages?: never; anchor?: never; children?: Element }
     ),
 ) {
   const render = untrack(() =>
@@ -49,13 +54,16 @@ export function MessageScrollerContent<T extends { id: string }>(
   return (
     <S.MessageScrollerContent
       class={cn("flex min-w-0 flex-col gap-3 p-1", props.class as ClassValue)}
-      {...omit(props, "class", "messages", "children", "ref")}
+      {...omit(props, "class", "messages", "anchor", "children", "ref")}
       ref={props.ref}
     >
       {typeof render === "function" ? (
         <For each={props.messages ?? []} keyed={(m) => m.id}>
           {(message) => (
-            <MessageScrollerItem messageId={message().id}>
+            <MessageScrollerItem
+              messageId={message().id}
+              scrollAnchor={props.anchor?.(message())}
+            >
               {render(message)}
             </MessageScrollerItem>
           )}

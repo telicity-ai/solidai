@@ -248,3 +248,54 @@ test("Latest reaches the end from the very top of 500 uneven messages", async ()
     host.remove()
   }
 }, 30000)
+
+test("a sent message comes into view while reading history", async () => {
+  const host = document.body.appendChild(document.createElement("main"))
+  const [messages, set] = createSignal(
+    Array.from({ length: 60 }, (_, i) => ({ id: String(i), mine: false })),
+  )
+  const dispose = render(
+    () => (
+      <MessageScrollerProvider autoScroll>
+        <MessageScroller>
+          <MessageScrollerViewport>
+            <MessageScrollerContent
+              messages={messages()}
+              anchor={(m) => m.mine}
+            >
+              {(m) => <p>Example {m().id}</p>}
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+        </MessageScroller>
+      </MessageScrollerProvider>
+    ),
+    host,
+  )
+  try {
+    flush()
+    await settle()
+    const viewport = host.querySelector<HTMLElement>("[role=region]")
+    assert(viewport)
+    viewport.focus()
+    await userEvent.keyboard("{Home}")
+    await settle()
+    expect(viewport.scrollTop).toBe(0)
+    set((list) => [...list, { id: "reply", mine: false }])
+    flush()
+    await settle()
+    expect(viewport.scrollTop).toBe(0)
+    set((list) => [...list, { id: "sent", mine: true }])
+    flush()
+    await settle()
+    const box = host
+      .querySelector('[data-message-id="sent"]')
+      ?.getBoundingClientRect()
+    const view = viewport.getBoundingClientRect()
+    assert(box)
+    expect(box.top).toBeGreaterThanOrEqual(view.top)
+    expect(box.bottom).toBeLessThanOrEqual(view.bottom)
+  } finally {
+    dispose()
+    host.remove()
+  }
+})

@@ -51,6 +51,7 @@ export default function Example() {
 | `scrollMargin`            | `number`                          | 0             | Offset for jumps in pixels.                                                                             |
 | `preserveScrollOnPrepend` | `boolean`                         | true          | Keep the viewport steady when adding history.                                                           |
 | `messages`                | `readonly T[]`                    | —             | On Content, provide unique string IDs and a child function that reads message(). Omit for manual items. |
+| `anchor`                  | `(message: T) => boolean`         | —             | On Content with messages, bring a matching new message into view. Use it for the person's own messages. |
 | `spacerClass`             | `string`                          | —             | Style the spacer after the log.                                                                         |
 | `messageId`               | `string`                          | —             | Identify a manual Item.                                                                                 |
 | `scrollAnchor`            | `boolean`                         | false         | Anchor a manual Item on append.                                                                         |

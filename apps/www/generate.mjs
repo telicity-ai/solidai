@@ -8,6 +8,8 @@ import {
   writeFileSync,
 } from "node:fs"
 import { parseSync } from "oxc-parser"
+import { items as chatItems, guide } from "../../examples/guide.mjs"
+import { project } from "../../scripts/project.mjs"
 import { check, registry } from "../../scripts/registry.mjs"
 
 const { items, homepage } = registry()
@@ -23,12 +25,69 @@ execFileSync("shadcn", ["build", dir + "/registry.json", "-o", out], {
   stdio: "inherit",
 })
 
-function example(pkg) {
-  const source = read("packages/" + pkg + "/README.md")
-    .split(/\x60{3}tsx?\n/)[1]
-    .split("```")[0]
-  writeFileSync(dir + "/" + pkg + ".tsx", source)
-  return source.trim()
+function quickstart(sdk, title) {
+  const { pkg, ts, components } = project(homepage + "/r")
+  const files = guide(sdk, pkg, ts)
+  const sections = [
+    [
+      title,
+      "From the solidual checkout with Node 24 and OPENAI_API_KEY in the server environment, run this to create a temporary app. Open the printed URL. Ask “What time?” and approve the clock read. Ask again and deny it. Request a long story and press Stop while it streams.",
+      "npx -y pnpm@12.31.0 example:" + sdk,
+      "sh",
+    ],
+    [
+      "Manual setup",
+      "To build the same app yourself, start the local registries from the checkout. Keep this command running. In an empty project outside the checkout, copy the printed npm line into .npmrc and replace the registry URL in components.json below with the printed component URL.",
+      "npx -y pnpm@12.31.0 example:registry",
+      "sh",
+    ],
+    ...Object.entries({
+      "package.json": pkg,
+      "tsconfig.json": ts,
+      "components.json": components,
+    }).map(([name, value]) => [
+      name,
+      "",
+      JSON.stringify(value, null, 2),
+      "json",
+    ]),
+    [
+      "Install components",
+      "Run in the empty project before copying the remaining files. Keep the CSS added by the CLI.",
+      [
+        "mkdir -p src",
+        "echo '@import \"tailwindcss\";' > src/app.css",
+        "npm install",
+        "npx shadcn@4.24.1 add " +
+          chatItems.map((name) => "@solidual/" + name).join(" ") +
+          " -y",
+      ].join("\n"),
+      "sh",
+    ],
+    ...Object.entries(files).map(([name, code]) => [
+      name,
+      {
+        "vite.config.ts":
+          "Vite hosts POST /api/chat in development. Elsewhere, create route(model()) once and pass it each same-origin POST Request. Return its Response.",
+        "model.ts":
+          "The provider reads OPENAI_API_KEY on the server. Keep it out of source files and VITE_ variables.",
+        "route.ts":
+          "The server decides whether the clock may run. An approval sent by the browser counts only if this server asked for it, and only once. Authenticate people before you add tools that matter.",
+      }[name] ?? "",
+      code.trim(),
+      name.split(".").at(-1),
+    ]),
+    [
+      "Run locally",
+      "With OPENAI_API_KEY exported in your terminal, start Vite and try the prompts above.",
+      "npx tsc && npx vite",
+      "sh",
+    ],
+  ]
+  return sections.map(([name, ...rest], i) => [
+    i ? title + " / " + name : name,
+    ...rest,
+  ])
 }
 const install = (name) => "npx shadcn@4.24.1 add @solidual/" + name
 const config = JSON.stringify(
@@ -59,17 +118,13 @@ const docs = [
     "sh",
   ],
   [
-    "AI SDK",
-    'Install ai and @solidual/ai-sdk. Call useConversation inside a component. Read chat.messages in JSX and call chat.sendMessage({ text: "Hello" }) on submit.',
-    example("ai-sdk"),
-    "ts",
+    "Quick starts",
+    "Choose one SDK. Both examples use a local registry for unpublished packages. Install workspace dependencies once in the solidual checkout.",
+    "npx -y pnpm@12.31.0 install --frozen-lockfile",
+    "sh",
   ],
-  [
-    "TanStack AI",
-    "Install @tanstack/ai-client and @solidual/tanstack-ai. Remount when the thread changes. Both adapters take the current chat.status() in the options for toSteps.",
-    example("tanstack-ai"),
-    "tsx",
-  ],
+  ...quickstart("ai-sdk", "AI SDK"),
+  ...quickstart("tanstack-ai", "TanStack AI"),
   [
     "Six states",
     "queued — Ready to start. running — Work in progress. waiting — Your turn to answer. done — Finished. failed — An error occurred. stopped — Work was interrupted.",
@@ -87,7 +142,7 @@ const docs = [
   text,
   code,
   lang,
-  id: title.toLowerCase().replaceAll(" ", "-"),
+  id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
 }))
 // Keep part names and props in sync with the exported component signatures.
 function signatures({ path, code }) {
