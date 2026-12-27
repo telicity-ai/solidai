@@ -47,6 +47,8 @@
 
 시험함: `tokens`는 사용자가 정한 `--background`를 그대로 두고, `theme`은 덮어썼다.
 
+WP2에서 실패 글자용 `--failure`를 추가했다. shadcn 기본 빨강은 실패 배경 위에서 본문 대비를 보장하지 않는다. 중립 배지는 테마가 없을 때만 기본 글자색을 10% 섞는다. 코드 강조는 문법에 따라 기본 글자색과 보조 글자색만 쓴다.
+
 ### 5. 문서 사이트는 SolidStart 없이 만든다
 
 `@solidjs/start` 2.2.5는 `solid-js ^1.9.15`를 요구한다. Solid 2에서는 `@solidjs/vite-plugin` 3.0.1의 start 모드가 그 자리를 대신한다고 플러그인 README가 밝힌다. 여기에 `@solidjs/router` 2.0.1을 쓴다. 문서 확인.
@@ -68,11 +70,11 @@
 | `solid-js`, `@solidjs/web` | 2.0.6 | 기반. Node 22.12 이상 | MIT | 시험함 |
 | `@solidjs/vite-plugin` | 3.0.1 | 컴파일. Vite 8 이상 | MIT | 시험함(start 모드는 문서 확인) |
 | `@solidjs/router` | 2.0.1 | 문서 사이트 | MIT | 문서 확인 |
-| `@kobalte/core` | 2.1.2 | 대화상자, 메뉴, 선택 등의 동작 | MIT | Button, Collapsible 시험함 |
+| `@kobalte/core` | 2.1.2 | 대화상자, 메뉴, 선택 등의 동작 | MIT | P1 부품 시험함 |
 | `ai` | 7.1.21 | `AbstractChat`, `ChatState` | Apache-2.0 | 시험함 |
 | `@tanstack/ai-client` | 1.6.0 | `ChatClient` | MIT | 시험함(`@tanstack/ai` 1.16.0 서버와 함께) |
 | `marked` | 18.4.4 | 마크다운을 토큰으로 나누기 | MIT | 시험함 |
-| `shiki` | 4.8.2 | 코드 색칠 | MIT | 문서 확인 |
+| `shiki` | 4.8.2 | 코드 색칠 | MIT | TypeScript 시험함 |
 | `lucide` | 1.96.0 | 아이콘 데이터 | ISC | 시험함 |
 | `clsx`, `tailwind-merge` | 2.x, 3.7.3 | `cn()` | MIT | 시험함 |
 | `class-variance-authority` | 0.7.1 | 버튼 등의 변형 | Apache-2.0 | 문서 확인 |
@@ -113,10 +115,8 @@
 ## 아직 확인하지 못한 것
 
 - 실제 모델과 연결한 동작. 지금까지는 가짜 모델 응답으로 시험했다.
-- TanStack에서 **하위 에이전트 안의** 승인에 답하기. 최상위 승인만 확인했다.
-- TanStack에서 승인 답을 보내다 네트워크가 끊긴 뒤의 복구.
-- 어댑터의 서버 렌더링과 hydration. 마크다운은 별도 서버 빌드와 Chromium에서 확인했다([시험](../packages/markdown/test/ssr.test.mjs)).
-- Button과 Collapsible 이외의 Kobalte 컴포넌트.
+- TanStack 어댑터의 서버 렌더링과 hydration. AI SDK 어댑터, 마크다운, P1 부품은 확인했다.
+- P2용 Kobalte 컴포넌트.
 - `@solidual/theme`이 설치된 실제 화면.
 
 ## 라이선스와 출처

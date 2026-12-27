@@ -1,0 +1,13 @@
+{
+  "name": "item",
+  "type": "registry:ui",
+  "description": "Group a title with supporting information.",
+  "dependencies": ["clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/item.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

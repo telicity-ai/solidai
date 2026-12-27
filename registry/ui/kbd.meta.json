@@ -1,0 +1,13 @@
+{
+  "name": "kbd",
+  "type": "registry:ui",
+  "description": "Show a keyboard shortcut.",
+  "dependencies": ["clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/kbd.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

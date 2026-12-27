@@ -1,0 +1,13 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "description": "Grow a multiline input with its content.",
+  "dependencies": ["clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/textarea.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

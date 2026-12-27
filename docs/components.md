@@ -46,7 +46,7 @@
 | Resizable | `resizable` | P2 | Workspace |
 | Toast | `toast` | P2 | |
 
-그 밖에 `registry/ui/icon.tsx`(lucide 데이터를 그림), `registry/lib/cn.ts`(`cn`), `registry/lib/now.ts`(`createNow`)가 있다. 셋 다 [pattern.tsx](reference/src/pattern.tsx)에 시험한 코드가 있다. Kobalte 경로는 2.1.2 패키지에서 확인했지만 Button과 Collapsible 말고는 실행해 보지 않았다.
+그 밖에 `registry/ui/icon.tsx`(lucide 데이터를 그림), `registry/lib/cn.ts`(`cn`), `registry/lib/now.ts`(`createNow`)가 있다. 셋 다 [pattern.tsx](reference/src/pattern.tsx)에 시험한 코드가 있다. Kobalte 경로는 2.1.2 패키지에서 확인했다. P1 부품은 Chromium에서 실행했다.
 
 상태 아이콘은 `registry/agent/state-icon.tsx`에 둔다. 여섯 모양의 path는 목업 `index.html`의 `I` 객체에 있다. 모든 컴포넌트가 이것만 쓴다.
 
@@ -119,9 +119,9 @@ Code you can copy
 interface CodeBlockProps { code: string; lang?: string; title?: string; highlight?: (code: string, lang: string) => Promise<HighlightedLine[]> }
 ```
 
-- 색칠이 없어도 완전한 컴포넌트다. 색칠은 나중에 붙는 덤이고, 붙을 때 크기가 바뀌지 않는다.
+- 색칠이 없어도 완전한 컴포넌트다. `HighlightedLine`은 `{ content: string; muted?: boolean }[]`이다. 색칠은 나중에 붙는 덤이고, 붙을 때 크기가 바뀌지 않는다.
 - `shiki`는 따로 `registry/lib/highlight.ts`에 두고 필요한 언어만 늦게 불러온다. 결과는 **토큰 배열**로 받아 `<span>`으로 그린다. `codeToHtml`의 문자열을 `innerHTML`에 넣지 않는다.
-- 스트리밍 중에는 색칠하지 않고, 글이 150ms 멈추면 한다. 늦게 끝난 옛 결과는 버린다.
+- 스트리밍 중에는 색칠하지 않고, 글이 150ms 멈추면 한다. 늦게 끝난 옛 결과는 버린다. 이미 색칠한 줄은 글이 바뀌지 않는 한 색을 유지한다.
 - 복사하면 아이콘이 체크로 바뀌고 1.6초 뒤 돌아온다. 실패하면 바꾸지 않는다. "Copied"를 `role="status"`로 알린다.
 
 ## Activity

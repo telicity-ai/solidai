@@ -155,6 +155,8 @@ async function main() {
         "@solidjs/vite-plugin",
         "vite",
         "typescript",
+        "tailwindcss",
+        "@tailwindcss/vite",
       ].map((name) => [name, deps[name]]),
     ),
   })
@@ -186,15 +188,18 @@ async function main() {
     registries: { "@solidual": `${url}/{name}.json` },
   })
   mkdirSync(join(app, "src"))
-  write("src/app.css", '@import "tailwindcss";')
+  write(
+    "src/app.css",
+    '@import "tailwindcss"; @source inline("rounded-card text-waiting"); :root { --background: #123456; }',
+  )
   write("index.html", '<script type="module" src="/src/main.tsx"></script>')
   write(
     "src/main.tsx",
-    'import.meta.glob(["./**/*.{ts,tsx}", "!./main.tsx"], {eager:true})',
+    'import "./app.css";import.meta.glob(["./**/*.{ts,tsx}", "!./main.tsx"], {eager:true})',
   )
   write(
     "vite.config.js",
-    'import solid from "@solidjs/vite-plugin"; export default {plugins:[solid()],resolve:{alias:{"~":import.meta.dirname+"/src"}}}',
+    'import solid from "@solidjs/vite-plugin"; import tailwind from "@tailwindcss/vite"; export default {plugins:[tailwind(),solid()],resolve:{alias:{"~":import.meta.dirname+"/src"}}}',
   )
   await run("npm", ["install"])
   await run("shadcn", ["add", `@solidual/${item}`, "-y"])
@@ -236,6 +241,26 @@ async function main() {
       join(app, "node_modules/.bin", cmd),
       cmd === "vite" ? ["build"] : [],
     )
+  const cssDir = join(app, "dist/assets")
+  if (
+    item === "tokens" ||
+    data.items
+      .find((i) => i.name === item)
+      ?.registryDependencies?.includes("@solidual/tokens")
+  ) {
+    const css = readdirSync(cssDir)
+      .filter((path) => path.endsWith(".css"))
+      .map((path) => readFileSync(join(cssDir, path), "utf8"))
+      .join("")
+    for (const marker of [
+      ".rounded-card",
+      ".text-waiting",
+      "--waiting:",
+      ".dark",
+      item === "theme" ? "--foreground:" : "#123456",
+    ])
+      if (!css.includes(marker)) throw Error(`Missing installed CSS ${marker}`)
+  }
 }
 try {
   await main()

@@ -1,0 +1,19 @@
+{
+  "name": "code-block",
+  "type": "registry:component",
+  "description": "Code you can copy",
+  "dependencies": ["lucide", "clsx"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/code-block.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/code-block.tsx"
+    }
+  ]
+}

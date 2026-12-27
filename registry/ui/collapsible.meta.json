@@ -1,0 +1,13 @@
+{
+  "name": "collapsible",
+  "type": "registry:ui",
+  "description": "Reveal optional details.",
+  "dependencies": ["clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/collapsible.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

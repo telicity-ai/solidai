@@ -38,7 +38,7 @@ flowchart LR
 |---|---|---|---|
 | WP0 골격 | 루트 설정, CI, 스크립트. 각 패키지의 `package.json`은 처음만 만들고 이후에는 그 패키지 담당에게 넘긴다 | 없음 | 완료 (2026-12-28) |
 | WP1 core | `packages/core` | WP0 | 완료 (2026-12-28) |
-| WP2 토큰과 P1 부품 | `registry/lib/{cn,now,highlight}.ts`, `registry/ui`, `registry/style`, `registry/agent/code-block.tsx` | WP0 | 시작 전 |
+| WP2 토큰과 P1 부품 | `registry/lib/{cn,now,highlight}.ts`, `registry/ui`, `registry/style`, `registry/agent/code-block.tsx` | WP0 | 완료 (2026-12-28) |
 | WP3 ai-sdk | `packages/ai-sdk` | WP1 | 완료 (2026-12-28) |
 | WP4 tanstack-ai | `packages/tanstack-ai` | WP1 | 완료 (2026-12-28) |
 | WP5 markdown | `packages/markdown` | WP0 | 완료 (2026-12-28) |
