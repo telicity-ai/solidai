@@ -40,7 +40,7 @@ export function Lanes(p: LanesProps) {
   function agent(l: Lane) {
     return [
       l.title,
-      l.level !== undefined ? `Level ${l.level}` : undefined,
+      l.level !== undefined ? `Level ${l.level + 1}` : undefined,
       l.state && label(l.state),
       l.note,
     ]

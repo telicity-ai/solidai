@@ -95,7 +95,7 @@ function Dashboard(p: {
       <section
         aria-label="Needs you"
         tabindex="0"
-        class={`${panel} h-[30rem] max-h-full @[861px]:h-auto grid grid-cols-[minmax(0,1fr)] content-start gap-3.5 border-b border-border @[861px]:col-start-2 @[861px]:row-start-1 @[861px]:border-b-0 @[861px]:border-l`}
+        class={`${panel} grid grid-cols-[minmax(0,1fr)] content-start gap-3.5 border-b border-border @[861px]:col-start-2 @[861px]:row-start-1 @[861px]:border-b-0 @[861px]:border-l`}
       >
         <h2 class={heading}>
           Needs you{" "}

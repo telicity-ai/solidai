@@ -409,7 +409,7 @@ What happened while you were away
 ### Lanes · `lanes` · A(개념)
 Who worked when
 
-`{ lanes: { id: string; title: string; spans: Span[]; level?: number; state?: StepState; note?: string }[]; now?: number }`. 모든 줄이 같은 시간축을 쓴다. 축의 양 끝에 "0s"와 전체 시간을 적는다. 막대의 최소 폭은 2px이고 오른쪽 끝에서도 밖으로 나가지 않는다. 한 줄 안에서 겹치는 막대는 줄을 나눠 모두 보인다. 같은 내용을 화면 읽기 프로그램은 표(누가, 무엇을, 상태, 시작, 걸린 시간)로 읽는다. 막대에는 Tab이 멈추지 않는다. 폭이 좁으면 이름이 막대 위로 간다. 단, 깊이, 상태, 메모 중 하나라도 주면 좁을 때도 한 줄에 정렬한다. 깊이는 0부터 세고 들여쓰기는 두 단계까지다. 표에는 원래 깊이를 적는다.
+`{ lanes: { id: string; title: string; spans: Span[]; level?: number; state?: StepState; note?: string }[]; now?: number }`. 모든 줄이 같은 시간축을 쓴다. 축의 양 끝에 "0s"와 전체 시간을 적는다. 막대의 최소 폭은 2px이고 오른쪽 끝에서도 밖으로 나가지 않는다. 한 줄 안에서 겹치는 막대는 줄을 나눠 모두 보인다. 같은 내용을 화면 읽기 프로그램은 표(누가, 무엇을, 상태, 시작, 걸린 시간)로 읽는다. 막대에는 Tab이 멈추지 않는다. 폭이 좁으면 이름이 막대 위로 간다. 단, 깊이, 상태, 메모 중 하나라도 주면 좁을 때도 한 줄에 정렬한다. 깊이는 0부터 세고 들여쓰기는 두 단계까지다. 표에는 자르지 않은 깊이를 1부터 세어 적는다("Level 2").
 
 ### Waterfall · `waterfall` · A
 Where the time went
@@ -479,7 +479,7 @@ The page it just built, running
 
 두 블록도 `onAction` 하나로 알리고, 예시와 빈 목록 규칙은 위와 같다. 두 칸(본문, 360px)이고 860px 이하에서 한 칸이 된다.
 
-- **Mission control**은 실행 하나와 그 아래 에이전트를 본다. 왼쪽에 제목, 전체 시간과 비용, Stop all, Lanes, 최근 일("Latest")이 있다. Agent Tree를 따로 두면 같은 이름이 두 번 나오므로 Lanes 한 줄에 상태 아이콘, 들여쓴 이름, 막대, 비용을 함께 놓는다. 이를 위해 Lanes의 줄에 `level?: number`, `state?: StepState`, `note?: string`을 더한다. 셋 다 표에도 나온다. 오른쪽 "Needs you"에는 답을 기다리는 승인과 질문을 모두 놓고 수를 적는다. 한 칸이 되면 "Needs you"가 맨 위로 온다. 한 칸에서 읽는 순서와 Tab 순서를 지키려고 DOM에는 “Needs you”를 먼저 한 번만 둔다. 두 칸에서는 CSS로 오른쪽에 배치해 답할 일부터 Tab으로 방문한다. Stop all은 되돌릴 수 없으니 같은 자리에서 한 번 더 확인한다. 실행 중인 것이 없으면 버튼이 없다.
+- **Mission control**은 실행 하나와 그 아래 에이전트를 본다. 왼쪽에 제목, 전체 시간과 비용, Stop all, Lanes, 최근 일("Latest")이 있다. Agent Tree를 따로 두면 같은 이름이 두 번 나오므로 Lanes 한 줄에 상태 아이콘, 들여쓴 이름, 막대, 비용을 함께 놓는다. 이를 위해 Lanes의 줄에 `level?: number`, `state?: StepState`, `note?: string`을 더한다. 셋 다 표에도 나온다. 오른쪽 "Needs you"에는 답을 기다리는 승인과 질문을 모두 놓고 수를 적는다. 한 칸이 되면 "Needs you"가 맨 위로 온다. 한 칸에서 읽는 순서와 Tab 순서를 지키려고 DOM에는 "Needs you"를 먼저 한 번만 둔다. 두 칸에서는 CSS로 오른쪽에 배치해 답할 일부터 Tab으로 방문한다. Stop all은 되돌릴 수 없으니 같은 자리에서 한 번 더 확인한다. 실행 중인 것이 없으면 버튼이 없다.
 - **Run inspector**는 끝난 실행 하나를 본다. 위에 시간, 비용, 오류 수, 그 아래 Waterfall. 고른 단계의 이름, 시간, 비용, 토큰과 오류가 오른쪽에 나온다. 처음에는 가장 오래 걸린 단계를 고른다. "Rerun from here"는 `onAction`으로만 알린다. 합계는 데이터에서 센다. 실패한 단계 수를 오류 수로 쓴다. 단계의 error는 상태와 상관없이 상세 화면에서 글로 보여 준다.
 
-두 블록 모두 각 노드의 자체 비용을 한 번씩 더한다. 일부만 알 때는 부분 합계임을 밝히고 모두 모르면 “Cost unknown”으로 적는다. Mission control의 부모는 답한 요청의 상태와 답을 갱신한 뒤 배열에 남겨 결과와 포커스를 유지한다.
+두 블록 모두 각 노드의 자체 비용을 한 번씩 더한다. 일부만 알 때는 부분 합계임을 밝히고 모두 모르면 "Cost unknown"으로 적는다. Mission control의 부모는 답한 요청의 상태와 답을 갱신한 뒤 배열에 남겨 결과와 포커스를 유지한다.

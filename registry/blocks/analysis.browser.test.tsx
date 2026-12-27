@@ -70,11 +70,11 @@ test("answer both cards and confirm stop", async () => {
   mount(() => <MissionDemo />)
   expect(get("h2").textContent).toContain("2")
   expect(get("table").textContent).toContain(
-    "Fixer · Level 1 · Waiting · $0.72",
+    "Fixer · Level 2 · Waiting · $0.72",
   )
   click("[data-response=approve]")
   expect(document.activeElement).toBe(get("[data-slot=approval]"))
-  expect(get("table").textContent).toContain("Fixer · Level 1 · Running")
+  expect(get("table").textContent).toContain("Fixer · Level 2 · Running")
   expect(host.textContent).toContain("Approved the migration")
   expect(get("h2").textContent).toContain("1")
   click("[data-slot=question] input")

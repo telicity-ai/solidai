@@ -111,8 +111,18 @@ function questionnaire(p: RootProps) {
       : controls(field).some(selected)
         ? "answered"
         : "unanswered"
+  // Plain values, because refresh() reads them outside tracking and an owner may pass a store.
+  const letters = createMemo(
+    () =>
+      new Map(
+        p.items?.map((i) => [
+          i.name,
+          i.choices?.filter((c) => !c.disabled).map((c) => c.value),
+        ]),
+      ),
+  )
   function refresh() {
-    const [definitions, mode] = untrack(() => [p.items, p.shortcuts] as const)
+    const [definitions, mode] = untrack(() => [letters(), p.shortcuts] as const)
     const list = Array.from(
       form.querySelectorAll<HTMLFieldSetElement>(
         "[data-question]:not(:disabled)",
@@ -131,14 +141,10 @@ function questionnaire(p: RootProps) {
         }
       for (const input of inputs) {
         if (choice(input)) {
-          const defs = definitions
-            ?.find((i) => i.name === f.name)
-            ?.choices?.filter((i) => !i.disabled)
+          const defs = definitions.get(f.name)
           const key = shortcut(
             mode,
-            defs
-              ? defs.findIndex((i) => i.value === input.value)
-              : choices.indexOf(input),
+            defs ? defs.indexOf(input.value) : choices.indexOf(input),
           )
           if (key) input.dataset.shortcut = key
           else delete input.dataset.shortcut
@@ -343,7 +349,7 @@ function questionnaire(p: RootProps) {
     }
   })
   createEffect(
-    () => [p.items, p.shortcuts],
+    () => [letters(), p.shortcuts],
     () => {
       if (form) refresh()
     },
