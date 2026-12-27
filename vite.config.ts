@@ -3,6 +3,7 @@ import { playwright } from "@vitest/browser-playwright"
 import { defineConfig } from "vitest/config"
 export default defineConfig({
   plugins: [solid()],
+  optimizeDeps: { include: ["@solidual/primitives > axe-core"] },
   resolve: { alias: { "~": import.meta.dirname } },
   test: {
     setupFiles: ["./test/setup.ts"],
