@@ -1,0 +1,19 @@
+{
+  "name": "prompt-input",
+  "type": "registry:component",
+  "description": "Write, attach, stop",
+  "dependencies": ["clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/tokens",
+    "@solidual/icon",
+    "@solidual/button"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/prompt-input.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/prompt-input.tsx"
+    }
+  ]
+}

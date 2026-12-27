@@ -407,13 +407,23 @@ function controller(props: MessageScrollerProviderProps) {
     v.addEventListener(
       "keydown",
       (e) => {
+        // Row corrections cancel the browser's smooth scroll, so a long
+        // Home or End would stop halfway.
         if (
+          (e.key === "Home" || e.key === "End") &&
+          e.target === v &&
+          !(e.defaultPrevented || e.shiftKey) &&
+          !(e.altKey || e.ctrlKey || e.metaKey)
+        ) {
+          e.preventDefault()
+          edge(e.key === "End")
+        } else if (
           ["ArrowUp", "PageUp", "Home"].includes(e.key) ||
           (e.key === " " && e.shiftKey)
         )
           intent()
       },
-      options,
+      { signal: abort.signal },
     )
     collect()
     return {

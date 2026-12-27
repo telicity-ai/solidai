@@ -40,6 +40,8 @@ const servers = []
 function stop() {
   for (const child of children)
     try {
+      // A command that failed to start has no process.
+      if (!child.pid) continue
       process.kill(-child.pid, "SIGKILL")
     } catch (error) {
       if (error.code !== "ESRCH") throw error

@@ -162,7 +162,8 @@ function node(type: string, token: () => Token, props: MarkdownProps): Element {
           keyed
           when={props.code}
           fallback={
-            <pre>
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: Long lines scroll by keyboard.
+            <pre tabindex="0">
               <code>{text()}</code>
             </pre>
           }
@@ -197,7 +198,8 @@ function node(type: string, token: () => Token, props: MarkdownProps): Element {
     case "table": {
       const table = () => as<Tokens.Table>()
       return (
-        <div data-slot="table">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: Wide tables scroll by keyboard.
+        <div data-slot="table" tabindex="0">
           <table>
             <thead>
               <tr>

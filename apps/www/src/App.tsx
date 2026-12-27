@@ -381,8 +381,10 @@ function Detail(props: { entry: Entry }) {
           Setup instructions
         </a>
       </p>
-      <h2>Usage</h2>
-      <Prose text={props.entry.usage} />
+      <Show when={props.entry.usage}>
+        <h2>Usage</h2>
+        <Prose text={props.entry.usage} />
+      </Show>
       {props.entry.sections.map((part) => (
         <>
           <h2>{part.title}</h2>

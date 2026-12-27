@@ -952,6 +952,13 @@ dialog a:focus-visible {
 .prose [data-slot="table"] {
   overflow: auto;
 }
+.prose table {
+  min-width: 620px;
+}
+.prose td:first-child {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
 .prose a {
   text-decoration: underline;
 }
@@ -999,6 +1006,11 @@ h1 {
 .sample:has(> [data-slot="code-block"]) [data-slot="code-block"] {
   overflow: hidden;
 }
-.stage .sample:has(> [data-slot="code-block"]) {
+/* A component that is its own card does not need another one around it. */
+.sample.card:has(> .shadow-card),
+.sample.card:has(> * > .shadow-card) {
+  padding: 0;
   overflow: visible;
+  background: none;
+  box-shadow: none;
 }

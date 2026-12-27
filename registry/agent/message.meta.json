@@ -1,0 +1,14 @@
+{
+  "name": "message",
+  "type": "registry:component",
+  "description": "One turn from either side",
+  "dependencies": ["clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/agent/message.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/message.tsx"
+    }
+  ]
+}

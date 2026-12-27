@@ -31,7 +31,7 @@ test("finished blocks keep their DOM while text streams in", () => {
   const whole = mount(full)
   expect(el.outerHTML).toBe(whole.el.outerHTML)
   expect(el.outerHTML).toMatchInlineSnapshot(
-    `"<div><div role="heading" aria-level="3" data-depth="1">Plan</div><p>First <strong>bold</strong> paragraph.</p><ul><li>one</li><li>two <code>x</code></li></ul><pre><code>const a = 1</code></pre><div data-slot="table"><table><thead><tr><th scope="col">a</th><th scope="col">b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div><p>Last <a target="_blank" rel="noopener noreferrer" href="https://a.dev">link</a>.</p></div>"`,
+    `"<div><div role="heading" aria-level="3" data-depth="1">Plan</div><p>First <strong>bold</strong> paragraph.</p><ul><li>one</li><li>two <code>x</code></li></ul><pre tabindex="0"><code>const a = 1</code></pre><div data-slot="table" tabindex="0"><table><thead><tr><th scope="col">a</th><th scope="col">b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div><p>Last <a target="_blank" rel="noopener noreferrer" href="https://a.dev">link</a>.</p></div>"`,
   )
   dispose()
   whole.dispose()
