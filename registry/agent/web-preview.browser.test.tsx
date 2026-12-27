@@ -147,3 +147,12 @@ test("the parent owns navigation and edits survive failure, IME and unrelated up
   flush()
   expect(host.querySelector("input")?.value).toBe(`${local}?new`)
 })
+test("an owner update with the same URL keeps the running page", () => {
+  const [run, set] = createSignal({ url: local, title: "One" })
+  mount(() => <WebPreview class="h-96" url={run().url} title={run().title} />)
+  const first = frame()
+  set({ url: local, title: "Two" })
+  flush()
+  expect(frame()).toBe(first)
+  expect(first?.title).toBe("Two")
+})

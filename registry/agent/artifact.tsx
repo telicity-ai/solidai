@@ -1,6 +1,6 @@
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
-import { X } from "lucide"
+import { ChevronDown, X } from "lucide"
 import {
   createMemo,
   createSignal,
@@ -38,8 +38,11 @@ export function Artifact(p: ArtifactProps) {
     const request = choice()
     const wanted =
       p.version ?? (request !== previous?.choice ? request?.id : previous?.id)
+    // An owner may name a version without listing any.
     const removed =
-      wanted !== undefined && !versions().some((v) => v.id === wanted)
+      wanted !== undefined &&
+      (versions().length > 0 || p.version === undefined) &&
+      !versions().some((v) => v.id === wanted)
     return {
       id: removed || wanted === undefined ? latest() : wanted,
       choice: request,
@@ -76,21 +79,30 @@ export function Artifact(p: ArtifactProps) {
     >
       <div class="flex flex-wrap items-center gap-2">
         <span class="min-w-0 flex-1 basis-28 font-medium">{p.title}</span>
+        <Show when={versions().length === 1}>
+          <span class="text-muted-foreground">{versions()[0]?.label}</span>
+        </Show>
         <Show when={versions().length > 1}>
-          <select
-            aria-label="Version"
-            value={current()}
-            class="min-h-8 max-w-full rounded-full bg-secondary px-3 text-secondary-foreground focus-visible:outline-2 pointer-coarse:min-h-11"
-            onChange={(event) => {
-              const next = event.currentTarget.value
-              event.currentTarget.value = current() ?? ""
-              if (!event.defaultPrevented) switchTo(next)
-            }}
-          >
-            <For each={versions()} keyed={(v) => v.id}>
-              {(v) => <option value={v().id}>{v().label}</option>}
-            </For>
-          </select>
+          <span class="relative inline-flex max-w-full items-center">
+            <select
+              aria-label="Version"
+              value={current()}
+              class="min-h-8 max-w-full appearance-none truncate rounded-full bg-secondary pr-8 pl-3 text-secondary-foreground focus-visible:outline-2 pointer-coarse:min-h-11"
+              onChange={(event) => {
+                const next = event.currentTarget.value
+                event.currentTarget.value = current() ?? ""
+                if (!event.defaultPrevented) switchTo(next)
+              }}
+            >
+              <For each={versions()} keyed={(v) => v.id}>
+                {(v) => <option value={v().id}>{v().label}</option>}
+              </For>
+            </select>
+            <Icon
+              icon={ChevronDown}
+              class="pointer-events-none absolute right-2.5 size-3.5 text-muted-foreground"
+            />
+          </span>
         </Show>
         {p.actions}
         <Show when={p.onClose}>

@@ -19,14 +19,15 @@ export function Example(props: { origin: string }) {
 
 ## Props
 
-| Name         | Description                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `url`        | Absolute HTTP or HTTPS URL without credentials. The address reflects this prop, including after navigation inside the frame. |
-| `title`      | Accessible frame name.                                                                                                       |
-| `sandbox`    | Defaults to allow-scripts allow-forms. An empty string applies all restrictions.                                             |
-| `onNavigate` | Enable editing. Enter requests a URL. Update url to accept or reject the promise to allow retry.                             |
-| `onReload`   | Called when replacing the frame.                                                                                             |
-| `onClose`    | Show Close and handle its activation.                                                                                        |
+| Name       | Type                                     | Default                   | Description                                                                                                         |
+| ---------- | ---------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| url        | `string`                                 | required                  | Absolute HTTP or HTTPS URL without credentials. The address shows this prop, also after navigation inside the frame |
+| title      | `string`                                 | Web preview               | Accessible frame name                                                                                               |
+| sandbox    | `string`                                 | allow-scripts allow-forms | An empty string applies every restriction                                                                           |
+| onNavigate | `(url: string) => void \| Promise<void>` | —                         | Makes the address editable. Change `url` to accept, reject to offer a retry                                         |
+| onReload   | `() => void`                             | —                         | Called when the frame is replaced                                                                                   |
+| onClose    | `() => void`                             | —                         | Shows Close                                                                                                         |
+| class      | `string`                                 | —                         | Additional classes                                                                                                  |
 
 ## Accessibility
 

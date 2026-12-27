@@ -31,11 +31,12 @@ export default function Example() {
 
 ## Props
 
-| Name      | Description                                                         |
-| --------- | ------------------------------------------------------------------- |
-| `entries` | Changes in display order. Use a stable, unique id per change.       |
-| `onUndo`  | Undo by id. Update undo in the parent. Reject to offer a retry.     |
-| `labels`  | Override available, running, done, impossible, error or empty text. |
+| Name    | Type                                                                                                | Default  | Description                                                          |
+| ------- | --------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| entries | `LedgerEntry[]`                                                                                     | required | Changes in display order. Give each a unique id                      |
+| onUndo  | `(id: string) => void \| Promise<void>`                                                             | required | Undo by id, then change `undo` on the entry. Reject to offer a retry |
+| labels  | `Partial<Record<"available" \| "running" \| "done" \| "impossible" \| "error" \| "empty", string>>` | English  | Replacement text                                                     |
+| class   | `string`                                                                                            | —        | Additional classes                                                   |
 
 ## Accessibility
 

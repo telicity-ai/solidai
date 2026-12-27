@@ -91,12 +91,13 @@ export function LedgerRow(
               row.focus({ preventScroll: true })
             setBusy(true)
             fail(false)
+            // After success the owner changes `undo`, which ends this lock.
+            // Opening it earlier could undo the same thing twice.
             try {
               await p.onUndo(p.entry.id)
             } catch {
-              fail(true)
-            } finally {
               locked = false
+              fail(true)
               setBusy(false)
             }
           }

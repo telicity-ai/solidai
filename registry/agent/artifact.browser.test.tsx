@@ -127,3 +127,17 @@ test("element children also get a fresh editor across versions", () => {
   select("1")
   expect(host.querySelector("input")?.value).toBe("")
 })
+test("a version without a list is not called removed", () => {
+  document.body.append(host)
+  dispose = render(
+    () => (
+      <Artifact title="Report" version="3">
+        {(id) => <p>{id}</p>}
+      </Artifact>
+    ),
+    host,
+  )
+  flush()
+  expect(host.querySelector("p")?.textContent).toBe("3")
+  expect(host.textContent).not.toContain("removed")
+})

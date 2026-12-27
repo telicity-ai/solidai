@@ -29,9 +29,10 @@ export default function Example() {
 
 ## Props
 
-| Name      | Description                                                              |
-| --------- | ------------------------------------------------------------------------ |
-| `handoff` | Sender, recipient, passed items and omitted items with optional reasons. |
+| Name    | Type      | Default  | Description                                                              |
+| ------- | --------- | -------- | ------------------------------------------------------------------------ |
+| handoff | `Handoff` | required | Sender, recipient, passed items, and omitted items with optional reasons |
+| class   | `string`  | —        | Additional classes                                                       |
 
 ## Accessibility
 

@@ -30,12 +30,13 @@ export default function Example() {
 
 ## Props
 
-| Name     | Description                                                              |
-| -------- | ------------------------------------------------------------------------ |
-| `runs`   | Top-level runs. Waiting requests include nested runs, regardless of age. |
-| `since`  | Count outcomes after this timestamp, including unknown end times.        |
-| `onOpen` | Optional filter action for waiting, failed, done or stopped.             |
-| `label`  | Override the summary for a state and count.                              |
+| Name   | Type                                                            | Default  | Description                                                               |
+| ------ | --------------------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
+| runs   | `Run[]`                                                         | required | Top-level runs. Requests inside nested runs count too, whatever their age |
+| since  | `number`                                                        | required | Count outcomes after this time in milliseconds. Unknown end times count   |
+| onOpen | `(state: "waiting" \| "failed" \| "done" \| "stopped") => void` | —        | Turns each row into a button                                              |
+| label  | `(state: string, count: number) => string`                      | English  | Replacement text                                                          |
+| class  | `string`                                                        | —        | Additional classes                                                        |
 
 ## Accessibility
 

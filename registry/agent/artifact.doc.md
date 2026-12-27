@@ -30,15 +30,16 @@ export default function Example() {
 
 ## Props
 
-| Name              | Description                                                                                                                      |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `title`           | Accessible document name.                                                                                                        |
-| `versions`        | Oldest first, with stable ids and labels.                                                                                        |
-| `version`         | Controlled version id. Defaults to the latest on first display.                                                                  |
-| `onVersionChange` | Receives a requested id. In controlled mode update version to accept.                                                            |
-| `children`        | Document content or a function of the current id (undefined without versions). Use a function to create fresh state per version. |
-| `actions`         | Additional toolbar controls.                                                                                                     |
-| `onClose`         | Show Close and handle its activation.                                                                                            |
+| Name            | Type                                                     | Default         | Description                                             |
+| --------------- | -------------------------------------------------------- | --------------- | ------------------------------------------------------- |
+| title           | `string`                                                 | required        | Accessible document name                                |
+| versions        | `{ id: string; label: string }[]`                        | —               | Oldest first, with stable ids                           |
+| version         | `string`                                                 | latest at first | Version to show. The owner decides when it is set       |
+| onVersionChange | `(id: string) => void`                                   | —               | Receives the requested id                               |
+| children        | `Element \| ((version: string \| undefined) => Element)` | required        | The document. Use a function to show the chosen version |
+| actions         | `Element`                                                | —               | More toolbar controls                                   |
+| onClose         | `() => void`                                             | —               | Shows Close                                             |
+| class           | `string`                                                 | —               | Additional classes                                      |
 
 ## Accessibility
 

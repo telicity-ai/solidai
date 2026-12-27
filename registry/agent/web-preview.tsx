@@ -40,7 +40,9 @@ export function WebPreview(p: WebPreviewProps) {
     setOrigin(window.location.origin)
   })
   const [generation, reload] = createSignal(0)
-  const target = createMemo(() => address(p.url))
+  // Compare the text first, so an owner update with the same URL keeps the page.
+  const source = createMemo(() => p.url)
+  const target = createMemo(() => address(source()))
   const sandbox = createMemo(() =>
     [
       ...new Set(
@@ -61,13 +63,12 @@ export function WebPreview(p: WebPreviewProps) {
     if (!url || (privileged() && (!origin() || refused()))) return
     return { src: url.href, sandbox: sandbox(), generation: generation() }
   })
-  const source = createMemo(() => p.url)
   const session = createMemo(() => ({ url: source() }))
   return (
     <div
       data-slot="web-preview"
       class={cn(
-        "min-w-0 overflow-hidden rounded-card bg-card text-sm text-card-foreground wrap-anywhere shadow-card",
+        "flex min-w-0 flex-col overflow-hidden rounded-card bg-card text-sm text-card-foreground wrap-anywhere shadow-card",
         p.class as ClassValue,
       )}
       {...omit(
@@ -154,7 +155,7 @@ export function WebPreview(p: WebPreviewProps) {
       <Show keyed when={frame()}>
         {(config) => (
           <iframe
-            class="block min-h-40 w-full"
+            class="block min-h-40 w-full flex-1"
             title={p.title || "Web preview"}
             sandbox={config.sandbox}
             referrerpolicy="no-referrer"
