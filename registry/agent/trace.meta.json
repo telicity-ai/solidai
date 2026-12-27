@@ -1,0 +1,19 @@
+{
+  "name": "trace",
+  "type": "registry:component",
+  "description": "Follow each step of a task",
+  "dependencies": ["@solidual/core", "lucide", "clsx"],
+  "registryDependencies": [
+    "@solidual/state-icon",
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/trace.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/trace.tsx"
+    }
+  ]
+}

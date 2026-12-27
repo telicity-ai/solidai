@@ -1,0 +1,18 @@
+{
+  "name": "state-icon",
+  "type": "registry:component",
+  "description": "Mark the state of a step",
+  "dependencies": ["@solidual/core", "lucide", "clsx"],
+  "registryDependencies": [
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/state-icon.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/state-icon.tsx"
+    }
+  ]
+}

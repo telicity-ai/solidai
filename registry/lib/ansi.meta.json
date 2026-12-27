@@ -1,0 +1,13 @@
+{
+  "name": "ansi",
+  "type": "registry:lib",
+  "description": "Read terminal text in chunks",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/ansi.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

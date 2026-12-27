@@ -1,0 +1,20 @@
+{
+  "name": "terminal",
+  "type": "registry:component",
+  "description": "Follow command output",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": [
+    "@solidual/trace",
+    "@solidual/stick-to-bottom",
+    "@solidual/ansi",
+    "@solidual/button",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/terminal.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/terminal.tsx"
+    }
+  ]
+}

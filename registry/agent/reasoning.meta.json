@@ -1,0 +1,18 @@
+{
+  "name": "reasoning",
+  "type": "registry:component",
+  "description": "Read the reasoning behind a response",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": [
+    "@solidual/trace",
+    "@solidual/stick-to-bottom",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/reasoning.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/reasoning.tsx"
+    }
+  ]
+}
