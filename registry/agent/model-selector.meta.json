@@ -1,0 +1,21 @@
+{
+  "name": "model-selector",
+  "type": "registry:component",
+  "description": "Pick a model and effort",
+  "dependencies": ["clsx", "lucide", "@solidual/core"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/command",
+    "@solidual/dialog",
+    "@solidual/dropdown-menu",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/model-selector.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/model-selector.tsx"
+    }
+  ]
+}

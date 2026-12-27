@@ -1,0 +1,19 @@
+{
+  "name": "prompt-input-attach",
+  "type": "registry:component",
+  "description": "Pick, drop or paste files",
+  "dependencies": ["clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/prompt-input-attach.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/prompt-input-attach.tsx"
+    }
+  ]
+}

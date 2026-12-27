@@ -1,0 +1,18 @@
+{
+  "name": "suggestion",
+  "type": "registry:component",
+  "description": "A next step, one tap away",
+  "dependencies": ["clsx"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/button"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/suggestion.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/suggestion.tsx"
+    }
+  ]
+}

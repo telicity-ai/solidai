@@ -1,0 +1,8 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "description": "Choose from a list.",
+  "dependencies": ["clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [{ "path": "registry/ui/select.tsx", "type": "registry:ui" }]
+}
