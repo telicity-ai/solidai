@@ -494,6 +494,7 @@ function route(path: string, Content: () => Element) {
               </a>
               <a href={`${base}llms.txt`}>llms.txt</a>
               <a href={`${base}r/registry.json`}>Registry</a>
+              <a href="https://github.com/handlecusion/solidual">GitHub</a>
             </div>
           </footer>
         </>

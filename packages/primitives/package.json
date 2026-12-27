@@ -1,6 +1,12 @@
 {
   "name": "@solidual/primitives",
   "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handlecusion/solidual.git",
+    "directory": "packages/primitives"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {

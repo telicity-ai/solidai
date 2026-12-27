@@ -53,7 +53,7 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 
 ### 5. 문서 사이트는 SolidStart 없이 만든다
 
-`@solidjs/start` 2.2.5는 `solid-js ^1.9.15`를 요구한다. Solid 2에서는 `@solidjs/vite-plugin` 3.0.1의 start 모드가 그 자리를 대신한다고 플러그인 README가 밝힌다. WP8에서 `@solidjs/router` 2.0.1의 `createRouter`로 시험했다. start 모드의 SSR 빌드가 내보낸 `handleRequest`를 경로마다 호출해 정적 HTML을 만든다. 정적 호스팅 서비스는 미정이다.
+`@solidjs/start` 2.2.5는 `solid-js ^1.9.15`를 요구한다. Solid 2에서는 `@solidjs/vite-plugin` 3.0.1의 start 모드가 그 자리를 대신한다고 플러그인 README가 밝힌다. WP8에서 `@solidjs/router` 2.0.1의 `createRouter`로 시험했다. start 모드의 SSR 빌드가 내보낸 `handleRequest`를 경로마다 호출해 정적 HTML을 만든다. GitHub Pages에 올린다.
 
 ### 6. 단계를 나눈다
 
@@ -121,6 +121,14 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 - P2용 Kobalte 컴포넌트.
 - `@solidual/theme`이 설치된 실제 화면.
 
+## 공개
+
+2026-12-28에 사용자가 정했다.
+
+- 저장소 전체를 `https://github.com/handlecusion/solidual`에 공개한다.
+- 문서 사이트와 레지스트리는 `https://handlecusion.github.io/solidual/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
+- 라이선스는 MIT다. 외부에서 가져온 코드는 아래 표를 따른다.
+
 ## 라이선스와 출처
 
 가져온 코드는 다음을 지킨다. 파일 머리에 출처를 적고 저장소의 `THIRD_PARTY_NOTICES.md`에 고지 전문을 모은다.
@@ -139,8 +147,5 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 | 질문 | 지금 가정 | 언제까지 필요한가 |
 |---|---|---|
 | npm 조직 `@solidual`을 가질 수 있나 | 공개 패키지 목록(2026-12, 약 486만 개)에 `solidual`이 들어간 이름은 없다. **패키지 없이 조직만 선점된 경우는 알 수 없다** | 첫 배포 전. 못 가지면 패키지 이름이 전부 바뀌니 가장 먼저 확인할 일이다 |
-| GitHub 조직과 저장소 주소 | 확인하지 않음 | 저장소를 공개하기 전 |
-| 도메인 | 목업과 예제는 `example.com` | 레지스트리를 공개하기 전 |
-| 라이선스 | MIT 제안. Apache-2.0에서 온 파일은 그대로 Apache-2.0 | 첫 배포 전 |
-| 문서 사이트 호스팅 | 정적 파일과 404 페이지를 제공하는 서비스 | 공개 배포 전 |
+| 따로 쓸 도메인 | GitHub Pages 주소를 쓴다. 목업은 `example.com` 그대로다 | 급하지 않음. 바꾸면 설치 주소도 바뀐다 |
 | 폴더 이름 | 아직 `solidcn`. T3 Code 프로젝트가 이 경로에 묶여 있어 바꾸지 않았다 | 급하지 않음 |

@@ -2,7 +2,7 @@
 
 Solid 2로 에이전트 화면을 만드는 개발자를 위한 컴포넌트 라이브러리다. 소스는 shadcn CLI로 배포하고, 프레임워크 어댑터처럼 고쳐 쓸 일이 적은 코드는 npm 패키지로 배포한다.
 
-**지금 상태(2026-12-28):** P1(WP0에서 WP9)의 구현과 자동 시험이 끝났다. 실제 모델과 VoiceOver 확인이 남았고, npm에는 아직 아무것도 배포하지 않았다. 다음 작업은 [docs/roadmap.md](docs/roadmap.md)의 WP10이다. 사용자가 P1을 본 뒤 시작한다.
+**지금 상태(2026-12-28):** P1(WP0에서 WP9)의 구현과 자동 시험이 끝나 저장소와 [문서 사이트](https://handlecusion.github.io/solidual/)를 공개했다. P2(WP10, WP11)를 `feat/p2`에서 만들고 있다. 진행은 [docs/roadmap.md](docs/roadmap.md)의 상태 표에 있다. 실제 모델과 VoiceOver 확인이 남았고, npm에는 아직 아무것도 배포하지 않았다.
 
 ## 읽는 순서
 

@@ -119,8 +119,12 @@ const docs = [
   ],
   [
     "Quick starts",
-    "Choose one SDK. Both examples use a local registry for unpublished packages. Install workspace dependencies once in the solidual checkout.",
-    "npx -y pnpm@12.31.0 install --frozen-lockfile",
+    "Choose one SDK. Both examples use a local registry for unpublished packages. Clone the repository and install its dependencies once.",
+    [
+      "git clone https://github.com/handlecusion/solidual.git",
+      "cd solidual",
+      "npx -y pnpm@12.31.0 install --frozen-lockfile",
+    ].join("\n"),
     "sh",
   ],
   ...quickstart("ai-sdk", "AI SDK"),

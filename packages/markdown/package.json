@@ -1,6 +1,12 @@
 {
   "name": "@solidual/markdown",
   "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handlecusion/solidual.git",
+    "directory": "packages/markdown"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {

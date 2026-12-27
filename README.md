@@ -6,7 +6,8 @@ Agent UI components for Solid 2. Copy the source into your project and change an
 
 > Early work. The `@solidual` npm packages are not published yet, so components that depend on them and the SDK examples need a local package registry. The docs explain how to run one.
 
-- **See it:** run `npx -y pnpm@12.31.0 install`, then `npx -y pnpm@12.31.0 build` and `npx -y pnpm@12.31.0 site`. The page is at http://localhost:4173.
+- **See it:** https://handlecusion.github.io/solidual/
+- **Run it here:** `npx -y pnpm@12.31.0 install`, then `npx -y pnpm@12.31.0 build` and `npx -y pnpm@12.31.0 site`. The page is at http://localhost:4173.
 - **Build it:** start with [AGENTS.md](AGENTS.md). The documentation is in Korean.
 
 | | |
@@ -20,6 +21,8 @@ Agent UI components for Solid 2. Copy the source into your project and change an
 | [docs/components.md](docs/components.md) | 23 primitives, 37 components, 4 blocks |
 | [docs/roadmap.md](docs/roadmap.md) | Work packages, order and definition of done |
 | [docs/reference](docs/reference) | Code that was run and tested |
+
+MIT. Notices for ported code are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 개발
 
