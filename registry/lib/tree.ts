@@ -302,7 +302,7 @@ export function createTree<T>(
         "padding-inline-start": `${Math.min(5, row.level - 1) * 12 + 4}px`,
       },
       class:
-        "flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-md px-1 hover:bg-muted aria-selected:bg-muted group-focus-visible/tree:data-[active=true]:outline-2 group-focus-visible/tree:data-[active=true]:outline-offset-2 group-focus-visible/tree:data-[active=true]:outline-foreground",
+        "relative flex min-h-8 min-w-0 pointer-coarse:min-h-11 cursor-pointer items-center gap-2 rounded-md px-1 hover:bg-muted aria-selected:bg-muted group-focus-visible/tree:data-[active=true]:outline-2 group-focus-visible/tree:data-[active=true]:outline-offset-2 group-focus-visible/tree:data-[active=true]:outline-foreground",
     }
   }
   return {

@@ -39,6 +39,6 @@ FileTree
 
 ## Accessibility
 
-Folders come first and sort by code unit. A folder with only one child folder shares its label. Deleted files keep a text label and renamed files show both paths. The full path is in the row title.
+Folders come first and sort by code unit. A folder with only one child folder shares its label. Deleted files keep a text label and renamed files show both paths. The full path is in the row title. Line counts follow the state. A modified file shows only its counts, and screen readers still hear the state.
 
 Tab enters once. Up and Down move through visible rows. Left closes or visits the parent, Right opens or visits the first child. Home and End jump to the edges. Type a prefix to find a name or press * to expand siblings. Enter or Space activates the row. Closing a branch preserves selection.

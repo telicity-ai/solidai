@@ -69,16 +69,17 @@ export function AgentTree(p: AgentTreeProps) {
               data-slot="agent-node"
               data-state={state()}
             >
+              <Show when={row().level > 1}>
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-y-0 -ml-1 border-l border-border"
+                />
+              </Show>
+              {/* The arrow accepts presses beyond its 16px drawing. */}
               <span
                 data-disclose
-                class="relative flex size-4 shrink-0 items-center justify-center"
+                class="relative flex size-4 shrink-0 items-center justify-center after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-y-3.5"
               >
-                <Show when={row().level > 1}>
-                  <span
-                    aria-hidden="true"
-                    class="absolute -left-1 top-1/2 h-11 -translate-y-1/2 border-l border-border"
-                  />
-                </Show>
                 <Show when={row().children?.length}>
                   <Icon
                     icon={ChevronRight}
@@ -87,7 +88,13 @@ export function AgentTree(p: AgentTreeProps) {
                 </Show>
               </span>
               <StateIcon state={state()} />
-              <span class="min-w-0 flex-1 truncate" title={row().label}>
+              <span
+                class={cn(
+                  "min-w-0 flex-1 truncate",
+                  state() === "done" && "text-muted-foreground",
+                )}
+                title={row().label}
+              >
                 {row().label}
               </span>
               <span

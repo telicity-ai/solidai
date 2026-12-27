@@ -202,10 +202,16 @@ export function AgentInbox(p: AgentInboxProps) {
                 aria-current={
                   selection.selected()?.key === run().id ? "true" : undefined
                 }
-                class="flex min-h-11 w-full items-center gap-2 rounded-md px-1 text-left hover:bg-muted aria-current:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                class="flex min-h-8 w-full pointer-coarse:min-h-11 items-center gap-2 rounded-md px-1 text-left hover:bg-muted aria-current:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <StateIcon state={state()} />
-                <span class="min-w-0 flex-1 truncate" title={run().title}>
+                <span
+                  class={cn(
+                    "min-w-0 flex-1 truncate",
+                    state() === "done" && "text-muted-foreground",
+                  )}
+                  title={run().title}
+                >
                   {run().title}
                 </span>
                 <span

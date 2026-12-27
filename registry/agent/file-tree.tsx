@@ -68,6 +68,10 @@ function paths(files: readonly FileChange[]) {
   }
   return root.entries()
 }
+const counts = (file: FileChange) =>
+  [file.added && `+${file.added}`, file.removed && `−${file.removed}`]
+    .filter(Boolean)
+    .join(" ")
 export function FileTree(p: FileTreeProps) {
   const tree = createTree(p, () => paths(p.files))
   return (
@@ -114,13 +118,13 @@ export function FileTree(p: FileTreeProps) {
               data-status={status()}
               title={row().data.path}
             >
-              <span class="relative flex size-4 shrink-0 items-center justify-center">
-                <Show when={row().level > 1}>
-                  <span
-                    aria-hidden="true"
-                    class="absolute -left-1 top-1/2 h-11 -translate-y-1/2 border-l border-border"
-                  />
-                </Show>
+              <Show when={row().level > 1}>
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-y-0 -ml-1 border-l border-border"
+                />
+              </Show>
+              <span class="flex size-4 shrink-0 items-center justify-center">
                 <Show when={!file()}>
                   <Icon
                     icon={ChevronRight}
@@ -155,11 +159,19 @@ export function FileTree(p: FileTreeProps) {
                   </span>
                 </Show>
               </span>
-              <Show when={status()}>
-                {(s) => (
-                  <span class="max-w-1/2 text-[13px] text-muted-foreground wrap-anywhere">
-                    {p.labels?.[s()] ??
-                      s().charAt(0).toUpperCase() + s().slice(1)}
+              <Show when={file()}>
+                {(f) => (
+                  <span class="max-w-1/2 text-right text-[13px] text-muted-foreground tabular-nums wrap-anywhere">
+                    <span
+                      class={cn(
+                        status() === "modified" && counts(f()) && "sr-only",
+                      )}
+                    >
+                      {p.labels?.[f().status] ??
+                        f().status.charAt(0).toUpperCase() +
+                          f().status.slice(1)}
+                    </span>{" "}
+                    {counts(f())}
                   </span>
                 )}
               </Show>

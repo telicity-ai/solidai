@@ -217,3 +217,23 @@ test("folders, absolute and Windows paths, collisions, deletes and renames", () 
   key("ArrowRight")
   expect(items()).toHaveLength(5)
 })
+test("files say how much changed and always name their state", () => {
+  const file = (path: string, status: FileChange["status"], n = 0) => ({
+    path,
+    status,
+    added: n,
+    removed: n,
+  })
+  const files = [
+    file("a.ts", "modified", 2),
+    file("b.ts", "modified"),
+    file("c.ts", "deleted", 3),
+  ]
+  mount(() => <FileTree files={files} />)
+  const [a, b, c] = items()
+  expect(a?.textContent).toContain("Modified +2 −2")
+  expect(a?.querySelector(".sr-only")?.textContent).toBe("Modified")
+  expect(b?.querySelector(".sr-only")).toBeNull()
+  expect(b?.textContent).toContain("Modified")
+  expect(c?.textContent).toContain("Deleted +3 −3")
+})

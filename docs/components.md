@@ -365,7 +365,7 @@ Who started whom
 ### File Tree · `file-tree` · E
 Files it made or changed
 
-`{ files: FileChange[]; value?: string; onValueChange?: … }`. 경로 목록에서 폴더를 만든다. 하위가 하나뿐인 폴더는 `src/lib`처럼 합친다. 지운 파일은 취소선과 "Deleted". Agent Tree와 글쇠 동작을 공유한다(`registry/lib/tree.ts`). 경로 구분자를 통일한 뒤 같은 경로가 여러 번 나오면 마지막 변경을 쓴다. 선택 값은 원래 경로다.
+`{ files: FileChange[]; value?: string; onValueChange?: … }`. 경로 목록에서 폴더를 만든다. 하위가 하나뿐인 폴더는 `src/lib`처럼 합친다. 지운 파일은 취소선과 "Deleted". 바뀐 줄 수를 `+18 −4`로 보인다. 고친 파일은 줄 수만 보이고 "Modified"는 화면 읽기 프로그램에만 알린다. Agent Tree와 글쇠 동작을 공유한다(`registry/lib/tree.ts`). 경로 구분자를 통일한 뒤 같은 경로가 여러 번 나오면 마지막 변경을 쓴다. 선택 값은 원래 경로다.
 
 ---
 
