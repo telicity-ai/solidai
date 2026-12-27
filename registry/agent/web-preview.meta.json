@@ -1,0 +1,19 @@
+{
+  "name": "web-preview",
+  "type": "registry:component",
+  "description": "The page it just built, running",
+  "dependencies": ["clsx", "lucide", "@solidual/markdown"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/web-preview.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/web-preview.tsx"
+    }
+  ]
+}
