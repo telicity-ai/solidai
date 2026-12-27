@@ -1,0 +1,13 @@
+{
+  "name": "tree",
+  "type": "registry:lib",
+  "description": "Navigate a hierarchy with the keyboard",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/tree.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

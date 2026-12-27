@@ -1,0 +1,20 @@
+{
+  "name": "agent-tree",
+  "type": "registry:component",
+  "description": "Who started whom",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/tree",
+    "@solidual/state-icon",
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/agent-tree.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/agent-tree.tsx"
+    }
+  ]
+}

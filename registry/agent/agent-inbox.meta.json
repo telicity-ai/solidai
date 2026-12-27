@@ -1,0 +1,19 @@
+{
+  "name": "agent-inbox",
+  "type": "registry:component",
+  "description": "Every task, yours first",
+  "dependencies": ["@solidual/core", "clsx"],
+  "registryDependencies": [
+    "@solidual/state-icon",
+    "@solidual/tree",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/agent-inbox.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/agent-inbox.tsx"
+    }
+  ]
+}

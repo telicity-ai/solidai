@@ -348,7 +348,7 @@ A point you can go back to
 ### Agent Inbox · `agent-inbox` · A(개념)
 Every task, yours first
 
-`{ runs: Run[]; value?: string; onValueChange?: (id: string) => void }`. `byAttention`으로 정렬한다. 위에 "1 needs you"(`needsYou`의 합). 포인터나 포커스가 목록 안에 있는 동안에는 순서를 바꾸지 않는다. 누르려던 줄이 도망가지 않게 한다. 지금 보는 줄은 `aria-current="true"`. 위아래 화살표로 옮긴다.
+`{ runs: Run[]; value?: string; onValueChange?: (id: string) => void }`. `byAttention`으로 정렬한다. 위에 "1 needs you"(`needsYou`의 합). 포인터나 포커스가 목록 안에 있는 동안에는 순서를 바꾸지 않는다. 누르려던 줄이 도망가지 않게 한다. 지금 보는 줄은 `aria-current="true"`. 위아래 화살표와 Home, End로 포커스만 옮긴다. Enter나 Space로 선택한다. 순서가 고정된 동안 새 작업은 끝에 붙이고 사라진 작업은 뺀다.
 
 ### Run Card · `run-card` · A
 One run at a glance
@@ -358,14 +358,14 @@ One run at a glance
 ### Agent Tree · `agent-tree` · A
 Who started whom
 
-`{ run: Run; value?: string; onValueChange?: … }`. `role="tree"`와 화살표 글쇠. 접힌 부모는 `summarize`로 아래 상태를 보인다. 좌우 화살표로 접고 편다.
+`{ run: Run; value?: string; onValueChange?: … }`. `role="tree"`와 화살표 글쇠. 접힌 부모는 `summarize`로 아래 상태를 보인다. 좌우 화살표로 접고 편다. 두 트리는 루트에 포커스를 두고 `aria-activedescendant`로 행을 가리킨다. 접어도 하위 선택은 유지한다. 서로 다른 가지에서 같은 id를 쓸 수 있다. 외부 값만으로 구분할 수 없으면 처음 만난 행을 선택한다.
 
 ## Output
 
 ### File Tree · `file-tree` · E
 Files it made or changed
 
-`{ files: FileChange[]; value?: string; onValueChange?: … }`. 경로 목록에서 폴더를 만든다. 하위가 하나뿐인 폴더는 `src/lib`처럼 합친다. 지운 파일은 취소선과 "Deleted". Agent Tree와 글쇠 동작을 공유한다(`registry/lib/tree.ts`).
+`{ files: FileChange[]; value?: string; onValueChange?: … }`. 경로 목록에서 폴더를 만든다. 하위가 하나뿐인 폴더는 `src/lib`처럼 합친다. 지운 파일은 취소선과 "Deleted". Agent Tree와 글쇠 동작을 공유한다(`registry/lib/tree.ts`). 경로 구분자를 통일한 뒤 같은 경로가 여러 번 나오면 마지막 변경을 쓴다. 선택 값은 원래 경로다.
 
 ---
 

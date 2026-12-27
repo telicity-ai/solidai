@@ -1,0 +1,19 @@
+{
+  "name": "file-tree",
+  "type": "registry:component",
+  "description": "Files it made or changed",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/tree",
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/file-tree.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/file-tree.tsx"
+    }
+  ]
+}
