@@ -1,0 +1,18 @@
+{
+  "name": "run-card",
+  "type": "registry:component",
+  "description": "One run at a glance",
+  "dependencies": ["@solidual/core", "clsx"],
+  "registryDependencies": [
+    "@solidual/trace",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/run-card.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/run-card.tsx"
+    }
+  ]
+}
