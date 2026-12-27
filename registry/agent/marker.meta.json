@@ -1,0 +1,14 @@
+{
+  "name": "marker",
+  "type": "registry:component",
+  "description": "A note between turns",
+  "dependencies": ["clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/agent/marker.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/marker.tsx"
+    }
+  ]
+}

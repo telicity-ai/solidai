@@ -97,7 +97,7 @@ interface PromptInputProps {
   defaultValue?: string
   onValueChange?: (value: string) => void
   status?: "ready" | "submitted" | "streaming" | "error"
-  onSubmit: (text: string) => void
+  onSubmit: (text: string) => void | Promise<unknown>
   onStop?: () => void
   disabled?: boolean
 }
@@ -109,7 +109,9 @@ interface PromptInputProps {
 - 빈 글(공백만 있는 글 포함)은 보낼 수 없고 버튼이 비활성이다.
 - 실행 중이고 글이 비어 있으면 보내기 버튼이 Stop으로 바뀐다. 글이 있으면 보내기로 남고, 어댑터의 `queue()`에 들어간다. 줄을 보여주는 Queue는 P2라서 P1에서는 입력창 위에 "1 queued"만 적는다. 보낼 수 없는 상태(TanStack의 `blocked()`)는 `disabled`로 받는다. 이때도 글은 쓸 수 있고 보내기만 막힌다.
 - 보내기와 Stop은 같은 버튼 자리를 쓰되, 바뀐 직후 300ms 동안은 누름을 무시한다. 보내려고 두 번 누르다 멈추는 일을 막는다.
-- 보낸 뒤 입력을 비우고 포커스를 유지한다.
+- 보낸 뒤 입력을 비우고 포커스를 유지한다. 제어 모드에서는 부모가 반영한 값을 따른다.
+- `onSubmit`이 오류를 던지거나 Promise가 거부되면 빈 입력창에 원문을 복원한다. 새 초안이 있거나 부모가 복원을 반영하지 않으면 실패한 원문을 따로 보여 줘 복사할 수 있게 한다. `onSubmitError(error, text)`로 실패를 알린다.
+- 기본 form 이벤트는 `onFormSubmit`으로 받는다. 여기서 `preventDefault()`를 부르면 보내기와 중지를 모두 취소한다.
 - Escape는 아무 일도 하지 않는다. 쓰던 글을 잃지 않게 한다.
 
 ### Code Block · `code-block` · S
