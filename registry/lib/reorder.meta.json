@@ -1,0 +1,13 @@
+{
+  "name": "reorder",
+  "type": "registry:lib",
+  "description": "Move items with a handle.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/reorder.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

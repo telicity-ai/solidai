@@ -309,12 +309,12 @@ Pick a model and effort
 ### Diff · `diff` · S A
 Changed lines to accept or reject
 
-`{ file: FileChange; onDecide?: (hunkId: string, decision: "accepted" | "rejected" | undefined) => void }`. 줄마다 앞에 `+`, `-`를 넣어 색 없이도 구분된다. 줄 번호는 선택되지 않게 해서 복사하면 코드만 나온다. `onDecide`가 있으면 묶음마다 Reject, Accept가 나온다. 결정한 뒤 Undo를 누르면 `undefined`로 알린다. 500줄이 넘으면 접어 둔다. unified diff 글을 `FileChange`로 바꾸는 `parsePatch()`를 `registry/lib/patch.ts`에 두고 이름 변경, 새 파일, 끝 줄바꿈 없음까지 시험한다.
+`{ file: FileChange; onDecide?: (hunkId: string, decision: "accepted" | "rejected" | undefined) => void | Promise<void> }`. 결정은 부모가 `hunk.decision`에 반영한다. 줄마다 앞에 `+`, `-`를 넣어 색 없이도 구분된다. 줄 번호는 선택되지 않게 해서 복사하면 코드만 나온다. `onDecide`가 있으면 묶음마다 Reject, Accept가 나온다. 결정한 뒤 Undo를 누르면 `undefined`로 알린다. 500줄이 넘으면 접어 둔다. unified diff 글을 `FileChange`로 바꾸는 `parsePatch()`를 `registry/lib/patch.ts`에 두고 이름 변경, 새 파일, 끝 줄바꿈 없음까지 시험한다.
 
 ### Test Results · `test-results` · E
 What passed and what did not
 
-`{ report: TestReport; onOpen?: (id: string) => void }`. 실패를 먼저, 통과는 접어서 "14 passed". 실패를 펼치면 오류가 나온다. 합계는 `cases`에서 센다. 따로 받지 않는다. 어긋날 수 있기 때문이다.
+`{ report: TestReport; onOpen?: (id: string) => void | Promise<void> }`. 실패를 먼저, 통과는 접어서 "14 passed". 실패를 펼치면 오류가 나온다. 합계는 `cases`에서 센다. 따로 받지 않는다. 어긋날 수 있기 때문이다.
 
 ### Plan · `plan` · E A
 The steps, and how far along
@@ -326,22 +326,22 @@ The steps, and how far along
 ### Plan Review · `plan-review` · A(개념)
 Edit the plan before it starts
 
-`{ steps: Step[]; onChange: (steps: Step[]) => void; onStart: () => void; onReject?: () => void }`. 순서 바꾸기, 고치기, 지우기, 추가. 끌기는 포인터로, 키보드는 손잡이에서 Space로 집고 화살표로 옮긴다. 옮긴 위치를 글로 알린다("Moved to 2 of 3"). 지운 단계는 바로 되돌릴 수 있다. 시작한 뒤에는 Plan으로 바뀐다.
+`{ steps: Step[]; onChange: (steps: Step[]) => void | Promise<void>; onStart: () => void | Promise<void>; onReject?: () => void | Promise<void> }`. 순서 바꾸기, 고치기, 지우기, 추가. 끌기는 포인터로, 키보드는 손잡이에서 Space로 집고 화살표로 옮긴다. 옮긴 위치를 글로 알린다("Moved to 2 of 3"). 지운 단계는 바로 되돌릴 수 있다. 비어 있거나 제목이 공백뿐이면 시작할 수 없다. 시작에 성공한 뒤에는 Plan으로 바뀐다.
 
 ### Autonomy · `autonomy` · A(개념)
 How far it can go alone
 
-`{ value: string; levels: { value: string; label: string; description: string; confirm?: boolean }[]; onValueChange: … }`. Segmented Control 아래에 지금 설정이 뜻하는 바를 한 줄로 적는다("Commands still need approval"). `confirm`이 켜진 단계로 바꿀 때는 한 번 더 묻는다. 이 컴포넌트는 표시만 한다. **실제 제한은 서버가 해야 한다고 문서에 적는다.**
+`{ value: string; levels: { value: string; label: string; description: string; confirm?: boolean }[]; onValueChange: (value: string) => void | Promise<void> }`. Segmented Control 아래에 지금 설정이 뜻하는 바를 한 줄로 적는다("Commands still need approval"). `confirm`이 켜진 단계로 바꿀 때는 한 번 더 묻는다. 이 컴포넌트는 표시만 한다. **실제 제한은 서버가 해야 한다고 문서에 적는다.**
 
 ### Queue · `queue` · E A
 Messages waiting their turn
 
-`{ items: QueueItem[]; onReorder: …; onRemove: …; onEdit?: …; onSendNow?: … }`. 첫 항목에 "Next". 순서 바꾸기는 Plan Review와 같은 코드(`registry/lib/reorder.ts`)를 쓴다. 비면 아무것도 그리지 않는다.
+`{ items: QueueItem[]; onReorder: (items: QueueItem[]) => void | Promise<void>; onRemove: (id: string) => void | Promise<void>; onEdit?: (id: string, text: string) => void | Promise<void>; onSendNow?: (id: string) => void | Promise<void> }`. 첫 항목에 "Next". 순서 바꾸기는 Plan Review와 같은 코드(`registry/lib/reorder.ts`)를 쓴다. 삭제는 같은 자리에서 확인하고 Escape로 취소한다. 비면 아무것도 그리지 않는다.
 
 ### Checkpoint · `checkpoint` · E A
 A point you can go back to
 
-`{ checkpoint: Checkpoint; onRestore: (id: string) => void }`. 대화 사이의 점선과 이름. Restore를 누르면 무엇이 사라지는지 말하고 확인받는다("Later changes will be removed"). 확인은 같은 자리에서 버튼이 바뀌는 방식이다.
+`{ checkpoint: Checkpoint; onRestore: (id: string) => void | Promise<void> }`. 대화 사이의 점선과 이름. Restore를 누르면 무엇이 사라지는지 말하고 확인받는다("Later changes will be removed"). 확인은 같은 자리에서 버튼이 바뀌는 방식이다.
 
 ## Many agents
 
