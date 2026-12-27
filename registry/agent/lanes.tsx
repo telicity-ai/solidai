@@ -2,6 +2,7 @@ import type { ComponentProps } from "@solidjs/web"
 import { formatDuration, type Span, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { createMemo, createSignal, For, omit, onSettled, Show } from "solid-js"
+import { StateIcon } from "~/registry/agent/state-icon"
 import { cn } from "~/registry/lib/cn"
 import { createNow } from "~/registry/lib/now"
 import {
@@ -15,13 +16,37 @@ import {
   pack,
 } from "~/registry/lib/timeline"
 
+export interface Lane {
+  id: string
+  title: string
+  spans: Span[]
+  level?: number
+  state?: StepState
+  note?: string
+}
 export type LanesProps = Omit<ComponentProps<"div">, "children"> & {
-  lanes: { id: string; title: string; spans: Span[] }[]
+  lanes: Lane[]
   now?: number
   labels?: Partial<Record<StepState, string>>
 }
 const attention = ["waiting", "running", "failed", "queued", "stopped"] as const
 export function Lanes(p: LanesProps) {
+  const detailed = createMemo(() =>
+    p.lanes.some(
+      (l) =>
+        l.level !== undefined || l.state !== undefined || l.note !== undefined,
+    ),
+  )
+  function agent(l: Lane) {
+    return [
+      l.title,
+      l.level !== undefined ? `Level ${l.level}` : undefined,
+      l.state && label(l.state),
+      l.note,
+    ]
+      .filter(Boolean)
+      .join(" · ")
+  }
   const spans = createMemo(() => p.lanes.flatMap((l) => l.spans))
   const clock = createNow(() => p.now === undefined && spans().some(live))
   const now = () => p.now ?? clock()
@@ -55,12 +80,19 @@ export function Lanes(p: LanesProps) {
     >
       <div
         aria-hidden="true"
-        class="grid gap-y-3 gap-x-3 @min-[300px]:grid-cols-[minmax(0,25%)_1fr]"
+        class={
+          detailed()
+            ? "grid gap-y-3 gap-x-2 grid-cols-[minmax(0,34%)_minmax(0,1fr)_minmax(0,20%)] @[440px]:grid-cols-[minmax(0,30%)_minmax(0,1fr)_minmax(0,14%)]"
+            : "grid gap-y-3 gap-x-3 @min-[300px]:grid-cols-[minmax(0,25%)_1fr]"
+        }
       >
         <div
           ref={ruler}
           dir="ltr"
-          class="flex justify-between text-xs text-muted-foreground tabular-nums @min-[300px]:col-start-2"
+          class={cn(
+            "flex flex-wrap justify-between text-xs text-muted-foreground tabular-nums",
+            detailed() ? "col-start-2" : "@min-[300px]:col-start-2",
+          )}
         >
           <span>0s</span>
           <span>{formatDuration(duration(scale()))}</span>
@@ -72,10 +104,27 @@ export function Lanes(p: LanesProps) {
             )
             return (
               <div class="col-span-full grid grid-cols-subgrid items-center gap-y-1">
-                <div class="min-w-0 wrap-anywhere">
-                  {lane().title}
-                  <div class="text-xs text-muted-foreground">
-                    {summary(lane().spans)}
+                <div
+                  class="flex min-w-0 items-center gap-1.5 wrap-anywhere"
+                  style={{
+                    "padding-inline-start": `${Math.max(0, Math.min(2, lane().level ?? 0)) * 10}px`,
+                  }}
+                >
+                  <Show when={lane().state}>
+                    {(state) => (
+                      <StateIcon state={state()} class="size-3.5 shrink-0" />
+                    )}
+                  </Show>
+                  <div class="min-w-0">
+                    {lane().title}
+                    <div class="text-xs text-muted-foreground">
+                      <Show
+                        when={lane().state}
+                        fallback={summary(lane().spans)}
+                      >
+                        {(state) => <span>{label(state())}</span>}
+                      </Show>
+                    </div>
                   </div>
                 </div>
                 <div
@@ -107,6 +156,11 @@ export function Lanes(p: LanesProps) {
                     )}
                   </For>
                 </div>
+                <Show when={detailed()}>
+                  <span class="text-right text-[13px] tabular-nums wrap-anywhere">
+                    {lane().note}
+                  </span>
+                </Show>
               </div>
             )
           }}
@@ -130,7 +184,7 @@ export function Lanes(p: LanesProps) {
                 <>
                   <Show when={!lane().spans.length}>
                     <tr>
-                      <th>{lane().title}</th>
+                      <th>{agent(lane())}</th>
                       <td colspan="4">No spans</td>
                     </tr>
                   </Show>
@@ -139,7 +193,7 @@ export function Lanes(p: LanesProps) {
                       const time = () => interval(s(), now())
                       return (
                         <tr>
-                          <th>{lane().title}</th>
+                          <th>{agent(lane())}</th>
                           <td>{s().title}</td>
                           <td>{label(s().state)}</td>
                           <td>

@@ -1,0 +1,28 @@
+{
+  "name": "run-inspector",
+  "type": "registry:block",
+  "description": "Where a finished run spent its time and money.",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": [
+    "@solidual/waterfall",
+    "@solidual/usage",
+    "@solidual/context-meter",
+    "@solidual/split-frame",
+    "@solidual/now",
+    "@solidual/timeline",
+    "@solidual/button",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/run-inspector/run-inspector.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/run-inspector/run-inspector.tsx"
+    },
+    {
+      "path": "registry/blocks/run-inspector/data.ts",
+      "type": "registry:component",
+      "target": "@components/blocks/run-inspector/data.ts"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   "dependencies": ["@solidual/core", "clsx"],
   "registryDependencies": [
     "@solidual/cn",
+    "@solidual/state-icon",
     "@solidual/tokens",
     "@solidual/timeline",
     "@solidual/now"

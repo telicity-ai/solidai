@@ -58,12 +58,14 @@ Lanes
 
 ## Props
 
-| Name   | Type                                             | Default    | Description                                                     |
-| ------ | ------------------------------------------------ | ---------- | --------------------------------------------------------------- |
-| lanes  | `{ id: string; title: string; spans: Span[] }[]` | required   | One track per agent. Use unique span ids within each track      |
-| now    | `number`                                         | live clock | Current time in milliseconds. Supply it for relative timestamps |
-| labels | `Partial<Record<StepState, string>>`             | English    | State labels                                                    |
-| class  | `string`                                         | —          | Additional classes                                              |
+| Name   | Type                                 | Default    | Description                                                     |
+| ------ | ------------------------------------ | ---------- | --------------------------------------------------------------- |
+| lanes  | `Lane[]`                             | required   | One track per agent. Use unique span ids within each track      |
+| now    | `number`                             | live clock | Current time in milliseconds. Supply it for relative timestamps |
+| labels | `Partial<Record<StepState, string>>` | English    | State labels                                                    |
+| class  | `string`                             | —          | Additional classes                                              |
+
+A Lane has an id, title and spans. Add level (zero-based), state or note to align names, tracks and notes even on narrow screens. Indentation stops at two levels. The table includes the full level, agent state and note.
 
 ## Accessibility
 
