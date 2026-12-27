@@ -1,0 +1,13 @@
+{
+  "name": "highlight",
+  "type": "registry:lib",
+  "description": "Highlight code after typing stops.",
+  "dependencies": ["shiki"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/highlight.ts",
+      "type": "registry:lib"
+    }
+  ]
+}
