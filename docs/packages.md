@@ -223,7 +223,7 @@ const chat = createChat()
 
 ### message-scroller
 
-부분: `Provider`, `Root`, `Viewport`, `Content`, `Item`, `Button`. 함수: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`. 뒤의 둘은 객체 대신 accessor를 돌려준다.
+부분: `Provider`, `Root`, `Viewport`, `Content`, `Item`, `Button`. 함수: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`. 세 함수 모두 객체를 읽는 accessor를 돌려준다.
 
 | Provider prop | 기본 | 뜻 |
 |---|---|---|

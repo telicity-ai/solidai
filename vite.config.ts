@@ -23,6 +23,12 @@ export default defineConfig({
           include: ["{packages,registry,test}/**/*.browser.test.{ts,tsx}"],
           browser: {
             enabled: true,
+            commands: {
+              async wheelUp({ page, iframe }) {
+                await iframe.getByRole("region", { name: "Messages" }).hover()
+                await page.mouse.wheel(0, -320)
+              },
+            },
             headless: true,
             provider: playwright({ launchOptions: { channel: "chromium" } }),
             instances: [{ browser: "chromium" }],
