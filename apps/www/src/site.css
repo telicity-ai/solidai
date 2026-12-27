@@ -24,6 +24,9 @@
 
 /* Layered so component utilities win, as they do in a user project. */
 @layer base {
+  * {
+    min-width: 0;
+  }
   body {
     margin: 0;
     background: var(--bg);
@@ -221,25 +224,6 @@ kbd {
   min-height: 20px;
   color: var(--mut);
   max-width: 100%;
-}
-.df {
-  font: 13px / 22px var(--mono);
-  white-space: pre;
-  overflow-x: auto;
-  margin-inline: -16px;
-}
-.df div {
-  padding: 0 16px;
-  width: max-content;
-  min-width: 100%;
-}
-.df .a {
-  background: var(--addbg);
-  color: var(--add);
-}
-.df .d {
-  background: var(--badbg);
-  color: var(--bad);
 }
 .seg {
   display: inline-flex;
@@ -754,9 +738,6 @@ td code {
 .stage .card {
   background: var(--card);
   overflow: auto;
-}
-* {
-  min-width: 0;
 }
 button,
 summary {

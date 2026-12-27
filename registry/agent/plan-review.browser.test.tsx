@@ -508,3 +508,27 @@ test("lines carry only the numbers they have", () => {
   const gutters = [...host.querySelectorAll<HTMLElement>("[data-gutter]")]
   expect(gutters.map((el) => el.dataset.gutter)).toEqual([" 9 12"])
 })
+test("an inert page keeps showing what the components say", () => {
+  mount(() => (
+    <div inert>
+      <Checkpoint
+        checkpoint={{ id: "a", title: "Tests passing", at: 1 }}
+        onRestore={() => {}}
+      />
+      <Queue
+        items={[{ id: "a", text: "Hello" }]}
+        onReorder={() => {}}
+        onRemove={() => {}}
+      />
+    </div>
+  ))
+  const visible = (text: string) =>
+    [...host.querySelectorAll<HTMLElement>("span,button")].some(
+      (el) =>
+        el.textContent?.trim() === text &&
+        getComputedStyle(el).visibility === "visible",
+    )
+  expect(visible("Tests passing")).toBe(true)
+  expect(visible("Hello")).toBe(true)
+  expect(visible("Cancel")).toBe(false)
+})

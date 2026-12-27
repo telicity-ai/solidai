@@ -1,3 +1,4 @@
+import type { FileChange, Step, StepState } from "@solidual/core"
 import { createEffect, createSignal, Show } from "solid-js"
 import {
   Approval,
@@ -6,8 +7,10 @@ import {
   ApprovalTitle,
 } from "~/registry/agent/approval"
 import { ContextMeter } from "~/registry/agent/context-meter"
+import { Diff } from "~/registry/agent/diff"
 import { Marker } from "~/registry/agent/marker"
 import { Message, MessageContent } from "~/registry/agent/message"
+import { Plan } from "~/registry/agent/plan"
 import {
   PromptInput,
   PromptInputActions,
@@ -19,7 +22,7 @@ import { Reasoning } from "~/registry/agent/reasoning"
 import { StreamText } from "~/registry/agent/stream-text"
 import { Terminal } from "~/registry/agent/terminal"
 import { Tool } from "~/registry/agent/tool"
-import { Trace, TraceIcon, TraceLine, TraceTitle } from "~/registry/agent/trace"
+import { Trace, TraceIcon, TraceLine } from "~/registry/agent/trace"
 import { Button } from "~/registry/ui/button"
 
 const states = [
@@ -54,6 +57,28 @@ const output = [
   "Adding unique event ID…",
   "Migration complete.",
 ]
+const change: FileChange = {
+  path: "webhook.ts",
+  status: "modified",
+  added: 2,
+  removed: 1,
+  hunks: [
+    {
+      id: "charge",
+      lines: [
+        { type: "removed", text: "await charge(event)" },
+        { type: "added", text: "if (await claim(event.id))" },
+        { type: "added", text: "  await charge(event)" },
+      ],
+    },
+  ],
+}
+const step = (id: string, title: string, state: StepState): Step => ({
+  id,
+  title,
+  state,
+  kind: "tool",
+})
 const progress = {
   waiting: "Waiting for approval",
   running: "Running migration",
@@ -164,16 +189,7 @@ function SampleRun() {
           <ApprovalNote>Adds a table to track processed events.</ApprovalNote>
           <ApprovalPreview>{command}</ApprovalPreview>
         </Approval>
-        <div id="chg" class="card grid gap-3">
-          <div class="row">
-            webhook.ts<span class="e mut">Proposed change</span>
-          </div>
-          <div class="df">
-            <div class="d">− await charge(event)</div>
-            <div class="a">+ if (await claim(event.id))</div>
-            <div class="a">+ {"  "}await charge(event)</div>
-          </div>
-        </div>
+        <Diff id="chg" file={change} />
         <PromptInput
           status={state() === "running" ? "streaming" : "ready"}
           onStop={() => setState("stopped")}
@@ -195,22 +211,13 @@ function SampleRun() {
         </PromptInput>
       </div>
       <div>
-        <div class="card">
-          <Trace>
-            <TraceLine state="done">
-              <TraceIcon />
-              <TraceTitle>Found the duplicate</TraceTitle>
-            </TraceLine>
-            <TraceLine state="done">
-              <TraceIcon />
-              <TraceTitle>Added a check</TraceTitle>
-            </TraceLine>
-            <TraceLine state={state()}>
-              <TraceIcon />
-              <TraceTitle>{progress[state()]}</TraceTitle>
-            </TraceLine>
-          </Trace>
-        </div>
+        <Plan
+          steps={[
+            step("find", "Found the duplicate", "done"),
+            step("check", "Added a check", "done"),
+            step("migrate", progress[state()], state()),
+          ]}
+        />
         <div class="card">
           <ContextMeter
             usage={{

@@ -81,7 +81,7 @@ export function Queue(p: QueueProps) {
                   class="grid min-w-0 items-center rounded-option motion-reduce:transition-none! data-lifted:relative data-lifted:z-10 data-lifted:bg-muted"
                 >
                   <div
-                    class="col-start-1 row-start-1 flex min-w-0 items-center gap-1 inert:invisible"
+                    class="col-start-1 row-start-1 flex min-w-0 items-center gap-1 [&[inert]]:invisible"
                     inert={confirm() === id()}
                   >
                     <button
@@ -193,7 +193,7 @@ export function Queue(p: QueueProps) {
                   </div>
                   <div
                     role="group"
-                    class="col-start-1 row-start-1 flex flex-wrap items-center justify-end gap-2 inert:invisible"
+                    class="col-start-1 row-start-1 flex flex-wrap items-center justify-end gap-2 [&[inert]]:invisible"
                     inert={confirm() !== id()}
                     ref={(el) => {
                       el.addEventListener("keydown", (e) => {

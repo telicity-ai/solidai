@@ -78,7 +78,7 @@ function Restore(p: CheckpointProps) {
       }}
     >
       <div
-        class="col-start-1 row-start-1 flex items-center gap-2 inert:invisible"
+        class="col-start-1 row-start-1 flex items-center gap-2 [&[inert]]:invisible"
         inert={confirm()}
       >
         <Icon icon={Flag} />
@@ -97,7 +97,7 @@ function Restore(p: CheckpointProps) {
         </span>
       </div>
       <div
-        class="col-start-1 row-start-1 flex flex-wrap items-center gap-2 inert:invisible"
+        class="col-start-1 row-start-1 flex flex-wrap items-center gap-2 [&[inert]]:invisible"
         inert={!confirm()}
       >
         <span class="flex-1 basis-36">Later changes will be removed</span>

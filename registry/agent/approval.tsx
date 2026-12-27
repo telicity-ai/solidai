@@ -85,7 +85,7 @@ function controller(p: ApprovalProps) {
 }
 const Card = createContext<ReturnType<typeof controller>>()
 const swap =
-  "min-w-0 transition-[opacity,scale,filter] motion-safe:inert:blur-[2px] duration-200 ease-out-strong inert:pointer-events-none inert:select-none inert:opacity-0 motion-safe:inert:scale-[.98]"
+  "min-w-0 transition-[opacity,scale,filter] motion-safe:[&[inert]]:blur-[2px] duration-200 ease-out-strong [&[inert]]:pointer-events-none [&[inert]]:select-none [&[inert]]:opacity-0 motion-safe:[&[inert]]:scale-[.98]"
 const top = "col-span-full row-start-1 flex items-center gap-2 font-medium"
 export function Approval(p: ApprovalProps) {
   const c = controller(p)
@@ -195,7 +195,7 @@ export function Approval(p: ApprovalProps) {
           <Show when={p.onAskAgain}>
             <Button
               type="button"
-              class="ml-auto inert:invisible"
+              class="ml-auto [&[inert]]:invisible"
               inert={!denied()}
               disabled={!denied()}
               variant="outline"
@@ -221,7 +221,7 @@ function Stack(p: {
       <For each={p.values}>
         {(key) => (
           <span
-            class="col-start-1 row-start-1 inert:invisible"
+            class="col-start-1 row-start-1 [&[inert]]:invisible"
             inert={key !== p.active}
           >
             {c.label(key)}
