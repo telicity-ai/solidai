@@ -35,7 +35,7 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 정의 전문은 [core.ts](reference/src/core.ts). 정한 규칙:
 
 - 시각은 epoch 밀리초 `number`. `Date`는 직렬화할 때 문자열이 되어 버린다.
-- 비용은 미국 달러 `number`. 다른 통화는 컴포넌트의 `format` prop으로 처리한다.
+- 비용은 미국 달러 `number`이고 `Run`과 `Span`의 비용에는 하위 것이 들어 있지 않다. 합계는 더해서 구한다. 다른 통화는 컴포넌트의 `format` prop으로 처리한다.
 - `title`은 상태까지 말하는 문장이다. "Reading files"와 "Read 4 files"는 만드는 쪽이 정한다.
 - 단계와 실행은 `id`로 구분한다. 파일 변경은 `path`, 비교 줄은 줄 번호로 구분한다.
 - JSON으로 바꿀 수 있는 값만 넣는다. `input`과 `output`은 `unknown`이다.
@@ -65,6 +65,7 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 | `byAttention(a, b)` | 목록 정렬. 사람이 필요한 실행(`needsYou > 0`), running, queued, 그다음은 최근에 끝난 순 |
 | `formatDuration(ms)` | `48s`, `4m 12s`, `2h 5m` |
 | `formatTokens(n)` | `812`, `4.1k`, `124k` |
+| `formatCost(usd)` | `$1.84`, `<$0.01`. 모르는 값(`undefined`, 음수, `NaN`)은 `undefined`. `$0.00`으로 적지 않는다 |
 
 타입별 설명은 [패키지 소스](../packages/core/src/index.ts)에 있다.
 

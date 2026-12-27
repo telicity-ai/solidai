@@ -1,6 +1,7 @@
 import { expect, test } from "vitest"
 import {
   byAttention,
+  formatCost,
   formatDuration,
   formatTokens,
   isSettled,
@@ -70,6 +71,20 @@ test("token rounding", () => {
       formatTokens,
     ),
   ).toEqual(["-1", "0", "999", "1k", "4.1k", "10k", "999k", "1M", "1M", "1.2M"])
+})
+test("cost never invents a zero", () => {
+  expect(
+    [undefined, Number.NaN, -1, 0, 0.004, 0.01, 1.836, 1234].map(formatCost),
+  ).toEqual([
+    undefined,
+    undefined,
+    undefined,
+    "$0.00",
+    "<$0.01",
+    "$0.01",
+    "$1.84",
+    "$1,234.00",
+  ])
 })
 test("core helpers", () => {
   expect([0, 48_900, 252_000, 240_000, 7_500_000].map(formatDuration)).toEqual([

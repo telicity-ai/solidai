@@ -373,18 +373,85 @@ Files it made or changed
 
 # P3: 돌아보고, 분석하고, 결과를 연다 (8개)
 
-| 컴포넌트 | 참고 | 받는 것 | 꼭 지킬 것 |
-|---|---|---|---|
-| **Ledger** `ledger`<br>What it changed, with undo | A(개념) | `entries: LedgerEntry[]`, `onUndo(id)` | 되돌릴 수 없는 것은 버튼을 숨기지 않고 "Can't be undone"이라고 적는다. 되돌리는 동안 상태가 보인다 |
-| **Handoff** `handoff`<br>What was passed on, what was not | A(개념) | `handoff: Handoff` | 빠진 것(`omitted`)을 넘긴 것과 똑같이 잘 보이게 한다. 이유가 있으면 함께 |
-| **Lanes** `lanes`<br>Who worked when | A(개념) | `lanes: { id; title; spans: Span[] }[]`, `now?` | 모든 줄이 같은 시간축을 쓴다. 최소 폭 2px. 같은 내용을 표로도 읽을 수 있다 |
-| **Waterfall** `waterfall`<br>Where the time went | A | `spans: Span[]`, `value?`, `onValueChange?` | 제목과 시간은 막대 밖에 둔다. 가장 오래 걸린 단계를 글로 표시한다. 1,000개까지 끊기지 않는다 |
-| **Usage** `usage`<br>Tokens and cost against a budget | A | `cost`, `budget?`, `usage?: TokenUsage`, `format?` | 예산을 넘으면 "Over budget"을 적는다. 예산이 없으면 막대도 없다 |
-| **Recap** `recap`<br>What happened while you were away | A(개념) | `runs: Run[]`, `since`, `onOpen(state)` | 필요한 것, 실패, 완료 순. 수는 `runs`에서 센다. 아무 일도 없으면 "Nothing new" |
-| **Artifact** `artifact`<br>A document beside the chat | E | `title`, `version?`, `versions?`, `children`, `onClose?` | 새 판이 와도 보던 판을 유지하고 "New version"만 알린다 |
-| **Web Preview** `web-preview`<br>The page it just built, running | E | `url`, `sandbox?`, `onNavigate?`, `onReload?` | 아래 |
+P2를 리뷰하며 배운 것에 맞춰 2026-12-28에 자세히 고쳤다. 사람의 행동을 받는 콜백은 모두 `void | Promise<void>`다.
 
-**Web Preview의 보안.** `iframe`의 기본 `sandbox`는 `allow-scripts allow-forms`다. `allow-same-origin`은 기본으로 주지 않는다. 앱과 같은 출처의 페이지에서 `allow-scripts`와 함께 쓰면 격리가 풀린다. 필요한 사람만 켜고, 미리 보기는 다른 출처에서 내보내라고 문서에 적는다. `http`와 `https`만 열고 `referrerpolicy="no-referrer"`를 준다.
+## 기록과 넘겨주기
+
+### Ledger · `ledger` · A(개념)
+What it changed, with undo
+
+`{ entries: LedgerEntry[]; onUndo: (id: string) => void | Promise<void> }`. 받은 순서대로 그린다. 상태는 부모가 `entry.undo`로 정한다.
+
+- `available`은 Undo 버튼, `running`은 "Undoing…", `done`은 "Undone", `impossible`은 "Can't be undone". 되돌릴 수 없다는 말은 숨기거나 툴팁에 넣지 않는다.
+- 버튼 이름은 무엇을 되돌리는지까지 읽힌다("Undo: Closed 3 issues").
+- 항목마다 따로 잠그고 따로 실패한다. 실패하면 "Could not undo. Try again."과 함께 다시 누를 수 있다. 하나를 되돌리는 동안 다른 항목은 쓸 수 있다.
+- 버튼이 사라지면 포커스는 그 줄에 남는다. 줄 높이는 네 상태에서 같다.
+- 비면 "No changes yet".
+
+### Handoff · `handoff` · A(개념)
+What was passed on, what was not
+
+`{ handoff: Handoff }`. 제목은 "Researcher → Writer"이고 화살표는 "handed off to"로 읽힌다. "Passed on"과 "Left out" 두 목록을 같은 크기와 같은 글자색으로 보인다. 빠진 것을 접거나 흐리게 하지 않는다. `reason`은 제목 아래에 적는다. 목록이 비면 "Nothing"이라고 적는다. 상태 아이콘은 쓰지 않는다. 빠진 것은 멈춘 단계가 아니다.
+
+### Recap · `recap` · A(개념)
+What happened while you were away
+
+`{ runs: Run[]; since: number; onOpen?: (state: "waiting" | "failed" | "done" | "stopped") => void }`. 필요한 것, 실패, 완료, 멈춤 순으로 0보다 큰 것만 보인다.
+
+- **필요한 것**은 `needsYou`의 합이고 `since`와 관계없다. 오래전 요청도 아직 답을 기다린다. "2 things need you".
+- 나머지는 맨 위 실행만 세고 `endedAt`이 `since`보다 뒤인 것만 넣는다. `endedAt`을 모르면 넣는다. 실패를 놓치는 것보다 낫다. "1 run failed", "6 runs finished".
+- 모두 0이면 "Nothing new". `onOpen`이 없으면 버튼이 아니라 글이다.
+
+## 시간과 비용
+
+세로줄이 같은 시각을 뜻하는 계산은 `registry/lib/timeline.ts`에 순수 함수로 두고 Lanes와 Waterfall이 함께 쓴다. 끝나지 않은 막대는 `now`까지 자란다. `now`를 안 주면 끝나지 않은 것이 있을 때만 `createNow`를 켠다. 서버에서 그릴 때는 시각을 모르므로 끝나지 않은 막대는 시작점에 최소 폭으로 둔다. 끝이 시작보다 앞서거나 값이 유한하지 않아도 화면이 깨지지 않는다. 막대 색은 완료와 대기, 멈춤이 회색, 실행 중이 ink, 사람을 기다리면 주황, 실패가 빨강이다. 상태는 글로도 읽힌다.
+
+### Lanes · `lanes` · A(개념)
+Who worked when
+
+`{ lanes: { id: string; title: string; spans: Span[] }[]; now?: number }`. 모든 줄이 같은 시간축을 쓴다. 축의 양 끝에 "0s"와 전체 시간을 적는다. 막대의 최소 폭은 2px이고 오른쪽 끝에서도 밖으로 나가지 않는다. 한 줄 안에서 겹치는 막대는 줄을 나눠 모두 보인다. 같은 내용을 화면 읽기 프로그램은 표(누가, 무엇을, 상태, 시작, 걸린 시간)로 읽는다. 막대에는 Tab이 멈추지 않는다. 폭이 좁으면 이름이 막대 위로 간다.
+
+### Waterfall · `waterfall` · A
+Where the time went
+
+`{ spans: Span[]; now?: number; value?: string; defaultValue?: string; onValueChange?: (id: string) => void | Promise<void> }`. 이름, 막대, 걸린 시간의 세 칸이다. 비용이 하나라도 있으면 비용 칸이 붙고 모르는 값은 비운다. 제목과 시간은 막대 안에 넣지 않는다.
+
+- 중첩과 글쇠는 `registry/lib/tree.ts`를 쓴다. 처음에는 모두 펼친다.
+- "Slowest"는 **자기 시간**이 가장 긴 단계에 글로 붙인다. 자기 시간은 걸린 시간에서 하위 단계들이 차지한 시간의 합집합을 뺀 것이다. 그냥 걸린 시간으로 고르면 늘 맨 위 단계가 뽑힌다. 단계가 하나뿐이거나 모두 0이면 붙이지 않는다. 같으면 먼저 시작한 것 하나다. 접힌 부모 안에 있으면 보이는 가장 가까운 부모에 "Slowest inside"라고 붙인다.
+- 단계 1,000개에서 글쇠를 누르고 있어도 밀리지 않는다. 시험에 잰 값과 조건을 남긴다.
+
+### Usage · `usage` · A
+Tokens and cost against a budget
+
+`{ cost?: number; budget?: number; usage?: TokenUsage; format?: (cost: number) => string }`. "$1.84"와 "of $5.00", 8px 막대. 기본 표기는 `formatCost`다.
+
+- 예산이 없으면 막대도 없다. 비용을 모르면 "Cost unknown"이고 막대는 없다. 0은 모르는 값이 아니다.
+- 예산을 넘으면 막대가 다 차고 "Over budget"과 넘은 금액을 적는다. 주황과 빨강을 쓰지 않는다. 예산이 0이어도 깨지지 않는다. 비용이 예산보다 적은데 반올림으로 같아 보이면 안 된다.
+- 토큰은 "112k in"과 "4.1k out". `cached`는 입력의 일부이고 `reasoning`은 출력의 일부라서 합계에 더하지 않고 "80k cached"처럼 딸린 값으로 적는다.
+
+## 결과
+
+### Artifact · `artifact` · E
+A document beside the chat
+
+`{ title: string; versions?: { id: string; label: string }[]; version?: string; onVersionChange?: (id: string) => void; children: Element | ((version: string | undefined) => Element); actions?: Element; onClose?: () => void }`. `versions`는 오래된 것부터다. 화면 옆에 놓는 영역이고 대화상자가 아니다.
+
+- 처음에는 가장 새 판을 연다. **새 판이 와도 보던 판을 유지하고** "New version" 버튼으로만 알린다. 누르면 가장 새 판으로 간다. 보던 판이 목록에서 사라지면 가장 새 판을 보이고 그렇게 말한다.
+- 같은 판의 내용이 갱신되면 바로 보인다. 읽던 위치는 그대로다.
+- 판이 둘 이상일 때만 고르는 칸이 나온다. 지난 판을 볼 때는 지난 판이라고 적는다.
+- `onClose`가 있을 때만 Close 버튼이 있다. Escape로 닫지 않는다. 안쪽 글을 고치던 중일 수 있다.
+
+### Web Preview · `web-preview` · E
+The page it just built, running
+
+`{ url: string; title?: string; sandbox?: string; onNavigate?: (url: string) => void | Promise<void>; onReload?: () => void; onClose?: () => void }`. 주소 줄과 `iframe`. `onNavigate`가 있으면 주소를 고쳐 Enter로 보내고, 없으면 글로만 보인다. 부모가 `url`을 바꿔야 이동한다.
+
+- `iframe`의 기본 `sandbox`는 `allow-scripts allow-forms`다. `allow-same-origin`은 기본으로 주지 않는다. `referrerpolicy="no-referrer"`를 준다.
+- 앱과 같은 출처의 페이지에 `allow-scripts`와 `allow-same-origin`을 함께 주면 격리가 풀린다. 이때는 **페이지를 열지 않고** 다른 출처에서 내보내라고 말한다. 서버는 출처를 모르므로 이 조합은 브라우저에서 확인한 뒤에 연다. 다른 출처로 시작해 앱 출처로 넘어오는 경우는 막지 못한다고 문서에 적는다.
+- `http`와 `https`만 연다. 그 밖의 주소와 잘못된 주소는 이유를 글로 보이고 `iframe`을 만들지 않는다. 주소에 사용자 이름과 비밀번호가 있으면 열지 않는다.
+- 다시 불러오기는 `iframe`을 새로 만든다. 다른 출처의 문서에는 `reload()`를 부를 수 없다.
+- 안에서 일어난 이동과 오류는 알 수 없다. `load`는 오류 페이지에서도 오므로 "Loaded"나 "Failed"라고 단정하지 않는다. 주소 줄은 부모가 준 주소라고 문서에 적는다.
+- "Open in new tab" 링크를 둔다. `rel="noopener noreferrer"`다.
 
 ---
 
@@ -407,3 +474,10 @@ Files it made or changed
 
 - Workspace는 실행 id별로 대화와 입력창을 새로 만든다. 같은 실행에서 파일 선택과 스트리밍은 초안을 유지한다. `runs`의 각 항목은 메시지와 계획, 파일, 선택한 경로, 선택적 문맥 사용량을 갖는다. 메시지의 승인은 요청 id로 답한다.
 - Approval inbox의 `requests`는 실행별이 아니라 요청별 한 행이다. 요청 id는 목록 전체에서 고유해야 한다. 같은 실행의 여러 요청을 구분하도록 선택과 응답에 요청 id와 실행 id를 모두 보낸다. 부모는 답한 항목을 지우지 않고 `answer`와 `state`를 갱신해 다음 선택까지 결과와 포커스를 유지한다.
+
+### Mission control과 Run inspector
+
+두 블록도 `onAction` 하나로 알리고, 예시와 빈 목록 규칙은 위와 같다. 두 칸(본문, 360px)이고 860px 이하에서 한 칸이 된다.
+
+- **Mission control**은 실행 하나와 그 아래 에이전트를 본다. 왼쪽에 제목, 전체 시간과 비용, Stop all, Agent Tree와 Lanes, 최근 일("Latest")이 있다. 오른쪽 "Needs you"에는 답을 기다리는 승인과 질문을 모두 놓고 수를 적는다. 한 칸이 되면 "Needs you"가 맨 위로 온다. DOM 순서와 보이는 순서가 같아야 한다. Stop all은 되돌릴 수 없으니 같은 자리에서 한 번 더 확인한다. 실행 중인 것이 없으면 버튼이 없다.
+- **Run inspector**는 끝난 실행 하나를 본다. 위에 시간, 비용, 오류 수, 그 아래 Waterfall. 고른 단계의 이름, 시간, 비용, 토큰과 오류가 오른쪽에 나온다. 처음에는 가장 오래 걸린 단계를 고른다. "Rerun from here"는 `onAction`으로만 알린다. 합계는 데이터에서 센다. 하위 실행의 비용을 두 번 더하지 않는다.

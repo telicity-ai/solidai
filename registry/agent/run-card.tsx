@@ -1,5 +1,5 @@
 import type { ComponentProps } from "@solidjs/web"
-import type { Run, StepState } from "@solidual/core"
+import { formatCost, type Run, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { type Element, omit, Show } from "solid-js"
 import { createDuration, TraceIcon, TraceLine } from "~/registry/agent/trace"
@@ -9,14 +9,6 @@ export type RunCardProps = Omit<ComponentProps<"div">, "children"> & {
   run: Run
   actions?: Element
   labels?: Partial<Record<StepState, string>>
-}
-const dollars = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-})
-function cost(value?: number) {
-  if (value == null || !Number.isFinite(value) || value < 0) return
-  return value > 0 && value < 0.01 ? "<$0.01" : dollars.format(value || 0)
 }
 export function RunCard(p: RunCardProps) {
   const time = createDuration(() => p.run)
@@ -33,7 +25,7 @@ export function RunCard(p: RunCardProps) {
       <div class="flex flex-wrap justify-between gap-2">
         <span class="font-medium">{p.run.title}</span>
         <span data-slot="run-cost" class="text-muted-foreground">
-          {cost(p.run.cost)}
+          {formatCost(p.run.cost)}
         </span>
       </div>
       <TraceLine state={p.run.state}>

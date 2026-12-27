@@ -50,7 +50,7 @@ flowchart LR
 | WP9 P1 마무리 | 고치는 곳은 각 담당에게 맡긴다 | WP3, 4, 7, 8 | 구현과 자동 시험 완료 (2026-12-28). 실제 모델과 VoiceOver 확인이 남았다 |
 | WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 완료 |
 | WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 완료 |
-| WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 시작 전 |
+| WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 구현 중 |
 
 `registry.json`은 모두가 고치는 파일이라 충돌하기 쉽다. **WP0에서 항목마다 `registry/**/<이름>.meta.json`을 두고 스크립트로 합치게 만든다.** 그러면 각자 자기 파일만 고친다. 합쳐진 `registry.json`은 커밋하지 않는다.
 
@@ -138,6 +138,14 @@ AI SDK와 TanStack AI 각각으로, 실제 모델로 한 번씩 확인한다. AP
 | 10a 입력과 부품 | `registry/agent/{sources,attachment,suggestion,model-selector}`, Prompt Input에 넣는 `PromptInputAttach`, `registry/ui/{select,popover,dropdown-menu,command,combobox,dialog,sheet,tabs,switch,resizable,toast}` |
 | 10b 변경과 계획 | `registry/agent/{diff,test-results,plan,plan-review,queue,checkpoint,autonomy}`, `registry/lib/{patch,reorder}`, `registry/ui/segmented-control` |
 | 10c 여러 에이전트 | `registry/agent/{agent-inbox,run-card,agent-tree,file-tree}`, `registry/lib/tree` |
+
+WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
+
+| 묶음 | 소유 파일 |
+|---|---|
+| 12a 기록과 결과 | `registry/agent/{ledger,handoff,recap,artifact,web-preview}` |
+| 12b 시간과 비용 | `registry/agent/{lanes,waterfall,usage}`, `registry/lib/timeline` |
+| 12c 블록 | `registry/blocks/{mission-control,run-inspector}` |
 
 각자 자기 파일과 시험만 고친다. 상태 표는 리뷰하는 쪽이 고친다.
 

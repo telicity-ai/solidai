@@ -37,7 +37,9 @@ export interface Step {
 export interface TokenUsage {
   input: number
   output: number
+  /** Part of `input`, not in addition to it. */
   cached?: number
+  /** Part of `output`, not in addition to it. */
   reasoning?: number
 }
 
@@ -50,7 +52,7 @@ export interface Run {
   detail?: string
   startedAt?: number
   endedAt?: number
-  /** US dollars. */
+  /** US dollars for this run alone, without the runs it started. */
   cost?: number
   usage?: TokenUsage
   runs?: Run[]
@@ -63,6 +65,7 @@ export interface Span {
   state: StepState
   startedAt: number
   endedAt?: number
+  /** US dollars for this span alone, without the spans inside it. */
   cost?: number
   usage?: TokenUsage
   spans?: Span[]
@@ -224,6 +227,16 @@ export function formatDuration(ms: number): string {
   if (h) return m ? `${h}h ${m}m` : `${h}h`
   if (m) return s ? `${m}m ${s}s` : `${m}m`
   return `${s}s`
+}
+
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+})
+/** "$1.84", "<$0.01". Undefined when the cost is unknown, so nobody prints $0.00 for it. */
+export function formatCost(usd?: number): string | undefined {
+  if (usd == null || !Number.isFinite(usd) || usd < 0) return
+  return usd > 0 && usd < 0.01 ? "<$0.01" : dollars.format(usd || 0)
 }
 
 /** "812", "4.1k", "124k", "1.2M". */
