@@ -1,0 +1,19 @@
+{
+  "name": "artifact",
+  "type": "registry:component",
+  "description": "A document beside the chat",
+  "dependencies": ["clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/artifact.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/artifact.tsx"
+    }
+  ]
+}
