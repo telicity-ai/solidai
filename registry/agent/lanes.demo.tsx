@@ -1,0 +1,49 @@
+// Example data
+import { Lanes } from "~/registry/agent/lanes"
+export default function Example() {
+  return (
+    <Lanes
+      now={100000}
+      lanes={[
+        {
+          id: "fix",
+          title: "Fixer",
+          spans: [
+            {
+              id: "edit",
+              title: "Edit handler",
+              state: "done",
+              startedAt: 0,
+              endedAt: 44000,
+            },
+            {
+              id: "approve",
+              title: "Approve patch",
+              state: "waiting",
+              startedAt: 46000,
+            },
+          ],
+        },
+        {
+          id: "test",
+          title: "Tester",
+          spans: [
+            {
+              id: "setup",
+              title: "Set up",
+              state: "done",
+              startedAt: 24000,
+              endedAt: 54000,
+            },
+            {
+              id: "run",
+              title: "Run tests",
+              state: "running",
+              startedAt: 56000,
+            },
+          ],
+        },
+      ]}
+    />
+  )
+}

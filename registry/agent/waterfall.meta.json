@@ -1,0 +1,22 @@
+{
+  "name": "waterfall",
+  "type": "registry:component",
+  "description": "Where the time went",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/tree",
+    "@solidual/state-icon",
+    "@solidual/icon",
+    "@solidual/cn",
+    "@solidual/tokens",
+    "@solidual/timeline",
+    "@solidual/now"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/waterfall.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/waterfall.tsx"
+    }
+  ]
+}
