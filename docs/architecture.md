@@ -155,6 +155,8 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 
 기준값은 [DESIGN.md](../DESIGN.md) 앞부분에 있다. 목업은 `light-dark()`를 쓰지만 배포하는 CSS는 shadcn 방식대로 `:root`와 `.dark`에 나눠 쓴다.
 
+루트 Vite 설정의 `registryStyles()`가 CSS의 `@registry-styles;` 자리에 두 메타 파일의 변수를 넣는다. 데모와 문서 사이트는 이 플러그인을 Tailwind 앞에 둔다. 데모에서는 루트에 `.neutral`을 붙이면 기본 색은 shadcn neutral로 돌아간다.
+
 ### `@solidual/theme`: 기본 색을 바꾼다 (선택 설치)
 
 | shadcn 변수 | DESIGN 토큰 | 밝은 화면 | 어두운 화면 |
@@ -167,6 +169,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 | `secondary`, `muted`, `accent` | fill | `#f3f3f5` | `#242429` |
 | `muted-foreground` | ink-muted | `#62626b` | `#a2a2ac` |
 | `border`, `input` | hairline | `rgb(17 17 20 / 0.09)` | `rgb(255 255 255 / 0.1)` |
+| `badge-ink` | ink-muted | `var(--muted-foreground)` | `var(--muted-foreground)` |
 | `destructive` | failure | `#c01c28` | `#ff8088` |
 
 ### `@solidual/tokens`: 없는 것만 더한다 (자동 설치)
@@ -175,6 +178,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 |---|---|---|---|---|
 | `waiting` | your-turn | `#c2410c` | `#ff9a5c` | 사람이 답할 차례 |
 | `waiting-tint` | your-turn-tint | `#fff3ea` | `#33211a` | 그 배지의 바탕 |
+| `failure` | failure | `#c01c28` | `#ff8088` | 테마 없이도 읽히는 실패 글자 |
 | `failure-tint` | failure-tint | `#fdeeef` | `#351c20` | 실패 배지, 지운 줄 |
 | `added` | added | `#0a6640` | `#7fd6ab` | 추가한 줄의 글자 |
 | `added-tint` | added-tint | `#e9f7ef` | `#16291f` | 추가한 줄의 바탕 |

@@ -1,1 +1,9 @@
-예제에서 `cn("rounded-card", "rounded-none")`은 마지막 반지름 클래스인 `rounded-none`만 남긴다.
+Merge Tailwind classes.
+
+```tsx
+;<code>{cn("rounded-card", "rounded-none")}</code>
+```
+
+Pass class strings, arrays or conditions in priority order.
+
+Accessibility — Keep visible focus styles when overriding classes.

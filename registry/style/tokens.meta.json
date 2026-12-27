@@ -1,0 +1,74 @@
+{
+  "name": "tokens",
+  "type": "registry:style",
+  "description": "Add semantic colors, shapes, shadows and motion.",
+  "cssVars": {
+    "light": {
+      "waiting": "#c2410c",
+      "waiting-tint": "#fff3ea",
+      "failure": "#c01c28",
+      "failure-tint": "#fdeeef",
+      "added": "#0a6640",
+      "added-tint": "#e9f7ef",
+      "wall": "#f5f5f6",
+      "fill-strong": "#e9e9ec",
+      "primary-hover": "#33333a",
+      "queued": "#6a6a74",
+      "shade-soft": "rgb(17 17 20 / .04)",
+      "shade": "rgb(17 17 20 / .05)",
+      "shade-deep": "rgb(17 17 20 / .1)",
+      "shade-live": "rgb(194 65 12 / .35)"
+    },
+    "dark": {
+      "waiting": "#ff9a5c",
+      "waiting-tint": "#33211a",
+      "failure": "#ff8088",
+      "failure-tint": "#351c20",
+      "added": "#7fd6ab",
+      "added-tint": "#16291f",
+      "wall": "#121215",
+      "fill-strong": "#2e2e34",
+      "primary-hover": "#d6d6db",
+      "queued": "#92929c",
+      "shade-soft": "transparent",
+      "shade": "transparent",
+      "shade-deep": "transparent",
+      "shade-live": "transparent"
+    },
+    "theme": {
+      "shadow-card": "0 0 0 1px var(--border), 0 1px 2px var(--shade-soft), 0 6px 16px -8px var(--shade-deep)",
+      "shadow-control": "0 0 0 1px var(--border), 0 1px 2px var(--shade)",
+      "shadow-live": "0 0 0 1.5px var(--waiting), 0 8px 20px -10px var(--shade-live)",
+      "shadow-focus": "0 0 0 1px var(--foreground), 0 0 0 4px var(--border)",
+      "animate-turn": "turn .8s linear infinite",
+      "animate-shimmer": "shimmer 1.8s linear infinite",
+      "radius-option": "11px",
+      "radius-bubble": "18px",
+      "radius-card": "20px",
+      "radius-frame": "24px",
+      "ease-out-strong": "cubic-bezier(.23,1,.32,1)",
+      "color-waiting": "var(--waiting)",
+      "color-waiting-tint": "var(--waiting-tint)",
+      "color-failure": "var(--failure)",
+      "color-failure-tint": "var(--failure-tint)",
+      "color-added": "var(--added)",
+      "color-added-tint": "var(--added-tint)",
+      "color-wall": "var(--wall)",
+      "color-fill-strong": "var(--fill-strong)",
+      "color-primary-hover": "var(--primary-hover)",
+      "color-queued": "var(--queued)"
+    }
+  },
+  "css": {
+    "@keyframes turn": {
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    "@keyframes shimmer": {
+      "to": {
+        "background-position": "-50% 0"
+      }
+    }
+  }
+}

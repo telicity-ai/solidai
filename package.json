@@ -41,6 +41,9 @@
     "@solidual/markdown": "workspace:*",
     "@solidual/primitives": "workspace:*",
     "@solidual/ai-sdk": "workspace:*",
-    "@solidual/tanstack-ai": "workspace:*"
+    "@solidual/tanstack-ai": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5"
   }
 }
