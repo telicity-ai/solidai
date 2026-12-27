@@ -5,6 +5,86 @@ import axe from "axe-core"
 import { chromium } from "playwright"
 import { serve } from "./serve.mjs"
 
+async function homeStory(page) {
+  const wall = page.getByRole("region", { name: "Live example" })
+  const approval = wall.locator("[data-slot=approval]")
+  const log = wall.getByRole("log")
+  const field = wall.getByRole("textbox")
+  const button = (name) => wall.getByRole("button", { name, exact: true })
+  const press = (key) => page.keyboard.press(key)
+  async function tabTo(target, backwards = false) {
+    for (let i = 0; i < 35; i++) {
+      if (
+        await target.evaluateAll((nodes) =>
+          nodes.includes(document.activeElement),
+        )
+      )
+        return
+      await press(backwards ? "Shift+Tab" : "Tab")
+    }
+    assert.fail("Cannot reach " + target)
+  }
+  async function activate(name, backwards = false) {
+    await tabTo(button(name), backwards)
+    await press("Enter")
+  }
+  const layout = () =>
+    wall
+      .locator(".cols > div > *")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => [node.offsetTop, node.offsetHeight]),
+      )
+  const initial = await layout()
+  const state = async (expected) => {
+    assert.equal(await approval.getAttribute("data-state"), expected)
+    assert.deepEqual(await layout(), initial)
+  }
+  await state("waiting")
+  await tabTo(wall.getByRole("radio").first())
+  await press("Enter")
+  const chosen = wall.locator("[data-chosen]")
+  assert.match(await chosen.innerText(), /fix\/duplicate-events/)
+  await activate("Deny")
+  await state("stopped")
+  assert.ok(
+    await approval
+      .getByText("Nothing was changed", { exact: true })
+      .isVisible(),
+  )
+  await activate("Ask again")
+  await state("waiting")
+  await tabTo(field)
+  await page.keyboard.type("Check retries")
+  await press("Enter")
+  await wall.getByText("Queued: Check retries").waitFor({ timeout: 2000 })
+  await activate("Approve", true)
+  await state("running")
+  const streamed = () =>
+    log.getByText("Checking schema…").waitFor({ timeout: 3000 })
+  await streamed()
+  await activate("Stop")
+  await state("stopped")
+  const stopped = await log.innerText()
+  await page.waitForTimeout(1000)
+  assert.equal(await log.innerText(), stopped)
+  assert.doesNotMatch(stopped, /Migration complete/)
+  assert.match(await chosen.innerText(), /fix\/duplicate-events/)
+  await activate("Restart")
+  await state("waiting")
+  assert.equal(await chosen.count(), 0)
+  assert.doesNotMatch(await wall.innerText(), /Check retries/)
+  await activate("Approve", true)
+  await streamed()
+  await activate("Restart")
+  await page.waitForTimeout(1000)
+  await state("waiting")
+  assert.match(await log.innerText(), /Awaiting approval/)
+  await activate("Approve", true)
+  await log.getByText("Migration complete.").waitFor({ timeout: 6000 })
+  await state("done")
+  assert.ok(await button("Send").isDisabled())
+}
+
 const server = serve()
 await once(server, "listening")
 const url = "http://127.0.0.1:" + server.address().port
@@ -37,7 +117,9 @@ try {
       assert.equal(resp.status(), path === "/missing" ? 404 : 200)
       await page.waitForSelector("main h1")
       await page.addScriptTag({ content: axe.source })
-      for (const width of [320, 390, 768, 1440]) {
+      for (const width of path === "/"
+        ? [280, 320, 390, 768, 1440]
+        : [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 })
         const errors = await page.evaluate(async () => {
           const issues = []
@@ -66,6 +148,10 @@ try {
   }
   if (problems.size) console.error([...problems])
   assert.equal(problems.size, 0)
+  await page.goto(url)
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await homeStory(page)
+  await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.goto(url)
   await page.keyboard.press("Control+k")
   await page.keyboard.type("code-block")

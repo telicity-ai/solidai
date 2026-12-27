@@ -8,8 +8,6 @@
   --fg: light-dark(#111114, #f2f2f4);
   --mut: light-dark(#62626b, #a2a2ac);
   --line: light-dark(rgb(17 17 20 / 0.09), rgb(255 255 255 / 0.1));
-  --wait: light-dark(#c2410c, #ff9a5c);
-  --waitbg: light-dark(#fff3ea, #33211a);
   --bad: light-dark(#c01c28, #ff8088);
   --badbg: light-dark(#fdeeef, #351c20);
   --add: light-dark(#0a6640, #7fd6ab);
@@ -161,8 +159,7 @@ kbd {
   position: relative;
 }
 .btn:active,
-.ib:active,
-.opt:active {
+.ib:active {
   transform: scale(0.97);
 }
 .btn::after,
@@ -217,50 +214,6 @@ kbd {
 .e {
   margin-left: auto;
 }
-.col {
-  display: grid;
-  gap: 12px;
-}
-.t {
-  font-weight: 500;
-}
-.code {
-  font: 13px / 20px var(--mono);
-  background: var(--fill);
-  border-radius: 10px;
-  padding: 9px 12px;
-  overflow-wrap: anywhere;
-}
-.bub {
-  background: var(--fill);
-  border-radius: 18px;
-  padding: 8px 14px;
-  width: fit-content;
-  max-width: 85%;
-  margin-left: auto;
-}
-.bdg {
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 500;
-  padding: 0 8px;
-  border-radius: 10px;
-  background: var(--fill);
-  color: var(--mut);
-  white-space: nowrap;
-}
-.bdg.wait {
-  background: var(--waitbg);
-  color: var(--wait);
-}
-.bdg.fail {
-  background: var(--badbg);
-  color: var(--bad);
-}
-.tr {
-  display: grid;
-  gap: 10px;
-}
 .tl {
   display: flex;
   align-items: center;
@@ -268,76 +221,6 @@ kbd {
   min-height: 20px;
   color: var(--mut);
   max-width: 100%;
-}
-.tl b {
-  font-weight: 400;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tl small {
-  font-size: 13px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.tl .i {
-  transition: color 200ms ease;
-}
-.tl.queued {
-  color: light-dark(#6a6a74, #92929c);
-}
-.tl.waiting {
-  color: var(--fg);
-}
-.tl.waiting .i {
-  color: var(--wait);
-}
-.tl.failed {
-  color: var(--bad);
-}
-.opt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 11px;
-  background: var(--fill);
-  text-align: left;
-  transition:
-    transform 160ms var(--out),
-    background-color 150ms ease;
-}
-.opt[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
-}
-.meter {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--fill2);
-  overflow: hidden;
-  display: flex;
-  gap: 2px;
-}
-.meter i {
-  height: 100%;
-  flex: none;
-}
-.term {
-  font: 13px / 20px var(--mono);
-  white-space: pre;
-  overflow-x: auto;
-}
-#term {
-  min-height: 160px;
-}
-.term span {
-  display: block;
-}
-.term .bad {
-  color: var(--bad);
 }
 .df {
   font: 13px / 22px var(--mono);
@@ -412,12 +295,9 @@ kbd {
   flex-direction: column;
   gap: 20px;
 }
-.cols > div > :last-child,
-#chat {
+#chat,
+.cols > div:nth-child(3) > :last-child {
   flex: 1 0 auto;
-}
-#ques {
-  flex: none !important;
 }
 .cols > .wallfoot {
   grid-column: 1 / -1;
@@ -430,15 +310,6 @@ kbd {
 }
 .cols > .wallfoot > :last-child {
   flex: none;
-}
-#appr {
-  transition: box-shadow 250ms ease;
-}
-#appr.live,
-.card.live {
-  box-shadow:
-    0 0 0 1.5px var(--wait),
-    0 8px 20px -10px light-dark(rgb(194 65 12 / 0.35), transparent);
 }
 section.p {
   padding-block: clamp(72px, 9vw, 120px);
@@ -468,9 +339,6 @@ section.p {
 .big .tl.failed {
   color: var(--bad);
 }
-.big .tl b {
-  font-weight: 500;
-}
 .big svg {
   width: 24px;
   height: 24px;
@@ -484,11 +352,6 @@ section.p {
   font: 13px / 20px var(--mono);
   color: var(--mut);
   margin-left: auto;
-}
-.big .running b {
-  background: none;
-  color: inherit;
-  animation: none;
 }
 .split {
   display: flex;
@@ -640,10 +503,6 @@ footer .e {
 .pv .btn {
   padding: 0 11px;
 }
-.pv .code {
-  font-size: 12px;
-  padding-inline: 11px;
-}
 .pv .mut {
   white-space: nowrap;
 }
@@ -728,7 +587,6 @@ td code {
   }
   .btn.s:not(:disabled):hover,
   .ib:not(.k, .g):hover,
-  .opt:not([aria-pressed="true"]):not(:disabled):hover,
   .find:hover {
     background: var(--fill2);
   }
@@ -869,14 +727,6 @@ td code {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tl.running .i,
-  .tl.running b {
-    animation: none;
-  }
-  .tl.running b {
-    background: none;
-    color: var(--fg);
-  }
   .swap > [data-off] {
     transform: none;
     filter: none;
@@ -887,8 +737,7 @@ td code {
     }
   }
   .btn:active,
-  .ib:active,
-  .opt:active {
+  .ib:active {
     transform: none;
   }
 }
@@ -974,9 +823,6 @@ article,
 }
 .hero .row {
   flex-wrap: wrap;
-}
-.big .running b {
-  animation: none;
 }
 .seg button:focus-visible {
   outline-offset: -2px;
