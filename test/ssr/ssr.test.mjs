@@ -23,6 +23,12 @@ for (const [name, html] of Object.entries(pages))
         virtualConsole,
       },
     )
+    // jsdom has no layout. Browser tests exercise real panel measurements.
+    window.ResizeObserver ??= class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
     for (const s of window.document.querySelectorAll("script"))
       window.eval(s.textContent)
     const main = window.document.querySelector("main")

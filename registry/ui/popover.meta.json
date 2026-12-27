@@ -1,0 +1,8 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "description": "Show details beside a control.",
+  "dependencies": ["clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [{ "path": "registry/ui/popover.tsx", "type": "registry:ui" }]
+}
