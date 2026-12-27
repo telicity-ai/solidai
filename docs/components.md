@@ -398,3 +398,10 @@ Files it made or changed
 | **Run inspector** `run-inspector` | Where a finished run spent its time and money. | waterfall, usage, context-meter | P3 뒤 |
 
 좁은 폭에서 가장 먼저 남는 것은 사람이 답할 것이다. Workspace는 대화와 승인을, Mission control은 "Needs you"를 위로 올린다.
+
+### Workspace와 Approval inbox
+
+두 블록은 `value`로 선택한 항목을 받고 `onAction(action): void | Promise<void>` 하나로 동작을 알린다. 선택을 바꾸거나 결과를 데이터에 반영하는 일은 부모가 맡는다. 목록을 생략하면 예시가 나오고 빈 배열이면 빈 화면 안내가 나온다. 높이를 정하면 각 영역이 따로 스크롤된다. 980px 이하에서 목록은 가로로 놓이고 680px 이하에서 보조 영역은 아래로 간다. 860px과 560px에서는 안쪽 여백이 줄어든다.
+
+- Workspace는 실행 id별로 대화와 입력창을 새로 만든다. 같은 실행에서 파일 선택과 스트리밍은 초안을 유지한다. `runs`의 각 항목은 메시지와 계획, 파일, 선택한 경로, 선택적 문맥 사용량을 갖는다. 메시지의 승인은 요청 id로 답한다.
+- Approval inbox의 `requests`는 실행별이 아니라 요청별 한 행이다. 요청 id는 목록 전체에서 고유해야 한다. 같은 실행의 여러 요청을 구분하도록 선택과 응답에 요청 id와 실행 id를 모두 보낸다. 부모는 답한 항목을 지우지 않고 `answer`와 `state`를 갱신해 다음 선택까지 결과와 포커스를 유지한다.

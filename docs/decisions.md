@@ -125,6 +125,11 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 - Chromium에서 Kobalte 2.1.2의 Search와 Listbox에 같은 두 항목을 넣었다. Search는 처음에 옵션이 0개이고 아래 화살표로 열면 2개였다. Listbox는 처음부터 2개였다. Command는 대화상자를 열자마자 목록이 보여야 하고 Escape 한 번에 닫혀야 해서 별도 팝업이 없는 Listbox와 검색 입력을 조합했다.
 - PromptInputAttach는 별도 레지스트리 항목이다. 가장 가까운 폼에서 파일을 받아 기존 Prompt Input을 단독 설치할 때 파일 처리 코드가 들어가지 않는다.
 
+### WP11 블록 설치와 화면 구성
+
+- Workspace와 Approval inbox는 각각 `registry:block`이다. 두 파일의 설치 대상을 `@components/blocks/<이름>/<이름>.tsx`와 `@components/blocks/<이름>/data.ts`로 지정한다. 두 블록을 같이 설치해도 예시 파일이 겹치지 않고 상대 경로 `./data`가 그대로 맞는다. 공통 레이아웃과 승인 카드는 `block-frame` 의존성으로 한 번만 설치한다.
+- 목업의 가로 목록과 아래쪽 보조 영역을 컨테이너 쿼리로 배치한다. 폭에 따라 별도 트리를 만들면 같은 요청을 두 번 알리거나 입력창을 다시 만들 수 있다.
+
 ## 아직 확인하지 못한 것
 
 - 실제 모델과 연결한 동작. 지금까지는 가짜 모델 응답으로 시험했다.
