@@ -35,4 +35,4 @@ AgentInbox
 
 ## Accessibility
 
-Up, Down, Home and End move focus. Enter or Space selects the current run. While the pointer or focus is inside, new tasks join the end. The live count still includes requests from nested runs.
+Tab reaches one row: the last one used, else the selected one. Arrow keys, Home and End move focus. Enter or Space selects the current run. While the pointer or focus is inside, new tasks join the end. The live count still includes requests from nested runs.

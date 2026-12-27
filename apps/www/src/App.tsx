@@ -273,23 +273,31 @@ function categories(section: string) {
     ),
   ].sort((a, b) => Number(a === "lib") - Number(b === "lib"))
 }
+// A block brings its own frame.
+const sample = (section: string) =>
+  section === "blocks" ? "sample ui" : "sample card ui"
 function Gallery(props: { section: string }) {
   const [filter, setFilter] = createSignal("")
   return (
     <div>
       <h1>{label(props.section)}</h1>
-      <fieldset class="seg mt-5 mb-8" aria-label="Filter">
-        {["", ...categories(props.section)].map((g) => (
-          <button
-            type="button"
-            aria-pressed={filter() === g ? "true" : "false"}
-            onClick={() => setFilter(g)}
-          >
-            {g ? (groups[g] ?? label(g)) : "All"}
-          </button>
-        ))}
-      </fieldset>
-      <div class="gal">
+      <Show
+        when={categories(props.section).length > 1}
+        fallback={<div class="mt-8" />}
+      >
+        <fieldset class="seg mt-5 mb-8" aria-label="Filter">
+          {["", ...categories(props.section)].map((g) => (
+            <button
+              type="button"
+              aria-pressed={filter() === g ? "true" : "false"}
+              onClick={() => setFilter(g)}
+            >
+              {g ? (groups[g] ?? label(g)) : "All"}
+            </button>
+          ))}
+        </fieldset>
+      </Show>
+      <div class={["gal", { wide: props.section === "blocks" }]}>
         <For
           each={entries.filter(
             (e) =>
@@ -300,7 +308,7 @@ function Gallery(props: { section: string }) {
           {(e) => (
             <div class="gi">
               <div class="pv" inert>
-                <div class="sample card ui">
+                <div class={sample(props.section)}>
                   <Demo entry={e} />
                 </div>
               </div>
@@ -367,10 +375,17 @@ function Detail(props: { entry: Entry }) {
         }
       >
         <div
-          class={["stage", { dark: dark() === true, light: dark() === false }]}
+          class={[
+            "stage",
+            {
+              dark: dark() === true,
+              light: dark() === false,
+              wide: props.entry.section === "blocks",
+            },
+          ]}
         >
           <div
-            class="sample card ui"
+            class={sample(props.entry.section)}
             style={{ width: narrow() ? "min(100%, 320px)" : undefined }}
           >
             <Demo entry={props.entry} />
@@ -428,7 +443,7 @@ function Detail(props: { entry: Entry }) {
 }
 function Catalog(props: { section: string; entry?: Entry }) {
   return (
-    <div class="shell">
+    <div class={["shell", { wide: props.section === "blocks" }]}>
       <aside class="side" aria-label={label(props.section)}>
         {categories(props.section).map((group) => (
           <div>
@@ -477,7 +492,9 @@ function route(path: string, Content: () => Element) {
           <footer>
             <div class="w">
               <a href={to("/docs")}>Docs</a>
-              <a href={to("/components")}>Components</a>
+              {sections.map((s) => (
+                <a href={to("/" + s)}>{label(s)}</a>
+              ))}
               <a
                 class="e"
                 href={

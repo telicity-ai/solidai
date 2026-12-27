@@ -45,6 +45,15 @@ export function AgentInbox(p: AgentInboxProps) {
   const selection = createSelection(p, choices)
   const buttons = () => Array.from(list.querySelectorAll("button"))
   let focused: string | undefined
+  const [last, setLast] = createSignal<string>()
+  // One tab stop: the row in use, else the selected one, else the first.
+  const stop = createMemo(() => {
+    const has = (id?: string) => rows().some((run) => run.id === id)
+    const current = last()
+    if (has(current)) return current
+    const chosen = selection.selected()?.key
+    return has(chosen) ? chosen : rows()[0]?.id
+  })
   createEffect(rows, (next, prev) => {
     if (focused === undefined || next.some((r) => r.id === focused)) return
     const i = prev?.findIndex((r) => r.id === focused) ?? 0
@@ -105,6 +114,7 @@ export function AgentInbox(p: AgentInboxProps) {
     function track() {
       const button = buttons().find((b) => b === document.activeElement)
       focused = button?.dataset.run
+      setLast(focused)
       setFocus(!!button)
     }
     window.addEventListener("focus", track, { signal: options.signal })
@@ -119,6 +129,7 @@ export function AgentInbox(p: AgentInboxProps) {
           })
         else {
           focused = undefined
+          setLast(undefined)
           setFocus(false)
         }
       },
@@ -155,9 +166,13 @@ export function AgentInbox(p: AgentInboxProps) {
         const items = buttons(),
           i = items.indexOf(e.target as HTMLButtonElement)
         if (i < 0) return
+        // A narrow parent may lay the rows out sideways.
+        const step = getComputedStyle(list).direction === "rtl" ? -1 : 1
         const next = {
           ArrowUp: i - 1,
           ArrowDown: i + 1,
+          ArrowLeft: i - step,
+          ArrowRight: i + step,
           Home: 0,
           End: items.length - 1,
         }[e.key]
@@ -185,6 +200,7 @@ export function AgentInbox(p: AgentInboxProps) {
       </div>
       <div
         ref={list}
+        data-slot="inbox-list"
         tabindex="-1"
         class="focus-visible:outline-2 focus-visible:outline-offset-2"
       >
@@ -198,17 +214,19 @@ export function AgentInbox(p: AgentInboxProps) {
                 type="button"
                 data-slot="inbox-row"
                 data-run={run().id}
+                tabindex={stop() === run().id ? 0 : -1}
                 data-state={state()}
                 aria-current={
                   selection.selected()?.key === run().id ? "true" : undefined
                 }
-                class="flex min-h-8 w-full pointer-coarse:min-h-11 items-center gap-2 rounded-md px-1 text-left hover:bg-muted aria-current:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                class="group/row flex min-h-8 w-full pointer-coarse:min-h-11 items-center gap-2 rounded-md px-1 text-left hover:bg-muted aria-current:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <StateIcon state={state()} />
                 <span
                   class={cn(
                     "min-w-0 flex-1 truncate",
-                    state() === "done" && "text-muted-foreground",
+                    state() === "done" &&
+                      "text-muted-foreground group-aria-current/row:text-foreground",
                   )}
                   title={run().title}
                 >
@@ -218,7 +236,9 @@ export function AgentInbox(p: AgentInboxProps) {
                   class={cn(
                     "max-w-1/2 text-[13px] text-muted-foreground wrap-anywhere",
                     state() === "waiting" && "text-foreground",
-                    state() === "failed" && "text-failure",
+                    state() === "failed"
+                      ? "text-failure"
+                      : "group-aria-current/row:text-foreground",
                   )}
                 >
                   {p.labels?.[state()] ??

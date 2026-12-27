@@ -193,7 +193,7 @@ function Session(p: {
       <section aria-label="Task details" tabindex="0" class={side}>
         <Plan steps={p.run.plan} class="p-0 shadow-none" />
         <div class="grid min-w-0 gap-3">
-          <h2 class="m-0! text-sm! font-medium tracking-normal!">Changes</h2>
+          <h2 class="m-0 text-sm font-medium tracking-normal">Changes</h2>
           <Show when={p.run.files.length} fallback={<p>No changes yet.</p>}>
             <FileTree
               class="p-1 shadow-none"

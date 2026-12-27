@@ -84,7 +84,7 @@ export function BlockFrame(
             )}
             value={p.selected}
             onValueChange={(id) => p.selectItem(id)}
-            class="bg-transparent shadow-none p-1 @max-[981px]:[&>div[tabindex]]:flex @max-[981px]:[&>div[tabindex]]:gap-2 @max-[981px]:[&_button]:w-52 @max-[981px]:[&_button]:shrink-0 [&_button]:min-h-11 [&_button]:px-2 [&_button[aria-current]]:bg-card [&_button[aria-current]]:shadow-control"
+            class="bg-transparent shadow-none p-1 @max-[981px]:**:data-[slot=inbox-list]:flex @max-[981px]:**:data-[slot=inbox-list]:gap-2 @max-[981px]:[&_button]:w-52 @max-[981px]:[&_button]:shrink-0 [&_button]:min-h-11 [&_button]:px-2 [&_button[aria-current]]:bg-card [&_button[aria-current]]:shadow-control"
           />
         </section>
         {p.children}

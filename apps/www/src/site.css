@@ -449,11 +449,12 @@ footer .e {
   background: var(--fill);
   color: var(--fg);
 }
-.shell h1 {
+/* Examples keep their own headings. */
+.shell h1:not(.sample *) {
   font-size: 36px;
   letter-spacing: -0.035em;
 }
-.shell h2 {
+.shell h2:not(.sample *) {
   font-size: 22px;
   letter-spacing: -0.025em;
   margin: 44px 0 14px;
@@ -530,6 +531,43 @@ footer .e {
 }
 .stage > * {
   width: min(100%, 460px);
+}
+/* Blocks need the page width to show their columns. */
+.shell.wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.wide > .side {
+  position: static;
+  display: flex;
+  padding-bottom: 0;
+  overflow-x: auto;
+  -webkit-mask: none;
+  mask: none;
+}
+.wide > .side > div {
+  display: flex;
+  flex: none;
+}
+.wide > .side p {
+  display: none;
+}
+.stage.wide {
+  padding: 0;
+  background: none;
+}
+.stage.wide > * {
+  width: 100%;
+}
+.gal.wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+.gal.wide .pv {
+  height: auto;
+  padding: 0;
+  background: none;
+  overflow: visible;
 }
 table {
   border-collapse: collapse;

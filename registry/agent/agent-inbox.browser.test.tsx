@@ -152,3 +152,44 @@ test("focus stays visible and the live count is unchanged across fresh snapshots
   expect(root.firstElementChild).toBe(first)
   observer.disconnect()
 })
+test("the inbox has one tab stop that follows focus and falls back to the selection", () => {
+  mount(() => (
+    <>
+      <AgentInbox runs={runs} value="running" />
+      <button type="button" data-after>
+        After
+      </button>
+    </>
+  ))
+  const stops = () =>
+    [...host.querySelectorAll<HTMLElement>("[data-run][tabindex='0']")].map(
+      (n) => n.dataset.run,
+    )
+  expect(stops()).toEqual(["running"])
+  const rows = [...host.querySelectorAll<HTMLElement>("[data-run]")]
+  const at = rows.findIndex((n) => n.dataset.run === "running")
+  rows[at]?.focus()
+  for (const key of ["ArrowRight", "ArrowDown", "ArrowLeft"])
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent("keydown", { key, bubbles: true }),
+    )
+  flush()
+  expect(document.activeElement).toBe(rows[at + 1])
+  expect(stops()).toEqual([rows[at + 1]?.dataset.run])
+  host.querySelector<HTMLElement>("[data-after]")?.focus()
+  flush()
+  expect(stops()).toEqual(["running"])
+})
+test("selected rows keep readable text", async () => {
+  document.documentElement.classList.add("neutral")
+  const done: Run = { id: "a", title: "Done", state: "done" }
+  mount(() => (
+    <>
+      <AgentInbox runs={[done]} value="a" />
+      <AgentTree run={done} value="a" />
+      <FileTree files={[{ ...file, status: "modified" }]} value={file.path} />
+    </>
+  ))
+  const result = await axe.run(host)
+  expect(result.violations.map((v) => v.nodes.map((n) => n.html))).toEqual([])
+})

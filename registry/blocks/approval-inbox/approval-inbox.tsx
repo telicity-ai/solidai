@@ -64,7 +64,7 @@ export function ApprovalInbox(p: ApprovalInboxProps) {
                 }
               />
               <div class="grid gap-2">
-                <h2 class="m-0! text-sm! font-medium tracking-normal!">
+                <h2 class="m-0 text-sm font-medium tracking-normal">
                   Why it’s needed
                 </h2>
                 <p class="text-muted-foreground">{item().reason}</p>
@@ -77,9 +77,7 @@ export function ApprovalInbox(p: ApprovalInboxProps) {
             </section>
             <section aria-label="Request details" tabindex="0" class={side}>
               <div class="grid gap-3">
-                <h2 class="m-0! text-sm! font-medium tracking-normal!">
-                  So far
-                </h2>
+                <h2 class="m-0 text-sm font-medium tracking-normal">So far</h2>
                 <Trace
                   steps={[
                     ...item().steps,
@@ -93,7 +91,7 @@ export function ApprovalInbox(p: ApprovalInboxProps) {
                 />
               </div>
               <div class="grid gap-3">
-                <h2 class="m-0! text-sm! font-medium tracking-normal!">
+                <h2 class="m-0 text-sm font-medium tracking-normal">
                   Your past answers
                 </h2>
                 <Show

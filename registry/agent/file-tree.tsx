@@ -149,7 +149,7 @@ export function FileTree(p: FileTreeProps) {
                   <span class="max-w-1/2 shrink-0 truncate">{extension()}</span>
                 </span>
                 <Show when={status() === "renamed" && file()?.from}>
-                  <span class="block text-[13px] text-muted-foreground wrap-anywhere">
+                  <span class="block text-[13px] text-muted-foreground group-aria-selected/row:text-foreground wrap-anywhere">
                     {file()?.from} → {row().data.path}
                   </span>
                 </Show>
@@ -161,7 +161,7 @@ export function FileTree(p: FileTreeProps) {
               </span>
               <Show when={file()}>
                 {(f) => (
-                  <span class="max-w-1/2 text-right text-[13px] text-muted-foreground tabular-nums wrap-anywhere">
+                  <span class="max-w-1/2 text-right text-[13px] text-muted-foreground group-aria-selected/row:text-foreground tabular-nums wrap-anywhere">
                     <span
                       class={cn(
                         status() === "modified" && counts(f()) && "sr-only",

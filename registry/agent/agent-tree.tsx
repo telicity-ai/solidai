@@ -91,7 +91,8 @@ export function AgentTree(p: AgentTreeProps) {
               <span
                 class={cn(
                   "min-w-0 flex-1 truncate",
-                  state() === "done" && "text-muted-foreground",
+                  state() === "done" &&
+                    "text-muted-foreground group-aria-selected/row:text-foreground",
                 )}
                 title={row().label}
               >
@@ -101,7 +102,9 @@ export function AgentTree(p: AgentTreeProps) {
                 class={cn(
                   "max-w-1/2 text-[13px] text-muted-foreground wrap-anywhere",
                   state() === "waiting" && "text-foreground",
-                  state() === "failed" && "text-failure",
+                  state() === "failed"
+                    ? "text-failure"
+                    : "group-aria-selected/row:text-foreground",
                 )}
               >
                 {p.labels?.[state()] ??

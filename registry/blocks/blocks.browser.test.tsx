@@ -66,22 +66,7 @@ for (const Demo of [WorkspaceDemo, InboxDemo]) {
         const result = await axe.run(host)
         expect(
           result.violations.flatMap((v) =>
-            v.nodes
-              .filter((n) => {
-                // FileTree's selected count has 4.34:1 contrast in shadcn neutral.
-                // Keep checking every other node and rule, including the rest of this tree.
-                return !(
-                  theme === "neutral" &&
-                  v.id === "color-contrast" &&
-                  typeof n.target[0] === "string" &&
-                  host
-                    .querySelector(n.target[0])
-                    ?.matches(
-                      "[data-slot=file-node][aria-selected=true] > .tabular-nums",
-                    )
-                )
-              })
-              .map((n) => [v.id, n.target, n.failureSummary]),
+            v.nodes.map((n) => [v.id, n.target, n.failureSummary]),
           ),
         ).toEqual([])
       }
