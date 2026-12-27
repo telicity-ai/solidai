@@ -1,0 +1,19 @@
+{
+  "name": "checkpoint",
+  "type": "registry:component",
+  "description": "A point you can go back to",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/icon",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/checkpoint.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/checkpoint.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "autonomy",
+  "type": "registry:component",
+  "description": "How far it can go alone",
+  "dependencies": ["clsx"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/segmented-control",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/autonomy.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/autonomy.tsx"
+    }
+  ]
+}

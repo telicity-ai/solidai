@@ -1,0 +1,20 @@
+{
+  "name": "queue",
+  "type": "registry:component",
+  "description": "Messages waiting their turn",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/reorder",
+    "@solidual/icon",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/queue.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/queue.tsx"
+    }
+  ]
+}

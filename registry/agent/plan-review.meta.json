@@ -1,0 +1,21 @@
+{
+  "name": "plan-review",
+  "type": "registry:component",
+  "description": "Edit the plan before it starts",
+  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "registryDependencies": [
+    "@solidual/plan",
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/reorder",
+    "@solidual/icon",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/plan-review.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/plan-review.tsx"
+    }
+  ]
+}

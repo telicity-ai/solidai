@@ -1,0 +1,13 @@
+{
+  "name": "patch",
+  "type": "registry:lib",
+  "description": "Read file changes from a unified diff.",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/patch.ts",
+      "type": "registry:lib"
+    }
+  ]
+}
