@@ -1,0 +1,18 @@
+{
+  "name": "recap",
+  "type": "registry:component",
+  "description": "What happened while you were away",
+  "dependencies": ["clsx", "@solidual/core"],
+  "registryDependencies": [
+    "@solidual/tokens",
+    "@solidual/cn",
+    "@solidual/state-icon"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/recap.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/recap.tsx"
+    }
+  ]
+}
