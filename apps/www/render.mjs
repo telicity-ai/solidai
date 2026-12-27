@@ -1,10 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { base } from "../../scripts/site.mjs"
 import { handleRequest } from "./dist/server/server.js"
 
 const { entries, docs, homepage, notice } = JSON.parse(
   readFileSync("generated/content.json"),
 )
 const root = "dist/client"
+const attr = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
 const fence = (text, lang = "tsx") =>
   "```" + lang + "\n" + text.trim() + "\n```"
 const list = (section) =>
@@ -60,10 +62,13 @@ for (const [path, title, markdown] of pages) {
     throw Error(path + " " + html.slice(-500))
   mkdirSync(root + path, { recursive: true })
   const md = path === "/" ? "/index.md" : path + ".md"
+  const about =
+    entries.find((e) => e.path === path)?.description ??
+    "Agent UI components for Solid 2"
   const head = readFileSync("src/theme.js", "utf8")
   const page = html.replace(
     "<head>",
-    `<head><script>${head}</script><title>${title === "solidual" ? title : title + " · solidual"}</title><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${md}">`,
+    `<head><script>${head}</script><title>${title === "solidual" ? title : title + " · solidual"}</title><meta name="description" content="${attr(about)}"><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${base}${md}">`,
   )
   writeFileSync(root + path + "/index.html", page)
   writeFileSync(root + md, "# " + title + "\n\n" + markdown + "\n")

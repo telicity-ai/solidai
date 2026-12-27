@@ -4,9 +4,9 @@
 
 Agent UI components for Solid 2. Copy the source into your project and change anything.
 
-> Nothing is released yet. The workspace and installation tests are ready. Package APIs are still under development.
+> Early work. The `@solidual` npm packages are not published yet, so components that depend on them and the SDK examples need a local package registry. The docs explain how to run one.
 
-- **See it:** open [mockup/index.html](mockup/index.html) in a browser.
+- **See it:** run `npx -y pnpm@12.31.0 install`, then `npx -y pnpm@12.31.0 build` and `npx -y pnpm@12.31.0 site`. The page is at http://localhost:4173.
 - **Build it:** start with [AGENTS.md](AGENTS.md). The documentation is in Korean.
 
 | | |

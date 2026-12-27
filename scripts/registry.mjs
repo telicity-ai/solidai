@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { parseSync, Visitor } from "oxc-parser"
+import { homepage } from "./site.mjs"
 
 export const json = (path) => JSON.parse(readFileSync(path, "utf8"))
 export const packages = readdirSync("packages", { withFileTypes: true })
@@ -14,7 +15,7 @@ export function registry(dir = "registry") {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "solidual",
-    homepage: new URL(process.env.SITE_URL ?? "http://localhost:4173").origin,
+    homepage,
     items,
   }
 }

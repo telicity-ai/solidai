@@ -18,6 +18,9 @@ import { Icon } from "~/registry/ui/icon"
 import { docs, entries, notice } from "../generated/content.json"
 import { HomeDemo, States } from "./home-demo"
 
+// Pages are folders on a static host, so a final slash saves a redirect.
+const base = import.meta.env.BASE_URL
+const to = (path: string) => base + path.slice(1) + (path === "/" ? "" : "/")
 type Entry = (typeof entries)[number]
 const demos = import.meta.glob<() => Element>(
   "../../../registry/**/*.demo.tsx",
@@ -65,13 +68,13 @@ function Header(props: { path: string }) {
   return (
     <header>
       <div class="w">
-        <a class="logo" href="/">
+        <a class="logo" href={to("/")}>
           solidual
         </a>
         <nav aria-label="Main">
           {["docs", ...sections].map((section) => (
             <a
-              href={"/" + section}
+              href={to("/" + section)}
               aria-current={
                 props.path.startsWith("/" + section) ? "page" : undefined
               }
@@ -112,7 +115,7 @@ function Header(props: { path: string }) {
           </Button>
         </div>
         <For each={matches()} fallback={<p>No results</p>}>
-          {(e) => <a href={e.path}>{e.title}</a>}
+          {(e) => <a href={to(e.path)}>{e.title}</a>}
         </For>
       </dialog>
     </header>
@@ -138,10 +141,10 @@ function Home() {
           Copy the source into your project and change anything.
         </p>
         <div class="row">
-          <a class="btn lg" href="/docs">
+          <a class="btn lg" href={to("/docs")}>
             Get started
           </a>
-          <a class="btn o lg" href="/components">
+          <a class="btn o lg" href={to("/components")}>
             Browse components
           </a>
         </div>
@@ -181,7 +184,7 @@ function Home() {
                   {entries
                     .filter((e) => e.section === section && e.group === group)
                     .map((e) => (
-                      <a href={e.path}>{e.title}</a>
+                      <a href={to(e.path)}>{e.title}</a>
                     ))}
                 </p>
               </li>
@@ -198,7 +201,7 @@ function Docs() {
       <aside class="side" aria-label="Docs">
         <div>
           <p>Getting started</p>
-          <a href="/docs" aria-current="page">
+          <a href={to("/docs")} aria-current="page">
             Installation
           </a>
         </div>
@@ -301,7 +304,7 @@ function Gallery(props: { section: string }) {
                   <Demo entry={e} />
                 </div>
               </div>
-              <a href={e.path}>{e.title}</a>
+              <a href={to(e.path)}>{e.title}</a>
               <p>{e.description}</p>
             </div>
           )}
@@ -378,7 +381,7 @@ function Detail(props: { entry: Entry }) {
       <Command code={props.entry.command} />
       <p class="mut ui mt-3">
         {notice}{" "}
-        <a class="underline" href="/docs">
+        <a class="underline" href={to("/docs")}>
           Setup instructions
         </a>
       </p>
@@ -434,7 +437,7 @@ function Catalog(props: { section: string; entry?: Entry }) {
               .filter((e) => e.section === props.section && e.group === group)
               .map((e) => (
                 <a
-                  href={e.path}
+                  href={to(e.path)}
                   aria-current={props.entry === e ? "page" : undefined}
                 >
                   {e.title}
@@ -473,19 +476,24 @@ function route(path: string, Content: () => Element) {
           </main>
           <footer>
             <div class="w">
-              <a href="/docs">Docs</a>
-              <a href="/components">Components</a>
+              <a href={to("/docs")}>Docs</a>
+              <a href={to("/components")}>Components</a>
               <a
                 class="e"
                 href={
-                  (path === "/" ? "/index" : path === "*404" ? "/404" : path) +
+                  base +
+                  (path === "/"
+                    ? "index"
+                    : path === "*404"
+                      ? "404"
+                      : path.slice(1)) +
                   ".md"
                 }
               >
                 Markdown
               </a>
-              <a href="/llms.txt">llms.txt</a>
-              <a href="/r/registry.json">Registry</a>
+              <a href={`${base}llms.txt`}>llms.txt</a>
+              <a href={`${base}r/registry.json`}>Registry</a>
             </div>
           </footer>
         </>
@@ -495,6 +503,7 @@ function route(path: string, Content: () => Element) {
 }
 // Use document navigations so the browser owns history, focus restoration and scroll.
 export default createRouter({
+  base,
   explicitLinks: true,
   routes: [
     route("/", Home),
@@ -510,7 +519,7 @@ export default createRouter({
     route("*404", () => (
       <div class="w hero">
         <h1>Page not found</h1>
-        <a href="/">Back home</a>
+        <a href={to("/")}>Back home</a>
       </div>
     )),
   ],

@@ -3,6 +3,7 @@ import { once } from "node:events"
 import { readFileSync } from "node:fs"
 import axe from "axe-core"
 import { chromium } from "playwright"
+import { base } from "../../scripts/site.mjs"
 import { serve } from "./serve.mjs"
 
 async function homeStory(page) {
@@ -87,7 +88,7 @@ async function homeStory(page) {
 
 const server = serve()
 await once(server, "listening")
-const url = "http://127.0.0.1:" + server.address().port
+const url = "http://127.0.0.1:" + server.address().port + base
 const browser = await chromium.launch({ channel: "chromium" })
 try {
   const { entries } = JSON.parse(
@@ -148,15 +149,15 @@ try {
   }
   if (problems.size) console.error([...problems])
   assert.equal(problems.size, 0)
-  await page.goto(url)
+  await page.goto(url + "/")
   await page.emulateMedia({ reducedMotion: "reduce" })
   await homeStory(page)
   await page.emulateMedia({ reducedMotion: "no-preference" })
-  await page.goto(url)
+  await page.goto(url + "/")
   await page.keyboard.press("Control+k")
   await page.keyboard.type("code-block")
   await page.keyboard.press("Enter")
-  await page.waitForURL("**/components/code-block", { timeout: 4000 })
+  await page.waitForURL("**/components/code-block/", { timeout: 4000 })
   assert.equal(
     await page.evaluate(() => document.activeElement.tagName),
     "MAIN",
@@ -182,7 +183,7 @@ try {
   await page.evaluate(() => window.scrollTo(0, 450))
   await page.waitForTimeout(150)
   await page.locator("nav a").first().click()
-  await page.waitForURL("**/docs")
+  await page.waitForURL("**/docs/")
   assert.equal(await page.evaluate(() => scrollY), 0)
   await page.goBack()
   await page.waitForFunction(() => scrollY === 450, null, { timeout: 2000 })

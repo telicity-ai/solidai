@@ -3,9 +3,11 @@ import solid from "@solidjs/vite-plugin"
 import tailwind from "@tailwindcss/vite"
 import theme from "../../registry/style/theme.meta.json" with { type: "json" }
 import tokens from "../../registry/style/tokens.meta.json" with { type: "json" }
+import { base } from "../../scripts/site.mjs"
 import { registryStyles } from "../../vite.config.ts"
 
 export default {
+  base: base + "/",
   plugins: [
     registryStyles(),
     {
