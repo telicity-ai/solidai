@@ -1,5 +1,5 @@
 import { render } from "@solidjs/web"
-import { createSignal, flush } from "solid-js"
+import { createSignal, flush, onCleanup } from "solid-js"
 import { expect, test } from "vitest"
 import { Markdown, safeHref } from "../src/index"
 
@@ -108,10 +108,18 @@ test("streaming ends the same as rendering at once", () => {
     const live = mount("")
     for (let i = 0; i <= doc.length; i += 1 + rnd(6)) live.set(doc.slice(0, i))
     live.set(doc)
-    const whole = mount(doc)
-    expect(live.el.outerHTML, doc).toBe(whole.el.outerHTML)
+    for (const edit of [
+      doc,
+      doc.slice(0, rnd(doc.length)),
+      parts[rnd(parts.length)] ?? "",
+      doc,
+    ]) {
+      live.set(edit)
+      const whole = mount(edit)
+      expect(live.el.outerHTML, edit).toBe(whole.el.outerHTML)
+      whole.dispose()
+    }
     live.dispose()
-    whole.dispose()
   }
 })
 
@@ -254,4 +262,121 @@ test("custom code receives the open fence without interpreting its contents", ()
   expect(el.textContent).toBe("<img src=x>")
   expect(el.querySelector("img")).toBeNull()
   dispose()
+})
+
+test("growing blocks keep their elements at every level", () => {
+  for (const [start, end] of [
+    ["Hello **x** wor", "Hello **x** world"],
+    ["# Heading", "## Heading grows"],
+    ["> **one**", " > **one** two"],
+    ["- one\n- two", "- one\n- two\n- three"],
+    [
+      "| a | b |\n|---|---|\n| **x** | y |",
+      "| a | b |\n|---|---|\n| **x** | y |\n| 3 | 4 |",
+    ],
+    ["[**x**](/a)", "[**y**](/b)"],
+    ["```ts\none", "```ts\none\ntwo"],
+  ] as const) {
+    const live = mount(start)
+    const old = Array.from(live.el.querySelectorAll("*"))
+    expect(old.length).toBeGreaterThan(0)
+    live.set(end)
+    const next = live.el.querySelectorAll("*")
+    for (const [i, el] of old.entries()) expect(next[i], end).toBe(el)
+    live.dispose()
+  }
+})
+
+test("custom renderers receive live props and only unmount when removed", () => {
+  const el = document.createElement("div")
+  const [value, set] = createSignal("")
+  const mounts: string[] = []
+  const disposed: string[] = []
+  function track(name: string) {
+    mounts.push(name)
+    onCleanup(() => {
+      disposed.push(name)
+    })
+  }
+  const dispose = render(
+    () => (
+      <Markdown
+        text={value()}
+        link={(p) => {
+          track("link")
+          return (
+            <a href={p.href} title={p.title}>
+              {p.children}
+            </a>
+          )
+        }}
+        image={(p) => {
+          track("image")
+          return <img src={p.src} alt={p.alt} title={p.title} />
+        }}
+        code={(p) => {
+          track("code")
+          return <pre data-lang={p.lang}>{p.code}</pre>
+        }}
+      />
+    ),
+    el,
+  )
+  for (let i = 1; i <= 50; i++) {
+    set(
+      `[**${i}**](/l${i} "L${i}") ![a${i}](/i${i} "I${i}")\n\n\`\`\`lang${i}\n${"line\n".repeat(i)}`,
+    )
+    flush()
+    const link = el.querySelector("a")
+    const img = el.querySelector("img")
+    const code = el.querySelector("pre")
+    expect(link?.getAttribute("href")).toBe(`/l${i}`)
+    expect(link?.title).toBe(`L${i}`)
+    expect(link?.textContent).toBe(String(i))
+    expect(img?.getAttribute("src")).toBe(`/i${i}`)
+    expect(img?.title).toBe(`I${i}`)
+    expect(img?.alt).toBe(`a${i}`)
+    expect(code?.dataset.lang).toBe(`lang${i}`)
+    expect(code?.textContent?.trim()).toBe("line\n".repeat(i).trim())
+  }
+  expect(mounts.sort()).toEqual(["code", "image", "link"])
+  expect(disposed).toEqual([])
+  dispose()
+  expect(disposed.sort()).toEqual(mounts)
+})
+
+test("safe and unsafe reference updates toggle default and custom output", () => {
+  for (const custom of [true, false]) {
+    const el = document.createElement("div")
+    const [url, set] = createSignal("/ok")
+    const dispose = render(
+      () => (
+        <Markdown
+          text={`[label][a] ![alt][a]\n\n[a]: ${url()}`}
+          link={custom ? (p) => <a href={p.href}>{p.children}</a> : undefined}
+          image={custom ? (p) => <img src={p.src} alt={p.alt} /> : undefined}
+        />
+      ),
+      el,
+    )
+    for (const next of [
+      "/ok",
+      "javascript:x",
+      "/back",
+      "//evil",
+      "https://example.com",
+    ]) {
+      set(next)
+      flush()
+      const safe = next !== "javascript:x" && next !== "//evil"
+      expect(el.querySelector("a")?.getAttribute("href")).toBe(
+        safe ? next : undefined,
+      )
+      expect(el.querySelector("img")?.getAttribute("src")).toBe(
+        safe && custom ? next : undefined,
+      )
+      if (!safe) expect(el.textContent).toBe("label alt")
+    }
+    dispose()
+  }
 })

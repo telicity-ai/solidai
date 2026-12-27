@@ -1,4 +1,4 @@
-import type { MarkedToken, Token } from "marked"
+import type { Token, Tokens } from "marked"
 import { createMemo, type Element, For, Show } from "solid-js"
 import { createParser } from "./parse.js"
 
@@ -55,79 +55,104 @@ export function safeHref(value: string): string | undefined {
 export function Markdown(props: MarkdownProps): Element {
   const parse = createParser()
   const blocks = createMemo(() => parse(props.text))
+  return nodes(blocks, props)
+}
+
+function nodes(tokens: () => Token[], props: MarkdownProps): Element {
   return (
-    <For each={blocks()}>{(token) => node(token as MarkedToken, props)}</For>
+    <For each={tokens()} keyed={false}>
+      {(token) => (
+        <Show keyed when={token().type}>
+          {(type) => node(type, token, props)}
+        </Show>
+      )}
+    </For>
   )
 }
 
-// Tokens are immutable for the lifetime of a keyed block.
-function node(t: MarkedToken, props: MarkdownProps): Element {
-  const children = (tokens: Token[]) =>
-    tokens.map((child) => node(child as MarkedToken, props))
-  switch (t.type) {
+function node(type: string, token: () => Token, props: MarkdownProps): Element {
+  const as = <T extends Token>() => token() as T
+  const children = () => nodes(() => as<Tokens.Generic>().tokens ?? [], props)
+  const text = () => as<Tokens.Text>().text
+  const title = () => {
+    const value = as<Tokens.Link | Tokens.Image>().title
+    return value ? decode(value) : undefined
+  }
+  switch (type) {
     case "paragraph":
-      return <p>{children(t.tokens)}</p>
+      return <p>{children()}</p>
     case "text":
-      return t.tokens ? children(t.tokens) : decode(t.text)
+      return (
+        <Show when={as<Tokens.Text>().tokens} fallback={decode(text())}>
+          {children()}
+        </Show>
+      )
     case "escape":
-      return t.text
+      return <>{text()}</>
     case "strong":
-      return <strong>{children(t.tokens)}</strong>
+      return <strong>{children()}</strong>
     case "em":
-      return <em>{children(t.tokens)}</em>
+      return <em>{children()}</em>
     case "del":
-      return <del>{children(t.tokens)}</del>
+      return <del>{children()}</del>
     case "codespan":
-      return <code>{t.text}</code>
+      return <code>{text()}</code>
     case "br":
       return <br />
     case "hr":
       return <hr />
     case "blockquote":
-      return <blockquote>{children(t.tokens)}</blockquote>
+      return <blockquote>{children()}</blockquote>
     case "heading":
       return (
         // biome-ignore lint/a11y/useSemanticElements: Reply headings use a dynamic level below the page title.
         <div
           role="heading"
-          aria-level={Math.min(6, t.depth + 2)}
-          data-depth={t.depth}
+          aria-level={Math.min(6, as<Tokens.Heading>().depth + 2)}
+          data-depth={as<Tokens.Heading>().depth}
         >
-          {children(t.tokens)}
+          {children()}
         </div>
       )
     case "link": {
-      const href = safeHref(t.href)
-      if (!href) return children(t.tokens)
-      const title = t.title ? decode(t.title) : undefined
+      const href = createMemo(() => safeHref(as<Tokens.Link>().href))
       return (
-        <Show
-          keyed
-          when={props.link}
-          fallback={
-            <a
-              href={href}
-              title={title}
-              target="_blank"
-              rel="noopener noreferrer"
+        <Show when={href()} fallback={children()}>
+          {(url) => (
+            <Show
+              keyed
+              when={props.link}
+              fallback={
+                <a
+                  href={url()}
+                  title={title()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {children()}
+                </a>
+              }
             >
-              {children(t.tokens)}
-            </a>
-          }
-        >
-          {(render) => render({ href, title, children: children(t.tokens) })}
+              {(Link) => (
+                <Link href={url()} title={title()}>
+                  {children()}
+                </Link>
+              )}
+            </Show>
+          )}
         </Show>
       )
     }
     case "image": {
-      const alt = decode(t.text)
-      const src = safeHref(t.href)
-      if (!src) return alt
+      const alt = () => decode(text())
+      const src = createMemo(() => safeHref(as<Tokens.Image>().href))
       return (
-        <Show keyed when={props.image} fallback={alt}>
-          {(render) =>
-            render({ src, alt, title: t.title ? decode(t.title) : undefined })
-          }
+        <Show when={src()} fallback={alt()}>
+          {(url) => (
+            <Show keyed when={props.image} fallback={alt()}>
+              {(Image) => <Image src={url()} alt={alt()} title={title()} />}
+            </Show>
+          )}
         </Show>
       )
     }
@@ -138,48 +163,64 @@ function node(t: MarkedToken, props: MarkdownProps): Element {
           when={props.code}
           fallback={
             <pre>
-              <code>{t.text}</code>
+              <code>{text()}</code>
             </pre>
           }
         >
-          {(render) =>
-            render({ code: t.text, lang: t.lang?.split(/\s/)[0] || undefined })
-          }
+          {(Code) => (
+            <Code
+              code={text()}
+              lang={as<Tokens.Code>().lang?.split(/\s/)[0] || undefined}
+            />
+          )}
         </Show>
       )
     case "checkbox":
-      return <input type="checkbox" disabled checked={t.checked} />
-    case "list":
-      return t.ordered ? (
-        <ol start={Number(t.start)}>{children(t.items)}</ol>
-      ) : (
-        <ul>{children(t.items)}</ul>
+      return (
+        <input
+          type="checkbox"
+          disabled
+          checked={as<Tokens.Checkbox>().checked}
+        />
       )
+    case "list": {
+      const list = () => as<Tokens.List>()
+      const items = () => nodes(() => list().items, props)
+      return (
+        <Show when={list().ordered} fallback={<ul>{items()}</ul>}>
+          <ol start={Number(list().start)}>{items()}</ol>
+        </Show>
+      )
+    }
     case "list_item":
-      return <li>{children(t.tokens)}</li>
-    case "table":
+      return <li>{children()}</li>
+    case "table": {
+      const table = () => as<Tokens.Table>()
       return (
         <div data-slot="table">
           <table>
             <thead>
               <tr>
-                {t.header.map((c) => (
-                  <th scope="col">{children(c.tokens)}</th>
-                ))}
+                <For each={table().header} keyed={false}>
+                  {(c) => <th scope="col">{nodes(() => c().tokens, props)}</th>}
+                </For>
               </tr>
             </thead>
             <tbody>
-              {t.rows.map((row) => (
-                <tr>
-                  {row.map((c) => (
-                    <td>{children(c.tokens)}</td>
-                  ))}
-                </tr>
-              ))}
+              <For each={table().rows} keyed={false}>
+                {(row) => (
+                  <tr>
+                    <For each={row()} keyed={false}>
+                      {(c) => <td>{nodes(() => c().tokens, props)}</td>}
+                    </For>
+                  </tr>
+                )}
+              </For>
             </tbody>
           </table>
         </div>
       )
+    }
     default:
       return null
   }

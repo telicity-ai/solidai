@@ -1,7 +1,9 @@
 # @solidual/markdown
 
 Render streaming Markdown in Solid 2. Pass the full answer on each update.
-Finished blocks keep their DOM nodes and text selection. No styles are included.
+Elements keep their identity as long as their position and type stay the
+same. Custom renderers receive reactive props. Read them in JSX so changes
+reach the page. No styles are included.
 The API may change in minor releases during 0.x.
 
 ```tsx
@@ -49,3 +51,9 @@ with emphasis, links and inline code. Parsing the last update took 0.044 ms
 with reuse and 2.31 ms from scratch. Peak times were 0.081 ms and 17.91 ms
 respectively. These are one run, excluding DOM work. After building, run
 `node test/bench.mjs` in this directory to repeat it.
+
+In headless Chromium 159 on the same M4, one 100-character append took
+0.2 ms from setting the signal through Solid's flush. The sample ended at
+50,000 characters with 20,000 characters of code in an open fence after
+paragraphs like those above. This Vitest browser measurement includes parsing
+and DOM updates with the default renderer. It excludes layout and paint.
