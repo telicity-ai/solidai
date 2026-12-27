@@ -1,5 +1,6 @@
 import type { Step, StepKind, StepState } from "@solidual/core"
 import type {
+  ChatClientState,
   ToolCallPart,
   ToolResultPart,
   UIMessage,
@@ -7,7 +8,7 @@ import type {
 
 export interface ToStepsOptions {
   /** `chat.status()`. Without it an interrupted call would look like it is still running. */
-  status: import("@tanstack/ai-client").ChatClientState
+  status: ChatClientState
   title?: (tool: string, input: unknown, state: StepState) => string | undefined
   /** Which tools are commands or other agents. Everything else is a "tool". */
   kind?: (tool: string) => StepKind | undefined

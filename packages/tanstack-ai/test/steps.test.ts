@@ -1,7 +1,7 @@
 import { toolDefinition } from "@tanstack/ai"
 import type { ConnectionAdapter, UIMessage } from "@tanstack/ai-client"
 import { expect, expectTypeOf, test } from "vitest"
-import { createChat, toSteps } from "../index"
+import { createChat, toSteps } from "../src/index"
 
 export function checkTools(connection: ConnectionAdapter) {
   const tool = toolDefinition({

@@ -15,7 +15,7 @@ export function useConversation() {
 
 Call useConversation() inside a component. Read chat.messages in JSX, call chat.sendMessage({ text: "Hello" }) on submit, and pass step.request.id to chat.respond(id, approved). Init is read once. Remount for a new id. Automatic sending is opt-in.
 
-The server must check approvals and return tool-output-available or tool-output-denied for each call. Three consecutive automatic decisions with unchanged pending approvals or unchanged final parts stop the loop and set chat.error(). The experimental SDK queue is enabled by default. Use queue() and removeQueued(id) to manage waiting messages.
+The server must check approvals and return tool-output-available or tool-output-denied for each call. Three consecutive automatic decisions with unchanged pending approvals or unchanged final parts stop the loop and set chat.error(). Call chat.regenerate() to replace that reply. The experimental SDK queue is enabled by default. Use queue() and removeQueued(id) to manage waiting messages.
 
 toSteps needs the current status. toSources returns raw citations. Validate URLs before linking. Messages must support structured cloning.
 

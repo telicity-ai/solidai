@@ -57,14 +57,18 @@ export function createChat<
   const [held, setHeld] = createSignal<QueuedMessage[]>([])
   const publish = () => setHeld(Array.from(pending.values(), (p) => p.item))
   let draining = false
-  const drain = async () => {
+  let heldCount = 0
+  // After a failure the rest stays held, like the AI SDK queue. Only a new send by the person (`retry`) moves it again.
+  const drain = async (retry = false) => {
     if (draining) return
     draining = true
     try {
       while (pending.size) {
         const current = client.getSnapshot()
+        const idle =
+          current.status === "ready" || (retry && current.status === "error")
         if (
-          current.status !== "ready" ||
+          !idle ||
           current.interruptState.hasPendingInterrupts ||
           current.interruptState.resuming ||
           current.isLoading
@@ -72,9 +76,11 @@ export function createChat<
           return
         const next = pending.values().next().value
         if (!next) return
+        retry = false
         pending.delete(next.item.id)
         publish()
-        await client.sendMessage(...next.args)
+        // The client already reports the failure through error() and onError.
+        await client.sendMessage(...next.args).catch(() => {})
       }
     } finally {
       draining = false
@@ -132,10 +138,11 @@ export function createChat<
         !state.resuming
       )
         return client.sendMessage(...args)
-      const id = crypto.randomUUID()
+      // Not crypto.randomUUID: it is missing on plain http, such as a phone on the local network.
+      const id = `held-${++heldCount}`
       pending.set(id, { item: { id, content, createdAt: Date.now() }, args })
       publish()
-      queueMicrotask(() => void drain())
+      queueMicrotask(() => void drain(true))
     },
     stop() {
       pending.clear()

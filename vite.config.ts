@@ -13,7 +13,7 @@ export default defineConfig({
           name: "jsdom",
           environment: "jsdom",
           include: ["{packages,registry,test}/**/*.test.{ts,tsx,mjs}"],
-          exclude: ["**/*.browser.test.*"],
+          exclude: ["**/node_modules/**", "**/*.browser.test.*"],
         },
       },
       {
@@ -21,6 +21,7 @@ export default defineConfig({
         test: {
           name: "browser",
           include: ["{packages,registry,test}/**/*.browser.test.{ts,tsx}"],
+          exclude: ["**/node_modules/**"],
           browser: {
             enabled: true,
             headless: true,

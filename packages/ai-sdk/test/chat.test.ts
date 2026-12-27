@@ -6,7 +6,7 @@ import {
 } from "ai"
 import { createEffect, createRoot, flush } from "solid-js"
 import { expect, test } from "vitest"
-import { createChat, toSources, toSteps } from "../index"
+import { createChat, toSources, toSteps } from "../src/index"
 
 const tick = (n = 30) => new Promise((r) => setTimeout(r, n))
 function transport(
@@ -294,7 +294,7 @@ test("stops automatic sends without progress", async () => {
   const errors: Error[] = []
   const dispose = createRoot((d) => {
     const c = createChat({
-      transport: transport([ask, [], []], sent),
+      transport: transport([ask, [], [], text], sent),
       sendAutomaticallyWhen:
         lastAssistantMessageIsCompleteWithApprovalResponses,
       onError: (e) => errors.push(e),
@@ -309,6 +309,11 @@ test("stops automatic sends without progress", async () => {
   expect(c.error()?.message).toContain("without progress")
   expect(errors).toEqual([c.error()])
   expect(sent).toHaveLength(3)
+  // The unanswered call is still in the reply, so replacing the reply is the way out.
+  await c.regenerate()
+  flush()
+  expect(c.status()).toBe("ready")
+  expect(c.error()).toBeUndefined()
   d()
 })
 test("exposes connection failures", async () => {

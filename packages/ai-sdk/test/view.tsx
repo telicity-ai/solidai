@@ -1,4 +1,4 @@
-import { createChat } from "../index"
+import { createChat } from "../src/index"
 export function View() {
   const chat = createChat({
     messages: [

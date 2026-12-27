@@ -8,7 +8,7 @@ import {
   type Run,
   type StepState,
   summarize,
-} from "../index"
+} from "../src/index"
 
 test("state priority and terminal states", () => {
   const states: StepState[] = [

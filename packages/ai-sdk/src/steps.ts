@@ -1,4 +1,10 @@
-import type { Step, StepKind, StepRequest, StepState } from "@solidual/core"
+import type {
+  Source,
+  Step,
+  StepKind,
+  StepRequest,
+  StepState,
+} from "@solidual/core"
 import {
   type ChatStatus,
   getToolOrDynamicToolName,
@@ -90,10 +96,8 @@ function toRequest(part: ToolPart): StepRequest | undefined {
   }
 }
 
-export function toSources(
-  message: UIMessage,
-): import("@solidual/core").Source[] {
-  const sources: import("@solidual/core").Source[] = []
+export function toSources(message: UIMessage): Source[] {
+  const sources: Source[] = []
   for (const part of message.parts) {
     if (part.type === "source-url")
       sources.push({

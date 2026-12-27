@@ -12,6 +12,28 @@
       "!registry.json"
     ]
   },
-  "formatter": { "indentStyle": "space" },
-  "javascript": { "formatter": { "semicolons": "asNeeded" } }
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/test/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off",
+            "useTemplate": "off"
+          }
+        }
+      }
+    }
+  ]
 }

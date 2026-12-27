@@ -1,7 +1,7 @@
 import type { UIMessage } from "@tanstack/ai-client"
 import { createEffect, createRoot, flush } from "solid-js"
 import { expect, test } from "vitest"
-import { createChat } from "../index"
+import { createChat } from "../src/index"
 
 for (const action of ["stop", "dispose"])
   test(action + " aborts the only active reply", async () => {

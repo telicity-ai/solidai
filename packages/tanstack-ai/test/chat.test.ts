@@ -1,8 +1,9 @@
 import { chat, defineAgent, toolDefinition } from "@tanstack/ai"
 import { createRoot, flush } from "solid-js"
-import { expect, test } from "vitest"
-import { clonePlain } from "../clone"
-import { createChat, toSteps } from "../index"
+import { expect, test, vi } from "vitest"
+import { expectWarning } from "../../../test/setup"
+import { clonePlain } from "../src/clone"
+import { createChat, toSteps } from "../src/index"
 
 const tick = (n = 80) => new Promise((r) => setTimeout(r, n))
 function setup(
@@ -10,6 +11,7 @@ function setup(
   count = 1,
   mode: "normal" | "nested" | "offline" = "normal",
   persistence?: import("@tanstack/ai-client").ChatClientPersistence,
+  failAt = 0,
 ) {
   const ran: unknown[] = []
   const calls: any[] = []
@@ -38,6 +40,7 @@ function setup(
         model: "fake",
       }
       yield { type: "RUN_STARTED", ...base }
+      if (calls.length === failAt) throw Error("fell over")
       if (calls.length > 1 || o.messages.some((m: any) => m.role === "tool")) {
         yield {
           type: "TEXT_MESSAGE_START",
@@ -119,7 +122,7 @@ function setup(
       } as any)
     },
   }
-  let c!: import("../index").Chat
+  let c!: import("../src/index").Chat
   const dispose = createRoot((d) => {
     c = createChat({
       threadId: "t",
@@ -294,6 +297,48 @@ test("hold until all answers, cancel one and deliver in order", async () => {
     expect(sent[3]).toContain("second queued")
     expect(c.queue()).toEqual([])
   } finally {
+    dispose()
+  }
+})
+test("a held send that fails keeps the rest until the next send", async () => {
+  expectWarning(/chat run failed/)
+  const { c, steps, sent, dispose } = setup(false, 1, "normal", undefined, 3)
+  try {
+    flush()
+    await c.sendMessage("go")
+    flush()
+    await c.sendMessage("one")
+    await c.sendMessage("two")
+    c.respond(steps()[0]!.request!.id, true)
+    await expect.poll(() => c.client.getSnapshot().status).toBe("error")
+    await tick()
+    flush()
+    expect(sent).toHaveLength(3)
+    expect(c.queue().map((m) => m.content)).toEqual(["two"])
+    await c.sendMessage("three")
+    await expect.poll(() => sent.length).toBe(5)
+    expect(sent[3]).toContain("two")
+    expect(sent[4]).toContain("three")
+    await tick()
+    flush()
+    expect(c.status()).toBe("ready")
+    expect(c.queue()).toEqual([])
+  } finally {
+    dispose()
+  }
+})
+test("holding a send does not need a secure context", async () => {
+  const { c, dispose } = setup(false)
+  flush()
+  await c.sendMessage("go")
+  flush()
+  vi.stubGlobal("crypto", {})
+  try {
+    await c.sendMessage("held")
+    flush()
+    expect(c.queue()).toHaveLength(1)
+  } finally {
+    vi.unstubAllGlobals()
     dispose()
   }
 })

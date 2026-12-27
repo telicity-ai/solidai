@@ -1,7 +1,7 @@
 import type { UIMessage } from "ai"
 import { createEffect, createRoot, flush } from "solid-js"
 import { expect, test } from "vitest"
-import { createChat } from "../index"
+import { createChat } from "../src/index"
 
 test("stream cost", async () => {
   const messages: UIMessage[] = Array.from({ length: 198 }, (_, i) => ({

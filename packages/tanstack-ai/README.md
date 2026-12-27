@@ -52,7 +52,7 @@ export function reply(
 }
 ```
 
-Use the adapter’s sendMessage during approvals. The raw client rejects those sends. queue() includes held messages. removeQueued(id) cancels one. Held sends run in order after all answers and the reply finish. They live in memory and are discarded on stop or disposal. The client handles transcript persistence. Use the raw client for approvals requiring extra payloads.
+Use the adapter’s sendMessage during approvals. The raw client rejects those sends. queue() includes held messages. removeQueued(id) cancels one. Held sends run in order after all answers and the reply finish. If one fails, the rest wait for the next sendMessage. They live in memory and are discarded on stop or disposal. The client handles transcript persistence. Use the raw client for approvals requiring extra payloads.
 
 On an Apple M4 with Node 26.15.0, Vitest and jsdom, 50 one-character deltas at 20 ms intervals took 0.40 ms median and 2.24 ms maximum from connection yield to Solid effect. The 200 messages included 198 history entries of 256 characters each, the prompt and the reply. No DOM paint or network time was measured.
 

@@ -151,7 +151,7 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 - 상태는 `client.subscribeSnapshot`으로 받는다. 연결은 `onSettled`에서 `attach()`하고 정리할 때 `detach()`와 `dispose()`를 부른다.
 - **`structuredClone`을 쓰지 않는다.** 하위 에이전트 부분의 `stop()` 함수에서 오류가 난다. [clone.ts](reference/src/clone.ts)를 쓴다.
 - **승인은 `client.getInterrupts()`에서 id로 찾아 `resolveInterrupt(approved)`로 답한다.** `addToolApprovalResponse`는 1.0에서 없어졌다. 예전 예제를 따라 하지 않는다. 이미 닫힌 요청이면 `respond`가 `false`를 돌려준다.
-- 승인이 열려 있으면 원본 `client.sendMessage`는 오류를 던진다. 어댑터의 `sendMessage`는 입력을 보관했다가 모든 답을 보내고 실행이 끝나면 순서대로 전송한다. `removeQueued(id)`로 하나씩 지우거나 `stop()`으로 모두 비운다.
+- 승인이 열려 있으면 원본 `client.sendMessage`는 오류를 던진다. 어댑터의 `sendMessage`는 입력을 보관했다가 모든 답을 보내고 실행이 끝나면 순서대로 전송한다. `removeQueued(id)`로 하나씩 지우거나 `stop()`으로 모두 비운다. 보관한 메시지 하나가 실패하면 나머지는 남아 있다가 다음 `sendMessage` 때 순서대로 나간다. AI SDK의 줄과 같은 동작이다.
 - 승인이 여럿이면 클라이언트는 전부 답할 때까지 답을 붙들고 있고 메시지에는 표시하지 않는다. 그래서 어댑터가 답을 기억해 복사본에 넣는다. 한 번 답한 것은 바꿀 수 없다.
 - 서버는 요청의 `resume`과 `parentRunId`를 `chat()`에 넘겨야 승인 후 이어진다. 예제에 반드시 넣는다.
 
