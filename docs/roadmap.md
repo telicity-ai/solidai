@@ -48,7 +48,7 @@ flowchart LR
 | WP7c 사람의 차례 | `registry/agent/{approval,question,context-meter}.tsx` | WP6, 7a | 완료 (2026-12-28) |
 | WP8 사이트와 레지스트리 | `apps/www` | WP2 | 완료 (2026-12-28) |
 | WP9 P1 마무리 | 고치는 곳은 각 담당에게 맡긴다 | WP3, 4, 7, 8 | 구현과 자동 시험 완료 (2026-12-28). 실제 모델과 VoiceOver 확인이 남았다 |
-| WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 시작 전 |
+| WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 진행 중. 10c는 합쳤고 10a, 10b를 구현하고 있다 |
 | WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 시작 전 |
 | WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 시작 전 |
 
