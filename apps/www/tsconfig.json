@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "~/*": ["../../*"],
+      "ai": ["../../packages/ai-sdk/node_modules/ai"],
+      "@tanstack/ai-client": [
+        "../../packages/tanstack-ai/node_modules/@tanstack/ai-client"
+      ]
+    }
+  },
+  "include": ["src", "generated", "vite.config.ts"]
+}

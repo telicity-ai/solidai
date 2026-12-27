@@ -18,11 +18,11 @@ import { check, json, packages, registry } from "./registry.mjs"
 const item = process.argv[2]?.replace(/^@solidual\//, "")
 const data = registry()
 if (item === "probe") data.items.push(...registry("test/fixture").items)
-if (!data.items.some((i) => i.name === item))
+if (item !== "--all" && !data.items.some((i) => i.name === item))
   throw Error(`Unknown registry item: ${item}`)
 check(data.items)
 const temp = mkdtempSync(join(tmpdir(), "install-"))
-const app = join(temp, "app")
+
 const env = {
   PATH: process.env.PATH,
   HOME: temp,
@@ -35,10 +35,10 @@ const env = {
   npm_config_fetch_retries: "1",
   npm_config_ignore_scripts: "true",
 }
-let child
+const children = new Set()
 const servers = []
 function stop() {
-  if (child?.pid)
+  for (const child of children)
     try {
       process.kill(-child.pid, "SIGKILL")
     } catch (error) {
@@ -50,20 +50,24 @@ function stop() {
   }
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 })
 }
-setTimeout(() => {
-  console.error("Installation timed out")
-  stop()
-  process.exit(1)
-}, 180000).unref()
+setTimeout(
+  () => {
+    console.error("Installation timed out")
+    stop()
+    process.exit(1)
+  },
+  item === "--all" ? 720000 : 180000,
+).unref()
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => {
     stop()
     process.exit(130)
   })
-async function run(cmd, args, cwd = app) {
-  child = spawn(cmd, args, { cwd, env, stdio: "inherit", detached: true })
+async function run(cmd, args, cwd) {
+  const child = spawn(cmd, args, { cwd, env, stdio: "inherit", detached: true })
+  children.add(child)
   const [code] = await once(child, "exit")
-  child = undefined
+  children.delete(child)
   if (code !== 0) throw Error(`${cmd} failed: ${code}`)
 }
 async function listen(server) {
@@ -110,7 +114,6 @@ async function upload(base, id) {
   if (!result.ok) throw Error(await result.text())
 }
 async function main() {
-  mkdirSync(app)
   const base = await listen(
     await runServer({
       storage: join(temp, "storage"),
@@ -120,7 +123,6 @@ async function main() {
       log: { type: "stdout", level: "error" },
     }),
   )
-  writeFileSync(join(app, ".npmrc"), `@solidual:registry=${base}/\n`)
   await run("pnpm", ["-r", "run", "build"], process.cwd())
   for (const id of packages) await upload(base, id)
   const index = join(temp, "registry.json")
@@ -139,6 +141,25 @@ async function main() {
       res.end(readFileSync(join(temp, "r", req.url)))
     }),
   )
+  const queue =
+    item === "--all" ? data.items.map((entry) => entry.name) : [item]
+  async function worker() {
+    while (queue.length) {
+      const name = queue.shift()
+      await install(
+        name,
+        base,
+        process.env.TEST_SITE ? `${process.env.TEST_SITE}/r` : url,
+      )
+      console.log("Installed", name)
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker))
+}
+async function install(item, base, url) {
+  const app = join(temp, item)
+  mkdirSync(app)
+  writeFileSync(join(app, ".npmrc"), `@solidual:registry=${base}/\n`)
   const write = (path, value) =>
     writeFileSync(
       join(app, path),
@@ -201,8 +222,11 @@ async function main() {
     "vite.config.js",
     'import solid from "@solidjs/vite-plugin"; import tailwind from "@tailwindcss/vite"; export default {plugins:[tailwind(),solid()],resolve:{alias:{"~":import.meta.dirname+"/src"}}}',
   )
-  await run("npm", ["install"])
-  await run("shadcn", ["add", `@solidual/${item}`, "-y"])
+  await run("npm", ["install"], app)
+  const args = ["add", `@solidual/${item}`, "-y"]
+  if (process.env.TEST_SITE)
+    await run("npx", ["-y", "shadcn@4.24.1", ...args], app)
+  else await run("shadcn", args, app)
   for (const file of data.items.find((i) => i.name === item).files ?? []) {
     const installed = readdirSync(join(app, "src"), { recursive: true })
     if (
@@ -240,6 +264,7 @@ async function main() {
     await run(
       join(app, "node_modules/.bin", cmd),
       cmd === "vite" ? ["build"] : [],
+      app,
     )
   const cssDir = join(app, "dist/assets")
   if (

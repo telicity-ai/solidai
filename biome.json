@@ -5,6 +5,10 @@
       "scripts/**",
       "registry/**",
       "test/**",
+      "apps/**",
+      "!apps/www/generated",
+      "!apps/www/public",
+      "!apps/www/src/tokens.css",
       "*.ts",
       "*.tsx",
       "*.json",
@@ -30,6 +34,17 @@
           },
           "style": {
             "noNonNullAssertion": "off",
+            "useTemplate": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off",
             "useTemplate": "off"
           }
         }

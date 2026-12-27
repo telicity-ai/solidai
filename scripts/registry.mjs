@@ -14,7 +14,7 @@ export function registry(dir = "registry") {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "solidual",
-    homepage: "https://example.com",
+    homepage: new URL(process.env.SITE_URL ?? "http://localhost:4173").origin,
     items,
   }
 }

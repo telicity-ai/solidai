@@ -51,7 +51,7 @@ WP2에서 실패 글자용 `--failure`를 추가했다. shadcn 기본 빨강은 
 
 ### 5. 문서 사이트는 SolidStart 없이 만든다
 
-`@solidjs/start` 2.2.5는 `solid-js ^1.9.15`를 요구한다. Solid 2에서는 `@solidjs/vite-plugin` 3.0.1의 start 모드가 그 자리를 대신한다고 플러그인 README가 밝힌다. 여기에 `@solidjs/router` 2.0.1을 쓴다. 문서 확인.
+`@solidjs/start` 2.2.5는 `solid-js ^1.9.15`를 요구한다. Solid 2에서는 `@solidjs/vite-plugin` 3.0.1의 start 모드가 그 자리를 대신한다고 플러그인 README가 밝힌다. WP8에서 `@solidjs/router` 2.0.1의 `createRouter`로 시험했다. start 모드의 SSR 빌드가 내보낸 `handleRequest`를 경로마다 호출해 정적 HTML을 만든다. 정적 호스팅 서비스는 미정이다.
 
 ### 6. 단계를 나눈다
 
@@ -68,8 +68,8 @@ WP2에서 실패 글자용 `--failure`를 추가했다. shadcn 기본 빨강은 
 | 패키지 | 버전 | 용도 | 라이선스 | 확인 |
 |---|---|---|---|---|
 | `solid-js`, `@solidjs/web` | 2.0.6 | 기반. Node 22.12 이상 | MIT | 시험함 |
-| `@solidjs/vite-plugin` | 3.0.1 | 컴파일. Vite 8 이상 | MIT | 시험함(start 모드는 문서 확인) |
-| `@solidjs/router` | 2.0.1 | 문서 사이트 | MIT | 문서 확인 |
+| `@solidjs/vite-plugin` | 3.0.1 | 컴파일. Vite 8 이상 | MIT | start 모드까지 시험함 |
+| `@solidjs/router` | 2.0.1 | 문서 사이트 경로 매칭과 SSR | MIT | 시험함 |
 | `@kobalte/core` | 2.1.2 | 대화상자, 메뉴, 선택 등의 동작 | MIT | P1 부품 시험함 |
 | `ai` | 7.1.21 | `AbstractChat`, `ChatState` | Apache-2.0 | 시험함 |
 | `@tanstack/ai-client` | 1.6.0 | `ChatClient` | MIT | 시험함(`@tanstack/ai` 1.16.0 서버와 함께) |
@@ -140,5 +140,5 @@ WP2에서 실패 글자용 `--failure`를 추가했다. shadcn 기본 빨강은 
 | GitHub 조직과 저장소 주소 | 확인하지 않음 | 저장소를 공개하기 전 |
 | 도메인 | 목업과 예제는 `example.com` | 레지스트리를 공개하기 전 |
 | 라이선스 | MIT 제안. Apache-2.0에서 온 파일은 그대로 Apache-2.0 | 첫 배포 전 |
-| 문서 사이트 호스팅과 렌더링 방식 | 정적 배포로 시작 | WP8 |
+| 문서 사이트 호스팅 | 정적 파일과 404 페이지를 제공하는 서비스 | 공개 배포 전 |
 | 폴더 이름 | 아직 `solidcn`. T3 Code 프로젝트가 이 경로에 묶여 있어 바꾸지 않았다 | 급하지 않음 |

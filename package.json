@@ -13,7 +13,11 @@
     "test:reference": "npm install --prefix docs/reference --no-package-lock --no-audit --no-fund && npm test --prefix docs/reference",
     "registry": "node scripts/registry.mjs",
     "registry:check": "node scripts/registry.mjs --check",
-    "check": "pnpm build && pnpm types && pnpm lint && pnpm test && pnpm registry:check && pnpm test:reference"
+    "check": "pnpm build && pnpm types && pnpm lint && pnpm test && pnpm registry:check && pnpm test:reference",
+    "test:install:all": "node scripts/install.mjs --all",
+    "site:build": "node apps/www/generate.mjs && tsc -p apps/www && cd apps/www && vite build && node render.mjs",
+    "site": "pnpm site:build && node apps/www/serve.mjs",
+    "test:site": "node apps/www/test.mjs"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
@@ -44,6 +48,7 @@
     "@solidual/tanstack-ai": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "axe-core": "^4.14.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "@solidjs/router": "2.0.1"
   }
 }
