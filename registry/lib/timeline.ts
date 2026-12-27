@@ -75,19 +75,24 @@ export function pack(
   pixels?: number,
 ) {
   const min = pixels ? Math.min(1, 2 / pixels) : 0
-  const ends: number[] = []
+  const rowsTaken: { start: number; end: number }[] = []
   const bars = spans
     .map((span) => ({ span, time: interval(span, now) }))
     .sort((a, b) => a.time.start - b.time.start)
     .map(({ span, time }) => {
       const bar = position(time, scale)
       const left = Math.min(bar.left, 1 - min)
-      let row = ends.findIndex((end) => end <= left)
-      if (row < 0) row = ends.length
-      ends[row] = left + Math.max(min, bar.width)
+      // A bar that only touches the last one through its minimum width stays on
+      // the row while both can be seen, so new work does not make the lane jump.
+      let row = rowsTaken.findIndex(
+        (last) =>
+          last.end <= left || (last.end <= left + min && last.start < left),
+      )
+      if (row < 0) row = rowsTaken.length
+      rowsTaken[row] = { start: left, end: left + Math.max(min, bar.width) }
       return { span, time, row }
     })
-  return { bars, rows: Math.max(1, ends.length) }
+  return { bars, rows: Math.max(1, rowsTaken.length) }
 }
 
 export function ownTime(span: Span, now?: number) {

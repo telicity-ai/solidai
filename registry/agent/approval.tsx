@@ -162,12 +162,15 @@ export function Approval(p: ApprovalProps) {
           class={cn(
             swap,
             top,
-            "font-normal",
+            "items-start font-normal",
             p.state === "failed" && "text-failure",
             !c.special() && "[[data-slot=approval-result]~&]:invisible",
           )}
         >
-          <StateIcon state={p.state === "waiting" ? "running" : p.state} />
+          <StateIcon
+            state={p.state === "waiting" ? "running" : p.state}
+            class="mt-0.5"
+          />
           <Stack
             values={[
               "waiting",
@@ -345,7 +348,7 @@ export function ApprovalResult(
       )}
       {...omit(p, "class", "title", "note", "children")}
     >
-      <StateIcon state={c.state()} />
+      <StateIcon state={c.state()} class="mt-0.5" />
       <div>
         {p.title || c.label(c.state())}
         <Show when={p.note}>

@@ -59,7 +59,7 @@ for (const mode of ["light", "dark", "neutral", "dark neutral"]) {
     const bars = [...host.querySelectorAll("[data-slot=lane-bar]")].map((e) =>
       e.getBoundingClientRect(),
     )
-    expect(new Set(bars.map((r) => r.top)).size).toBe(6)
+    expect(new Set(bars.map((r) => r.top)).size).toBe(5)
     const track = host
       .querySelector("[data-slot=lane-track]")
       ?.getBoundingClientRect()

@@ -7,6 +7,7 @@ import {
   Approval,
   ApprovalNote,
   ApprovalPreview,
+  ApprovalResult,
   ApprovalTitle,
 } from "~/registry/agent/approval"
 import { cn } from "~/registry/lib/cn"
@@ -14,6 +15,8 @@ import { cn } from "~/registry/lib/cn"
 export interface RequestCardData extends StepRequest {
   title: string
   command: string
+  /** What happened, once it is known: "Ran the migration". */
+  result?: string
   state: StepState
 }
 export function RequestCard(p: {
@@ -29,6 +32,14 @@ export function RequestCard(p: {
       <ApprovalTitle>{p.item.title}</ApprovalTitle>
       <ApprovalPreview>{p.item.command}</ApprovalPreview>
       <ApprovalNote>{p.item.note}</ApprovalNote>
+      <ApprovalResult
+        title={p.item.result ?? p.item.title}
+        note={
+          p.item.result
+            ? undefined
+            : p.item.state.charAt(0).toUpperCase() + p.item.state.slice(1)
+        }
+      />
     </Approval>
   )
 }

@@ -65,6 +65,8 @@ export default function Example() {
             run.state = "running"
             const span = run.spans.find((s) => s.id === item.id)
             if (span) {
+              // Orange means "your turn", so an answered wait is done.
+              span.state = "done"
               span.endedAt = at
               run.spans.push({
                 id: `${item.id}-next`,

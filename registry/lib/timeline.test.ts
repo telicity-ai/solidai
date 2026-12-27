@@ -31,7 +31,12 @@ test("instants, invalid clocks and live edges", () => {
   expect(
     pack([s(1, 1), s(1, 1), s(0, 1)], { start: 0, end: 1 }, undefined, 200)
       .rows,
-  ).toBe(3)
+  ).toBe(2)
+})
+test("work that starts as the last one ends stays on its row", () => {
+  const scale = { start: 0, end: 100 }
+  expect(pack([s(0, 100), s(100, 100)], scale, undefined, 200).rows).toBe(1)
+  expect(pack([s(0, 100), s(90, 100)], scale, undefined, 200).rows).toBe(2)
 })
 test("own time excludes the clipped union, ties go to earliest start", () => {
   const a = s(0, 20, [
