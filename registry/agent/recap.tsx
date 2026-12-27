@@ -74,7 +74,7 @@ export function Recap(p: RecapProps) {
                 data-state={state}
                 class={cn(
                   style,
-                  "min-h-8 cursor-pointer rounded-option focus-visible:outline-2 pointer-coarse:min-h-11 pointer-fine:hover:bg-muted",
+                  "min-h-8 cursor-pointer rounded-option focus-visible:outline-2 pointer-coarse:min-h-11 pointer-fine:hover:bg-muted pointer-fine:hover:not-data-[state=failed]:text-foreground",
                 )}
                 onClick={(e) => {
                   if (!e.defaultPrevented) p.onOpen?.(state)

@@ -226,7 +226,7 @@ export function AgentInbox(p: AgentInboxProps) {
                   class={cn(
                     "min-w-0 flex-1 truncate",
                     state() === "done" &&
-                      "text-muted-foreground group-aria-current/row:text-foreground",
+                      "text-muted-foreground group-hover/row:text-foreground group-aria-current/row:text-foreground",
                   )}
                   title={run().title}
                 >
@@ -238,7 +238,7 @@ export function AgentInbox(p: AgentInboxProps) {
                     state() === "waiting" && "text-foreground",
                     state() === "failed"
                       ? "text-failure"
-                      : "group-aria-current/row:text-foreground",
+                      : "group-hover/row:text-foreground group-aria-current/row:text-foreground",
                   )}
                 >
                   {p.labels?.[state()] ??

@@ -92,7 +92,7 @@ export function AgentTree(p: AgentTreeProps) {
                 class={cn(
                   "min-w-0 flex-1 truncate",
                   state() === "done" &&
-                    "text-muted-foreground group-aria-selected/row:text-foreground",
+                    "text-muted-foreground group-hover/row:text-foreground group-aria-selected/row:text-foreground",
                 )}
                 title={row().label}
               >
@@ -104,7 +104,7 @@ export function AgentTree(p: AgentTreeProps) {
                   state() === "waiting" && "text-foreground",
                   state() === "failed"
                     ? "text-failure"
-                    : "group-aria-selected/row:text-foreground",
+                    : "group-hover/row:text-foreground group-aria-selected/row:text-foreground",
                 )}
               >
                 {p.labels?.[state()] ??

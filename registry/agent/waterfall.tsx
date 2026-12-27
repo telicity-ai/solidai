@@ -137,7 +137,7 @@ export function Waterfall(p: WaterfallProps) {
                 </div>
                 <div class="flex flex-wrap items-center gap-x-1 text-xs wrap-anywhere">
                   <StateIcon state={state()} class="size-3" />
-                  <span class="text-muted-foreground group-aria-selected/row:text-foreground">
+                  <span class="text-muted-foreground group-hover/row:text-foreground group-aria-selected/row:text-foreground">
                     {p.labels?.[state()] ??
                       state().charAt(0).toUpperCase() + state().slice(1)}
                   </span>

@@ -94,7 +94,7 @@ export function Command(p: CommandProps) {
               {item.rawValue.name}
             </K.ItemLabel>
             <Show when={item.rawValue.hint}>
-              <K.ItemDescription class="text-muted-foreground">
+              <K.ItemDescription class="text-muted-foreground group-data-first/item:text-foreground group-hover/item:text-foreground group-focus/item:text-foreground">
                 {item.rawValue.hint}
               </K.ItemDescription>
             </Show>
@@ -137,7 +137,7 @@ export function CommandItem(p: ComponentProps<typeof K.Item<"li">>) {
     <K.Item
       data-slot="command-item"
       class={cn(
-        "flex min-h-9 cursor-pointer items-center gap-2 rounded-option px-3 py-1.5 wrap-anywhere pointer-coarse:min-h-11 data-disabled:opacity-40 aria-selected:font-semibold data-first:bg-muted pointer-fine:hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2",
+        "group/item flex min-h-9 cursor-pointer items-center gap-2 rounded-option px-3 py-1.5 wrap-anywhere pointer-coarse:min-h-11 data-disabled:opacity-40 aria-selected:font-semibold data-first:bg-muted pointer-fine:hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2",
         p.class as ClassValue,
       )}
       {...omit(p, "class")}
