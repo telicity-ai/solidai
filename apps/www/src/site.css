@@ -1007,8 +1007,8 @@ h1 {
   overflow: hidden;
 }
 /* A component that is its own card does not need another one around it. */
-.sample.card:has(> .shadow-card),
-.sample.card:has(> * > .shadow-card) {
+.sample.card:has(> .rounded-card),
+.sample.card:has(> * > .rounded-card) {
   padding: 0;
   overflow: visible;
   background: none;
