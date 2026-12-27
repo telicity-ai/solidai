@@ -17,7 +17,11 @@
     "test:install:all": "node scripts/install.mjs --all",
     "site:build": "node apps/www/generate.mjs && tsc -p apps/www && cd apps/www && vite build && node render.mjs",
     "site": "pnpm site:build && node apps/www/serve.mjs",
-    "test:site": "node apps/www/test.mjs"
+    "test:site": "node apps/www/test.mjs",
+    "test:quickstart": "node scripts/quickstart.mjs",
+    "example:registry": "node scripts/quickstart.mjs registry",
+    "example:ai-sdk": "node scripts/quickstart.mjs ai-sdk",
+    "example:tanstack-ai": "node scripts/quickstart.mjs tanstack-ai"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",

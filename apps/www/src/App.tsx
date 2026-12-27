@@ -204,9 +204,12 @@ function Docs() {
         </div>
         <div>
           <p>Reference</p>
-          {docs.slice(2).map((d) => (
-            <a href={"#" + d.id}>{d.title}</a>
-          ))}
+          {docs
+            .slice(2)
+            .filter((d) => !d.title.includes(" / "))
+            .map((d) => (
+              <a href={"#" + d.id}>{d.title}</a>
+            ))}
         </div>
       </aside>
       <article>
@@ -218,15 +221,13 @@ function Docs() {
         {docs.map((d) => (
           <section>
             <h2 id={d.id}>{d.title}</h2>
-            <p class="mut mb-4">{d.text}</p>
+            {d.text && <p class="mut mb-4">{d.text}</p>}
             {d.code &&
-              (d.lang === "sh" ? (
+              (d.lang === "sh" && !d.code.includes("\n") ? (
                 <Command code={d.code} />
               ) : (
                 <CodeBlock
-                  title={
-                    d.lang === "json" ? "components.json" : d.id + "." + d.lang
-                  }
+                  title={d.title.split(" / ")[1] ?? "components.json"}
                   code={d.code}
                   lang={d.lang}
                 />
