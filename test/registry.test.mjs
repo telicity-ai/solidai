@@ -29,3 +29,11 @@ test("여러 줄 타입과 하위 경로, 동적 import를 검사한다", () => 
       ),
     ).toThrow("dependencies")
 })
+test("Solid는 의존성에 적지 않는다", () => {
+  const source = "import 'solid-js'; import '@solidjs/web'"
+  check([{ ...probe, dependencies: [] }], () => source)
+  for (const name of ["solid-js", "solid-js@2", "@solidjs/web"])
+    expect(() =>
+      check([{ ...probe, dependencies: [name] }], () => source),
+    ).toThrow("must not list Solid")
+})

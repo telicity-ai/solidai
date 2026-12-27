@@ -119,7 +119,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
       "type": "registry:component",
       "title": "Trace",
       "description": "The line every step is built on",
-      "dependencies": ["solid-js", "@solidjs/web", "clsx", "@solidual/core", "@kobalte/core"],
+      "dependencies": ["clsx", "@solidual/core", "@kobalte/core"],
       "registryDependencies": ["@solidual/tokens", "@solidual/cn", "@solidual/icon", "@solidual/collapsible"],
       "files": [
         { "path": "registry/agent/trace.tsx", "type": "registry:component", "target": "@components/agent/trace.tsx" }
@@ -135,7 +135,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 
 1. **서로를 부를 때는 `~/registry/ui/button`처럼 쓴다.** 설치할 때 CLI가 `~/components/ui/button`으로 바꾼다.
 2. **import한 레지스트리 파일은 빠짐없이 `registryDependencies`에 적는다.** 같은 설치에 포함된 파일만 경로가 바뀐다. `@solidual/cn`을 빠뜨리면 사용자 코드에 `~/registry/lib/cn`이 그대로 남아 깨진다. 이 검사는 스크립트로 만들어 CI에서 돌린다(WP0).
-3. npm 패키지는 `dependencies`에 적는다.
+3. npm 패키지는 `dependencies`에 적는다. `solid-js`와 `@solidjs/web`은 적지 않는다. 사용자 프로젝트에 이미 있고, 적으면 설치할 때 버전이 바뀔 수 있다.
 4. 에이전트 컴포넌트는 `target: "@components/agent/<이름>.tsx"`, 기본 부품은 `type: "registry:ui"`로 두고 target을 쓰지 않는다.
 5. 한 컴포넌트는 한 파일이다. 파일 이름, 항목 이름, 문서 주소가 같은 kebab-case를 쓴다.
 6. 색이나 움직임 토큰을 쓰면 `@solidual/tokens`를 의존성에 넣는다.

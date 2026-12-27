@@ -228,13 +228,13 @@ importers:
         specifier: ^2
         version: 2.1.1
       jsdom:
-        specifier: latest
+        specifier: 31.3.0
         version: 31.3.0
       lucide:
         specifier: 1.96.0
         version: 1.96.0
       oxc-parser:
-        specifier: latest
+        specifier: 0.164.0
         version: 0.164.0
       playwright:
         specifier: 1.65.2

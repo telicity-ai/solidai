@@ -18,6 +18,8 @@ export function registry(dir = "registry") {
     items,
   }
 }
+const solid = /^(solid-js|@solidjs\/web)(?=[@/]|$)/
+
 function imports(path, source) {
   const { program, errors } = parseSync(path, source)
   if (errors.length) throw Error(`${path}: ${errors[0].message}`)
@@ -42,6 +44,9 @@ export function check(items, read = (path) => readFileSync(path, "utf8")) {
       throw Error(`Duplicate name: ${item.name}`)
     names.add(item.name)
     if (!item.description?.trim()) throw Error(`${item.name}: description`)
+    // The project already has Solid. Listing it would let an install change its version.
+    if (item.dependencies?.some((dep) => solid.test(dep)))
+      throw Error(`${item.name}: dependencies must not list Solid`)
     for (const f of item.files ?? []) owners.set(strip(f.path), item.name)
   }
   for (const item of items)
@@ -49,7 +54,7 @@ export function check(items, read = (path) => readFileSync(path, "utf8")) {
       if (!/\.[jt]sx?$/.test(path)) continue
       for (const id of imports(path, read(path))) {
         if (!id) throw Error(`${path}: expected literal import`)
-        if (id.startsWith(".")) continue
+        if (id.startsWith(".") || solid.test(id)) continue
         if (id.startsWith("~/registry/")) {
           const owner = owners.get(strip(id.slice(2)))
           if (

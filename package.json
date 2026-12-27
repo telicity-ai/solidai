@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
-    "jsdom": "latest",
+    "jsdom": "31.3.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2",
@@ -36,7 +36,7 @@
     "@vitest/browser-playwright": "5.1.2",
     "playwright": "1.65.2",
     "verdaccio": "^6",
-    "oxc-parser": "latest",
+    "oxc-parser": "0.164.0",
     "@solidual/core": "workspace:*",
     "@solidual/markdown": "workspace:*",
     "@solidual/primitives": "workspace:*",
