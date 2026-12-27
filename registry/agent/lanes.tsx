@@ -122,7 +122,7 @@ export function Lanes(p: LanesProps) {
                         when={lane().state}
                         fallback={summary(lane().spans)}
                       >
-                        {(state) => label(state())}
+                        {(state) => <span>{label(state())}</span>}
                       </Show>
                     </div>
                   </div>
