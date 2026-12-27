@@ -1,0 +1,19 @@
+{
+  "name": "block-frame",
+  "type": "registry:component",
+  "description": "Shared layout and request card for blocks.",
+  "dependencies": ["@solidual/core", "clsx"],
+  "registryDependencies": [
+    "@solidual/agent-inbox",
+    "@solidual/approval",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/block-frame.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/block-frame.tsx"
+    }
+  ]
+}
