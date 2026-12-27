@@ -1,0 +1,116 @@
+import type { Span, StepState } from "@solidual/core"
+
+type Interval = { start: number; end: number }
+const elapsed = (a: number, b: number) => Math.min(Number.MAX_VALUE, b - a)
+
+export function interval(span: Span, now?: number): Interval {
+  const start = Number.isFinite(span.startedAt) ? span.startedAt : 0
+  const end = span.endedAt ?? now
+  return {
+    start,
+    end:
+      end !== undefined && Number.isFinite(end) ? Math.max(start, end) : start,
+  }
+}
+
+export function axis(spans: readonly Span[], now?: number): Interval {
+  let start = Infinity,
+    end = -Infinity
+  for (const span of spans) {
+    const t = interval(span, now)
+    start = Math.min(start, t.start)
+    end = Math.max(end, t.end)
+  }
+  return spans.length ? { start, end } : { start: 0, end: 0 }
+}
+
+export const duration = (t: Interval) => elapsed(t.start, t.end)
+
+export function position(t: Interval, scale: Interval) {
+  // Subtract before dividing to preserve millisecond offsets from epoch times.
+  const divisor = Number.isFinite(scale.end - scale.start) ? 1 : 2
+  const origin = scale.start / divisor
+  const range = scale.end / divisor - origin
+  const at = (time: number) =>
+    range ? Math.max(0, Math.min(1, (time / divisor - origin) / range)) : 0
+  const left = at(t.start)
+  return { left, width: Math.max(0, at(t.end) - left) }
+}
+
+export function barStyle(t: Interval, scale: Interval) {
+  const bar = position(t, scale)
+  return {
+    left: `min(${bar.left * 100}%, calc(100% - 2px))`,
+    width: `max(2px, ${bar.width * 100}%)`,
+  }
+}
+
+export function barClass(state: StepState) {
+  return {
+    running: "bg-foreground",
+    waiting: "bg-waiting",
+    failed: "bg-failure",
+    done: "bg-fill-strong",
+    queued: "bg-fill-strong",
+    stopped: "bg-fill-strong",
+  }[state]
+}
+
+export function pack(
+  spans: readonly Span[],
+  scale: Interval,
+  now?: number,
+  pixels?: number,
+) {
+  const min = pixels ? Math.min(1, 2 / pixels) : 0
+  const ends: number[] = []
+  const bars = spans
+    .map((span) => ({ span, time: interval(span, now) }))
+    .sort((a, b) => a.time.start - b.time.start)
+    .map(({ span, time }) => {
+      const bar = position(time, scale)
+      const left = Math.min(bar.left, 1 - min)
+      let row = ends.findIndex((end) => end <= left)
+      if (row < 0) row = ends.length
+      ends[row] = left + Math.max(min, bar.width)
+      return { span, time, row }
+    })
+  return { bars, rows: Math.max(1, ends.length) }
+}
+
+export function ownTime(span: Span, now?: number) {
+  const parent = interval(span, now)
+  const children =
+    span.spans
+      ?.map((s) => interval(s, now))
+      .sort((a, b) => a.start - b.start) ?? []
+  let cursor = parent.start,
+    own = 0
+  for (const child of children) {
+    if (child.start >= parent.end) break
+    if (child.start > cursor) own += elapsed(cursor, child.start)
+    cursor = Math.max(cursor, child.end)
+  }
+  return Math.min(
+    Number.MAX_VALUE,
+    own + Math.max(0, elapsed(cursor, parent.end)),
+  )
+}
+
+// Pass the flattened list, including hidden rows.
+export function slowest(spans: readonly Span[], now?: number) {
+  if (spans.length < 2) return
+  let best: Span | undefined,
+    max = 0
+  for (const span of spans) {
+    const time = ownTime(span, now)
+    if (
+      time > max ||
+      (best && time === max && interval(span).start < interval(best).start)
+    ) {
+      best = span
+      max = time
+    }
+  }
+  return best
+}
