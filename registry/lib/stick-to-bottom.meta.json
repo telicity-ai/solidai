@@ -1,0 +1,13 @@
+{
+  "name": "stick-to-bottom",
+  "type": "registry:lib",
+  "description": "Follow output until the reader scrolls up",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/stick-to-bottom.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

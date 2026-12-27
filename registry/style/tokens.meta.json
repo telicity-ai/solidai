@@ -17,7 +17,15 @@
       "shade-soft": "rgb(17 17 20 / .04)",
       "shade": "rgb(17 17 20 / .05)",
       "shade-deep": "rgb(17 17 20 / .1)",
-      "shade-live": "rgb(194 65 12 / .35)"
+      "shade-live": "rgb(194 65 12 / .35)",
+      "ansi-black": "#222222",
+      "ansi-red": "#b91c1c",
+      "ansi-green": "#166534",
+      "ansi-yellow": "#854d0e",
+      "ansi-blue": "#1d4ed8",
+      "ansi-magenta": "#86198f",
+      "ansi-cyan": "#155e75",
+      "ansi-white": "#525252"
     },
     "dark": {
       "waiting": "#ff9a5c",
@@ -33,7 +41,15 @@
       "shade-soft": "transparent",
       "shade": "transparent",
       "shade-deep": "transparent",
-      "shade-live": "transparent"
+      "shade-live": "transparent",
+      "ansi-black": "#d4d4d4",
+      "ansi-red": "#fca5a5",
+      "ansi-green": "#86efac",
+      "ansi-yellow": "#fde047",
+      "ansi-blue": "#93c5fd",
+      "ansi-magenta": "#f0abfc",
+      "ansi-cyan": "#67e8f9",
+      "ansi-white": "#f5f5f5"
     },
     "theme": {
       "shadow-card": "0 0 0 1px var(--border), 0 1px 2px var(--shade-soft), 0 6px 16px -8px var(--shade-deep)",

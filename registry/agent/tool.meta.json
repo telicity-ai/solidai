@@ -1,0 +1,19 @@
+{
+  "name": "tool",
+  "type": "registry:component",
+  "description": "A call, its result or its error",
+  "dependencies": ["@solidual/core", "clsx"],
+  "registryDependencies": [
+    "@solidual/trace",
+    "@solidual/button",
+    "@solidual/cn",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/tool.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/tool.tsx"
+    }
+  ]
+}

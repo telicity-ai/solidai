@@ -185,10 +185,10 @@ interface TerminalProps { command: string; output: string; state: StepState; exi
 Work handed to another agent
 
 ```ts
-interface SubagentProps { step: Step; onOpen?: (id: string) => void }
+interface SubagentProps { step: Step; onOpen?: (id: string) => void; renderStep?: TraceProps["renderStep"] }
 ```
 
-제목은 이름과 하는 일("Researcher is reading docs"), 옆에 걸린 시간. 펼치면 `step.steps`가 Trace로 나온다. 안쪽 단계가 `waiting`이면 바깥도 `waiting`으로 보인다(`summarize`). 접혀 있어도 사람이 필요한 것을 놓치지 않게 한다.
+제목은 이름과 하는 일("Researcher is reading docs"), 옆에 걸린 시간. 펼치면 `step.steps`가 Trace로 나온다. 안쪽 단계가 `waiting`이면 바깥도 `waiting`으로 보인다(`summarize`). 접혀 있어도 사람이 필요한 것을 놓치지 않게 한다. `renderStep`은 안쪽 Trace로 넘긴다. 하위 에이전트의 승인에 답하려면 필요하다.
 
 ## Your turn
 

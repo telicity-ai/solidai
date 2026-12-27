@@ -179,6 +179,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 | `waiting` | your-turn | `#c2410c` | `#ff9a5c` | 사람이 답할 차례 |
 | `waiting-tint` | your-turn-tint | `#fff3ea` | `#33211a` | 그 배지의 바탕 |
 | `failure` | failure | `#c01c28` | `#ff8088` | 테마 없이도 읽히는 실패 글자 |
+| `ansi-black` 등 8개 | 없음 | `tokens.meta.json` | `tokens.meta.json` | Terminal의 ANSI 기본색 |
 | `failure-tint` | failure-tint | `#fdeeef` | `#351c20` | 실패 배지, 지운 줄 |
 | `added` | added | `#0a6640` | `#7fd6ab` | 추가한 줄의 글자 |
 | `added-tint` | added-tint | `#e9f7ef` | `#16291f` | 추가한 줄의 바탕 |
