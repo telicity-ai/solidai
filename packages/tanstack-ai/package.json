@@ -21,10 +21,13 @@
     "build": "node ../../scripts/build.mjs"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.6",
-    "@tanstack/ai-client": "^1.6.0"
+    "@tanstack/ai-client": "^1.6.0",
+    "solid-js": "^2.0.6"
   },
   "dependencies": {
     "@solidual/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@tanstack/ai": "1.16.0"
   }
 }
