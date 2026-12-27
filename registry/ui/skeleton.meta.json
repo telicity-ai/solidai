@@ -1,0 +1,13 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "description": "Reserve space while loading.",
+  "dependencies": ["clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/skeleton.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

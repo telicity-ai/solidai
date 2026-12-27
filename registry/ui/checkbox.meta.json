@@ -1,0 +1,17 @@
+{
+  "name": "checkbox",
+  "type": "registry:ui",
+  "description": "Toggle a selection.",
+  "dependencies": ["lucide", "clsx", "@kobalte/core@2.1.2"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/icon",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/checkbox.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

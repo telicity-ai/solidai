@@ -1,0 +1,13 @@
+{
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "description": "Scroll long content.",
+  "dependencies": ["clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/scroll-area.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

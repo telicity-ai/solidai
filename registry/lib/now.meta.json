@@ -1,0 +1,13 @@
+{
+  "name": "now",
+  "type": "registry:lib",
+  "description": "Show a clock while work is active.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/lib/now.ts",
+      "type": "registry:lib"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "icon",
+  "type": "registry:ui",
+  "description": "Draw a Lucide outline.",
+  "dependencies": ["lucide", "clsx"],
+  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "files": [
+    {
+      "path": "registry/ui/icon.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "input-group",
+  "type": "registry:ui",
+  "description": "Put controls in one fieldset.",
+  "dependencies": ["clsx"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/button",
+    "@solidual/textarea",
+    "@solidual/tokens"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/input-group.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}
