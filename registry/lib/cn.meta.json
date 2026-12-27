@@ -1,0 +1,7 @@
+{
+  "name": "cn",
+  "type": "registry:lib",
+  "description": "Merge classes with custom Tailwind tokens.",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
+}

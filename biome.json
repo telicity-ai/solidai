@@ -1,0 +1,17 @@
+{
+  "files": {
+    "includes": [
+      "packages/**",
+      "scripts/**",
+      "registry/**",
+      "test/**",
+      "*.ts",
+      "*.tsx",
+      "*.json",
+      "!!**/dist",
+      "!registry.json"
+    ]
+  },
+  "formatter": { "indentStyle": "space" },
+  "javascript": { "formatter": { "semicolons": "asNeeded" } }
+}

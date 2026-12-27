@@ -4,7 +4,7 @@
 
 Agent UI components for Solid 2. Copy the source into your project and change anything.
 
-> Nothing is released yet. This repository holds the plan, the design system, an interface mockup and tested reference code.
+> Nothing is released yet. The workspace and installation tests are ready. Package APIs are still under development.
 
 - **See it:** open [mockup/index.html](mockup/index.html) in a browser.
 - **Build it:** start with [AGENTS.md](AGENTS.md). The documentation is in Korean.
@@ -20,3 +20,15 @@ Agent UI components for Solid 2. Copy the source into your project and change an
 | [docs/components.md](docs/components.md) | 23 primitives, 37 components, 4 blocks |
 | [docs/roadmap.md](docs/roadmap.md) | Work packages, order and definition of done |
 | [docs/reference](docs/reference) | Code that was run and tested |
+
+## 개발
+
+Node 24와 pnpm 12.31.0에서 `pnpm install`을 실행한다. pnpm이 없으면 명령마다 `pnpm` 대신 `npx -y pnpm@12.31.0`을 쓴다. Chromium이 없으면 `pnpm exec playwright install --no-shell chromium`으로 준비한다.
+
+- `pnpm check`는 패키지와 예제 빌드, 타입, Biome, Vitest, 레지스트리 검사와 참고 코드 시험을 돌린다. 참고 코드 의존성은 npm으로 따로 설치한다.
+- `pnpm demo`는 `registry/**/*.demo.tsx`의 기본 내보내기를 그린다. 설명은 같은 이름의 `.doc.md`에 둔다.
+- `pnpm registry`는 `.meta.json`을 모아 `registry.json`을 만든다. `pnpm registry:check`로 이름, 설명, 의존성을 확인한다.
+- `pnpm test:install cn`은 임시 프로젝트에 소스를 설치한다. `cn` 대신 `probe`를 주면 로컬 npm 패키지와 경로 치환도 시험한다. 외부 의존성을 받으려면 인터넷 연결이 필요하다.
+- `*.browser.test.tsx`는 Chromium에서, 일반 `*.test.tsx`는 jsdom에서 실행한다. 경고가 예상되면 시험 안에서 `~/test/setup`의 `expectWarning(/경고 코드/)`을 한 번 호출한다.
+
+다섯 패키지는 버전을 함께 올린다. 0.x에서는 마이너 버전에서도 공개 API가 바뀔 수 있다.

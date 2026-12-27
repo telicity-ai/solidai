@@ -1,6 +1,6 @@
 # 저장소 구조와 공통 규칙
 
-아직 만들지 않은 구조다. WP0이 이 모양으로 만든다([roadmap.md](roadmap.md)).
+WP0에서 만든 골격이다. 문서 사이트는 WP8에서 만든다([roadmap.md](roadmap.md)).
 
 ## 전체 모양
 
@@ -98,12 +98,14 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
   "items": [
     {
       "name": "cn",
+      "description": "Merge classes with custom Tailwind tokens.",
       "type": "registry:lib",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
     },
     {
       "name": "tokens",
+      "description": "Add colors, radii and motion tokens.",
       "type": "registry:style",
       "cssVars": {
         "theme": { "radius-card": "20px", "animate-shimmer": "shimmer 1.8s linear infinite" },
@@ -117,7 +119,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
       "type": "registry:component",
       "title": "Trace",
       "description": "The line every step is built on",
-      "dependencies": ["@solidual/core", "@kobalte/core"],
+      "dependencies": ["solid-js", "@solidjs/web", "clsx", "@solidual/core", "@kobalte/core"],
       "registryDependencies": ["@solidual/tokens", "@solidual/cn", "@solidual/icon", "@solidual/collapsible"],
       "files": [
         { "path": "registry/agent/trace.tsx", "type": "registry:component", "target": "@components/agent/trace.tsx" }

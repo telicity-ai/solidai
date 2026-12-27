@@ -1,0 +1,20 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx -y pnpm@12.31.0 install --frozen-lockfile
+      - run: npx -y pnpm@12.31.0 exec playwright install --with-deps --no-shell chromium
+      - run: npx -y pnpm@12.31.0 check
+      - run: npx -y pnpm@12.31.0 test:install cn
+      - run: npx -y pnpm@12.31.0 test:install probe

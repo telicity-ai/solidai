@@ -1,0 +1,8 @@
+{
+  "name": "probe",
+  "type": "registry:lib",
+  "description": "Installation fixture",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": ["@solidual/cn"],
+  "files": [{ "path": "test/fixture/probe.ts", "type": "registry:lib" }]
+}

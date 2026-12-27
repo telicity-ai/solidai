@@ -1,0 +1,33 @@
+{
+  "name": "@solidual/primitives",
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./message-scroller": {
+      "types": "./dist/message-scroller.d.ts",
+      "solid": "./dist/message-scroller.jsx",
+      "default": "./dist/message-scroller.js"
+    },
+    "./questionnaire": {
+      "types": "./dist/questionnaire.d.ts",
+      "solid": "./dist/questionnaire.jsx",
+      "default": "./dist/questionnaire.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.6",
+    "@solidjs/web": "^2.0.6"
+  }
+}

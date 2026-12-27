@@ -1,0 +1,30 @@
+{
+  "name": "@solidual/tanstack-ai",
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.6",
+    "@tanstack/ai-client": "^1.6.0"
+  },
+  "dependencies": {
+    "@solidual/core": "workspace:*"
+  }
+}
