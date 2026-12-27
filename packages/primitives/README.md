@@ -26,7 +26,13 @@ children in vertical order. Set aria-busy on Content while streaming.
 Open at start, end or last-anchor. The last option shows the last question with
 a peek above it, or the end if its reply fits. An appended anchor reserves space
 until the answer fills the viewport. With autoScroll, growth then follows the
-end. Scroll up to pause. Return to the end to resume.
+end. Scroll up to pause. Return to the end to resume. A shorter reply can move
+the bottom up without stopping follow mode. Input pauses automatic movement
+while the browser scrolls. If the viewport stays put, the previous mode resumes.
+You can scroll inside a code block or move the caret in a text field.
+During an automatic jump to the end, the viewport applies the first cancelable
+upward pixel wheel delta itself. This keeps a pending jump from swallowing
+the gesture in WebKit. Nested scroll areas get the wheel first.
 
 Root and Viewport expose data-pending-scroll before positioning,
 data-autoscrolling during a jump and data-scrollable with space-separated
@@ -49,6 +55,14 @@ Call hooks inside Provider. Each returns an accessor.
 Adapted from @shadcn/react 0.3.1. Named functions, accessors, as and spacerClass
 fit Solid. Viewport sets overflow-anchor to none. We restore the first visible
 row from its saved offset before paint so browsers without anchoring work too.
+During a resize we correct the position in ResizeObserver, keeping any user
+movement since the last sample. After a correction we resume observing the
+log on the next frame to avoid resize loops. With content-visibility auto,
+the scroller temporarily sets nearby rows to visible (up to 40 on each side
+of the first visible row). This measures them before their estimated heights
+can cause a jump. It restores their inline value as they leave that window
+or the viewport unmounts.
+
 The spacer sits after the log to avoid observer feedback. Keep it in normal
 flow. Smooth motion uses a cancellable 180 ms animation. Missing IDs return
 false immediately so callers can retry after mount.
