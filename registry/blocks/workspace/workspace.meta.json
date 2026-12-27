@@ -1,0 +1,34 @@
+{
+  "name": "workspace",
+  "type": "registry:block",
+  "description": "One agent, its plan and its changes.",
+  "dependencies": ["@solidual/core"],
+  "registryDependencies": [
+    "@solidual/block-frame",
+    "@solidual/context-meter",
+    "@solidual/diff",
+    "@solidual/file-tree",
+    "@solidual/message",
+    "@solidual/message-scroller",
+    "@solidual/plan",
+    "@solidual/prompt-input",
+    "@solidual/reasoning",
+    "@solidual/stream-text",
+    "@solidual/subagent",
+    "@solidual/tokens",
+    "@solidual/tool",
+    "@solidual/trace"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/workspace/workspace.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/workspace/workspace.tsx"
+    },
+    {
+      "path": "registry/blocks/workspace/data.ts",
+      "type": "registry:component",
+      "target": "@components/blocks/workspace/data.ts"
+    }
+  ]
+}
