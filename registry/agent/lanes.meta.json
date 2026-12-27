@@ -1,0 +1,19 @@
+{
+  "name": "lanes",
+  "type": "registry:component",
+  "description": "Who worked when",
+  "dependencies": ["@solidual/core", "clsx"],
+  "registryDependencies": [
+    "@solidual/cn",
+    "@solidual/tokens",
+    "@solidual/timeline",
+    "@solidual/now"
+  ],
+  "files": [
+    {
+      "path": "registry/agent/lanes.tsx",
+      "type": "registry:component",
+      "target": "@components/agent/lanes.tsx"
+    }
+  ]
+}
