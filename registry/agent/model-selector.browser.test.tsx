@@ -99,6 +99,8 @@ test("search 200 options, keep a failed query, and return focus after retry", as
   const input = get("[data-slot=command-input]")
   expect(document.querySelectorAll("[role=option]")).toHaveLength(200)
   await vi.waitFor(() => expect(document.activeElement).toBe(input))
+  await userEvent.keyboard("{Enter}")
+  expect(change).not.toHaveBeenCalled()
   await userEvent.keyboard("199")
   input.dispatchEvent(
     new KeyboardEvent("keydown", {
@@ -265,6 +267,72 @@ test("empty lists and zero progress are explicit", () => {
   ))
   expect(host.textContent).toContain("0 sources")
   expect(host.textContent).toContain("No models")
-  expect(host.textContent).toContain("Uploading 0%")
+  expect(host.textContent).toContain("Uploading0%")
+  expect(get("[role=progressbar]").getAttribute("aria-valuenow")).toBe("0")
+  expect(host.textContent).toContain("0 B")
   expect(host.querySelectorAll("button:enabled")).toHaveLength(0)
+})
+test("batches overlap, failures collect and one retry sends them all", async () => {
+  const settle: ((ok: boolean) => void)[] = []
+  const receive = vi.fn(
+    (_: File[]) =>
+      new Promise<void>((done, fail) => {
+        settle.push((ok) => (ok ? done() : fail(Error())))
+      }),
+  )
+  mount(() => (
+    <form>
+      <PromptInputAttach onFiles={receive} />
+    </form>
+  ))
+  const [a, b, c] = ["a", "b", "c"].map((name) => new File([name], name))
+  const send = (type: "drop" | "paste", file?: File, html = false) => {
+    const data = new DataTransfer()
+    if (file) data.items.add(file)
+    if (html) {
+      data.setData("text/plain", "cell")
+      data.setData("text/html", "<b>cell</b>")
+    }
+    const init = { bubbles: true, cancelable: true }
+    return get("form").dispatchEvent(
+      type === "drop"
+        ? new DragEvent(type, { ...init, dataTransfer: data })
+        : new ClipboardEvent(type, { ...init, clipboardData: data }),
+    )
+  }
+  for (const file of [a, b, c]) send("drop", file)
+  expect(receive).toHaveBeenCalledTimes(3)
+  settle[0]?.(false)
+  settle[1]?.(true)
+  settle[2]?.(false)
+  await vi.waitFor(() => {
+    expect(host.querySelectorAll("button")).toHaveLength(2)
+    expect(get("[aria-busy]").getAttribute("aria-busy")).toBe("false")
+  })
+  const retry = [...host.querySelectorAll("button")].at(-1)
+  retry?.click()
+  retry?.click()
+  expect(receive).toHaveBeenCalledTimes(4)
+  expect(receive).toHaveBeenLastCalledWith([a, c])
+  expect(send("paste", a, true)).toBe(true)
+  expect(receive).toHaveBeenCalledTimes(4)
+})
+test("sizes read like a file manager and a broken preview falls back", () => {
+  mount(() => (
+    <Attachment
+      attachment={{
+        id: "a",
+        name: "shot.png",
+        size: 24_300,
+        state: "ready",
+        mediaType: "image/png",
+        url: "https://example.invalid/shot.png",
+      }}
+    />
+  ))
+  expect(host.textContent).toContain("24 KB")
+  expect(get("[role=status]").className).toContain("sr-only")
+  get("main img").dispatchEvent(new Event("error"))
+  flush()
+  expect(host.querySelector("img")).toBeNull()
 })

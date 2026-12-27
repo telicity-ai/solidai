@@ -3,6 +3,7 @@ Choose from a list.
 ## Example
 
 ```tsx
+import { ChevronDown } from "lucide"
 import {
   Select,
   SelectTrigger,
@@ -12,6 +13,7 @@ import {
   SelectItem,
   SelectItemLabel,
 } from "~/components/ui/select"
+import { Icon } from "~/components/ui/icon"
 export default function Example() {
   return (
     <Select<string>
@@ -24,7 +26,8 @@ export default function Example() {
       )}
     >
       <SelectTrigger aria-label="Example file">
-        <SelectValue<string>>{(s) => s.selectedOption()}</SelectValue>⌄
+        <SelectValue<string>>{(s) => s.selectedOption()}</SelectValue>
+        <Icon icon={ChevronDown} />
       </SelectTrigger>
       <SelectContent>
         <SelectListbox />

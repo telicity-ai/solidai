@@ -31,7 +31,7 @@ export function Toast(props: ComponentProps<typeof K.Root<"div">>) {
       data-slot="toast"
       priority="low"
       class={cn(
-        "flex items-center justify-between gap-2 rounded-card bg-card p-4 text-sm wrap-anywhere text-card-foreground shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
+        "flex items-center justify-between gap-2 rounded-card bg-card p-4 text-sm wrap-anywhere text-card-foreground shadow-card motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out-strong motion-safe:starting:translate-y-2 motion-safe:starting:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
         props.class as ClassValue,
       )}
       {...omit(props, "class")}

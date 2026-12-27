@@ -24,7 +24,7 @@ export function SheetOverlay(props: ComponentProps<typeof K.Overlay<"div">>) {
     <K.Overlay
       data-slot="sheet-overlay"
       class={cn(
-        "fixed inset-0 z-50 bg-foreground/30",
+        "fixed inset-0 z-50 bg-black/32 motion-safe:transition-opacity motion-safe:duration-150 motion-safe:starting:opacity-0",
         props.class as ClassValue,
       )}
       {...omit(props, "class")}
@@ -39,7 +39,7 @@ export function SheetContent(props: ComponentProps<typeof K.Content<"div">>) {
         data-slot="sheet-content"
         data-state={K.useDialogContext().isOpen() ? "open" : "closed"}
         class={cn(
-          "z-50 max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain bg-card text-sm wrap-anywhere text-card-foreground shadow-card fixed inset-y-0 right-0 w-96 max-h-dvh rounded-none p-5",
+          "fixed inset-y-0 right-0 z-50 w-96 max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain bg-card p-5 text-sm wrap-anywhere text-card-foreground shadow-card motion-safe:transition-[translate] motion-safe:duration-250 motion-safe:ease-out-strong motion-safe:starting:translate-x-full",
           props.class as ClassValue,
         )}
         {...omit(props, "class")}

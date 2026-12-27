@@ -34,7 +34,7 @@ export function TabsTrigger(props: ComponentProps<typeof K.Trigger<"button">>) {
           : "inactive"
       }
       class={cn(
-        "inline-flex min-h-8 max-w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-secondary px-[13px] text-sm font-medium wrap-anywhere text-secondary-foreground disabled:opacity-40 pointer-fine:enabled:hover:bg-fill-strong pointer-coarse:min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground bg-transparent data-selected:bg-card data-selected:shadow-control focus-visible:-outline-offset-2",
+        "inline-flex min-h-8 max-w-full cursor-pointer items-center justify-center gap-2 rounded-full px-[13px] text-sm font-medium wrap-anywhere text-secondary-foreground disabled:opacity-40 pointer-fine:enabled:hover:bg-fill-strong data-selected:bg-card data-selected:shadow-control pointer-coarse:min-h-11 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
         props.class as ClassValue,
       )}
       {...omit(props, "class")}

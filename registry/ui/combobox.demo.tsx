@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide"
 import {
   Combobox,
   ComboboxContent,
@@ -8,6 +9,7 @@ import {
   ComboboxListbox,
   ComboboxTrigger,
 } from "~/registry/ui/combobox"
+import { Icon } from "~/registry/ui/icon"
 export default function Example() {
   return (
     <Combobox<string>
@@ -21,7 +23,9 @@ export default function Example() {
     >
       <ComboboxControl<string>>
         <ComboboxInput aria-label="Example file" />
-        <ComboboxTrigger aria-label="Show files">⌄</ComboboxTrigger>
+        <ComboboxTrigger aria-label="Show files">
+          <Icon icon={ChevronDown} />
+        </ComboboxTrigger>
       </ComboboxControl>
       <ComboboxContent>
         <ComboboxListbox />

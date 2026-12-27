@@ -17,6 +17,12 @@ const defaults = {
   retry: "Retry",
   error: "Could not update. Try again.",
 }
+function fileSize(bytes: number) {
+  if (bytes < 1000) return `${bytes} B`
+  const power = bytes < 999_500 ? 1 : bytes < 999_500_000 ? 2 : 3
+  const value = bytes / 1000 ** power
+  return `${value < 10 ? Number(value.toFixed(1)) : Math.round(value)} ${["KB", "MB", "GB"][power - 1]}`
+}
 type Action = (id: string) => void | Promise<void>
 export type AttachmentProps = Omit<ComponentProps<"div">, "children"> & {
   attachment: FileInfo
@@ -29,6 +35,7 @@ export function Attachment(p: AttachmentProps) {
   const a = () => p.attachment
   const [local, setLocal] = createSignal<string>()
   const [failed, setFailed] = createSignal(false)
+  const [broken, setBroken] = createSignal<string>()
   const [busy, setBusy] = createSignal(false)
   const id = createMemo(() => a().id)
   let active: object | undefined
@@ -53,9 +60,14 @@ export function Attachment(p: AttachmentProps) {
       return () => URL.revokeObjectURL(url)
     },
   )
-  const src = () =>
-    local() ??
-    (a().mediaType?.startsWith("image/") ? safeHref(a().url ?? "") : undefined)
+  const src = () => {
+    const url =
+      local() ??
+      (a().mediaType?.startsWith("image/")
+        ? safeHref(a().url ?? "")
+        : undefined)
+    return url === broken() ? undefined : url
+  }
   const label = (name: keyof typeof defaults) =>
     p.labels?.[name] ?? defaults[name]
   const suffix = createMemo(() => Array.from(a().name).slice(-9).join(""))
@@ -107,6 +119,7 @@ export function Attachment(p: AttachmentProps) {
           <img
             src={url()}
             alt=""
+            onError={() => setBroken(src())}
             referrerpolicy="no-referrer"
             width="40"
             height="40"
@@ -119,22 +132,43 @@ export function Attachment(p: AttachmentProps) {
           <span class="truncate">{a().name.slice(0, -suffix().length)}</span>
           <span class="shrink-0">{suffix()}</span>
         </div>
-        <div
-          role="status"
-          class="flex flex-wrap items-center gap-x-1 text-[13px] wrap-anywhere text-foreground/80"
-        >
-          <Show when={a().size !== undefined}>{a().size} B · </Show>
-          <Show when={a().state === "uploading" && progress() === undefined}>
-            <StateIcon state="running" />
+        <div class="flex flex-wrap items-center gap-x-1 text-[13px] wrap-anywhere text-foreground/80">
+          {a().size !== undefined && (
+            <span>
+              {fileSize(a().size ?? 0)}
+              {a().state !== "ready" && " ·"}
+            </span>
+          )}
+          <div
+            role="status"
+            class={cn(
+              "flex flex-wrap items-center gap-x-1",
+              a().state === "ready" &&
+                a().size !== undefined &&
+                !failed() &&
+                "sr-only",
+            )}
+          >
+            <Show when={a().state === "uploading" && progress() === undefined}>
+              <StateIcon state="running" />
+            </Show>
+            <span class={a().state === "failed" ? "text-failure" : undefined}>
+              {label(a().state)}
+              {a().state === "failed" && a().error ? ` · ${a().error}` : ""}
+            </span>
+            {failed() && <span class="text-failure">{label("error")}</span>}
+          </div>
+          {/* Outside the status, so a screen reader does not hear every percent. */}
+          <Show when={a().state === "uploading" && progress() !== undefined}>
+            <span
+              role="progressbar"
+              aria-label={a().name}
+              aria-valuenow={progress()}
+              class="tabular-nums"
+            >
+              {progress()}%
+            </span>
           </Show>
-          <span class={a().state === "failed" ? "text-failure" : undefined}>
-            {label(a().state)}
-            {a().state === "uploading" && progress() !== undefined
-              ? ` ${progress()}%`
-              : ""}
-            {a().state === "failed" && a().error ? ` · ${a().error}` : ""}
-          </span>
-          {failed() && <span class="text-failure">{label("error")}</span>}
         </div>
       </div>
       <Show when={p.onRetry && a().state === "failed"}>

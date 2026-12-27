@@ -32,34 +32,42 @@ function files(data: DataTransfer) {
 }
 export function PromptInputAttach(p: PromptInputAttachProps) {
   let input!: HTMLInputElement
-  const [failed, setFailed] = createSignal<File[]>()
-  const [busy, setBusy] = createSignal(false)
-  let locked: object | undefined
+  const [failed, setFailed] = createSignal<File[]>([])
+  const [pending, setPending] = createSignal(0)
+  // Each pick, drop or paste is its own batch. A slow upload never blocks the next one.
+  let session = {},
+    lost: File[] = []
+  function keep(files: File[]) {
+    lost = files
+    setFailed(files)
+  }
   createEffect(
     createMemo(() => p.id),
     () => {
-      locked = undefined
-      setBusy(false)
-      setFailed(undefined)
+      session = {}
+      keep([])
+      setPending(0)
     },
     { defer: true },
   )
   async function submit(batch: File[]) {
-    if (locked || p.disabled || !batch.length) return
-    const request = {}
-    locked = request
-    setBusy(true)
+    if (p.disabled || !batch.length) return
+    const owner = session
+    setPending((n) => n + 1)
     try {
       await p.onFiles(batch)
-      if (locked === request) setFailed(undefined)
     } catch {
-      if (locked === request) setFailed(batch)
+      if (owner === session) keep([...lost, ...batch])
     } finally {
-      if (locked === request) {
-        locked = undefined
-        setBusy(false)
-      }
+      if (owner === session) setPending((n) => n - 1)
     }
+  }
+  function retry() {
+    const batch = lost
+    if (p.disabled || !batch.length) return
+    keep([])
+    input.parentElement?.querySelector("button")?.focus()
+    void submit(batch)
   }
   onSettled(() => {
     const area = input.form ?? input.parentElement
@@ -70,7 +78,10 @@ export function PromptInputAttach(p: PromptInputAttachProps) {
       if (e.type === "drop") void submit(files(e.dataTransfer))
     }
     function paste(e: ClipboardEvent) {
-      if (e.defaultPrevented || !e.clipboardData || p.disabled || locked) return
+      if (e.defaultPrevented || !e.clipboardData || p.disabled) return
+      // Word and Excel copy a picture of the text beside the text itself.
+      const { types } = e.clipboardData
+      if (types.includes("text/plain") && types.includes("text/html")) return
       const batch = files(e.clipboardData)
       if (!batch.length) return
       e.preventDefault()
@@ -88,7 +99,7 @@ export function PromptInputAttach(p: PromptInputAttachProps) {
   return (
     <div
       data-slot="prompt-input-attach"
-      aria-busy={busy() ? "true" : "false"}
+      aria-busy={pending() ? "true" : "false"}
       class={cn(
         "inline-flex max-w-full flex-wrap items-center gap-2",
         p.class as ClassValue,
@@ -123,33 +134,27 @@ export function PromptInputAttach(p: PromptInputAttachProps) {
         class="pointer-coarse:size-11"
         aria-label={p.label ?? "Attach files"}
         disabled={p.disabled}
-        aria-disabled={busy() ? "true" : "false"}
         onClick={(e) => {
-          if (!e.defaultPrevented && !locked) input.click()
+          if (!e.defaultPrevented) input.click()
         }}
       >
         <Icon icon={Paperclip} />
       </Button>
       <div role="status" class="text-sm wrap-anywhere text-failure">
-        {failed() && (p.errorLabel ?? "Could not attach files.")}
+        {failed().length > 0 && (p.errorLabel ?? "Could not attach files.")}
       </div>
-      <Show when={failed()}>
-        {(batch) => (
-          <Button
-            type="button"
-            variant="outline"
-            class="pointer-coarse:min-h-11"
-            disabled={p.disabled}
-            aria-disabled={busy() ? "true" : "false"}
-            onClick={(e) => {
-              if (e.defaultPrevented) return
-              input.parentElement?.querySelector("button")?.focus()
-              void submit(batch())
-            }}
-          >
-            {p.retryLabel ?? "Retry"}
-          </Button>
-        )}
+      <Show when={failed().length}>
+        <Button
+          type="button"
+          variant="outline"
+          class="pointer-coarse:min-h-11"
+          disabled={p.disabled}
+          onClick={(e) => {
+            if (!e.defaultPrevented) retry()
+          }}
+        >
+          {p.retryLabel ?? "Retry"}
+        </Button>
       </Show>
     </div>
   )

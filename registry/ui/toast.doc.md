@@ -3,6 +3,7 @@ Announce a temporary update.
 ## Example
 
 ```tsx
+import { Button } from "~/components/ui/button"
 import {
   toast,
   ToastProvider,
@@ -14,9 +15,8 @@ import {
 export default function Example() {
   return (
     <>
-      <button
-        type="button"
-        class="min-h-11 text-sm"
+      <Button
+        variant="outline"
         onClick={() =>
           toast.show((t) => (
             <Toast toastId={t.toastId}>
@@ -27,7 +27,7 @@ export default function Example() {
         }
       >
         Show notification
-      </button>
+      </Button>
       <ToastProvider>
         <ToastViewport />
       </ToastProvider>

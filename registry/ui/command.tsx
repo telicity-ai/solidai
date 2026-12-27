@@ -28,6 +28,10 @@ export function Command(p: CommandProps) {
       o.name.toLowerCase().includes(query().trim().toLowerCase()),
     ),
   )
+  // Enter picks the first match, so that row is marked while a query is typed.
+  const first = createMemo(() =>
+    query().trim() ? matches().find((o) => !o.disabled)?.id : undefined,
+  )
   function choose(key?: string) {
     if (key !== undefined && matches().some((o) => o.id === key && !o.disabled))
       p.onSelect(key)
@@ -56,7 +60,7 @@ export function Command(p: CommandProps) {
           if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return
           if (e.key === "Enter") {
             e.preventDefault()
-            if (!e.repeat) choose(matches().find((o) => !o.disabled)?.id)
+            if (!e.repeat) choose(first())
           }
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault()
@@ -82,7 +86,10 @@ export function Command(p: CommandProps) {
         selectOnFocus={false}
         onChange={(keys) => choose([...keys][0])}
         renderItem={(item) => (
-          <CommandItem item={item}>
+          <CommandItem
+            item={item}
+            data-first={item.key === first() ? "true" : undefined}
+          >
             <K.ItemLabel class="min-w-0 flex-1">
               {item.rawValue.name}
             </K.ItemLabel>
@@ -130,7 +137,7 @@ export function CommandItem(p: ComponentProps<typeof K.Item<"li">>) {
     <K.Item
       data-slot="command-item"
       class={cn(
-        "flex min-h-9 cursor-pointer items-center gap-2 rounded-option px-3 py-1.5 wrap-anywhere pointer-coarse:min-h-11 data-disabled:opacity-40 aria-selected:font-semibold pointer-fine:hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2",
+        "flex min-h-9 cursor-pointer items-center gap-2 rounded-option px-3 py-1.5 wrap-anywhere pointer-coarse:min-h-11 data-disabled:opacity-40 aria-selected:font-semibold data-first:bg-muted pointer-fine:hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2",
         p.class as ClassValue,
       )}
       {...omit(p, "class")}

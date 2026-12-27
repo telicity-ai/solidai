@@ -1,3 +1,4 @@
+import { Button } from "~/registry/ui/button"
 import {
   Toast,
   ToastClose,
@@ -9,9 +10,8 @@ import {
 export default function Example() {
   return (
     <>
-      <button
-        type="button"
-        class="min-h-11 text-sm"
+      <Button
+        variant="outline"
         onClick={() =>
           toast.show((t) => (
             <Toast toastId={t.toastId}>
@@ -22,7 +22,7 @@ export default function Example() {
         }
       >
         Show notification
-      </button>
+      </Button>
       <ToastProvider>
         <ToastViewport />
       </ToastProvider>

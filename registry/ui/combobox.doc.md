@@ -3,6 +3,7 @@ Filter options as you type.
 ## Example
 
 ```tsx
+import { ChevronDown } from "lucide"
 import {
   Combobox,
   ComboboxTrigger,
@@ -13,6 +14,7 @@ import {
   ComboboxItem,
   ComboboxItemLabel,
 } from "~/components/ui/combobox"
+import { Icon } from "~/components/ui/icon"
 export default function Example() {
   return (
     <Combobox<string>
@@ -26,7 +28,9 @@ export default function Example() {
     >
       <ComboboxControl<string>>
         <ComboboxInput aria-label="Example file" />
-        <ComboboxTrigger aria-label="Show files">⌄</ComboboxTrigger>
+        <ComboboxTrigger aria-label="Show files">
+          <Icon icon={ChevronDown} />
+        </ComboboxTrigger>
       </ComboboxControl>
       <ComboboxContent>
         <ComboboxListbox />

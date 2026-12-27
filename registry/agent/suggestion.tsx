@@ -54,8 +54,8 @@ export function Suggestion(p: SuggestionProps) {
         aria-busy={busy() ? "true" : "false"}
         tabindex={p.scroll ? 0 : undefined}
         class={cn(
-          "flex min-w-0 gap-2 p-1.5 focus-visible:outline-2 focus-visible:outline-offset-2",
-          p.scroll ? "overflow-x-auto" : "flex-wrap",
+          "flex min-w-0 gap-2 focus-visible:outline-2 focus-visible:outline-offset-2",
+          p.scroll ? "overflow-x-auto p-1.5" : "flex-wrap",
         )}
       >
         <For each={p.suggestions}>

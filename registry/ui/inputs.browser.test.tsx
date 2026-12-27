@@ -68,7 +68,10 @@ test("Escape closes a portalled menu before the modal and restores focus and scr
   await press("{Tab}{Enter}")
   expect(get("[role=menu]")).toBeTruthy()
   await press("{Escape}")
-  expect(document.querySelector("[role=menu]")).toBeNull()
+  await vi.waitFor(() =>
+    expect(document.querySelector("[role=menu]")).toBeNull(),
+  )
+  expect(get("[role=dialog]")).toBeTruthy()
   await vi.waitFor(() => expect(document.activeElement).toBe(menu))
   await press("{Escape}")
   await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
@@ -140,7 +143,7 @@ test("select and combobox expose options and ignore composing Enter", async () =
 })
 test("toast announces, pauses on hover and focus and closes with Escape", async () => {
   mount(() => (
-    <ToastProvider duration={300}>
+    <ToastProvider duration={1000}>
       <ToastViewport />
     </ToastProvider>
   ))
@@ -159,7 +162,7 @@ test("toast announces, pauses on hover and focus and closes with Escape", async 
     await vi.waitFor(() => expect(paused).toHaveBeenCalled())
     el.focus()
     await userEvent.unhover(el)
-    await new Promise((r) => setTimeout(r, 350))
+    await new Promise((r) => setTimeout(r, 1100))
     expect(el.isConnected).toBe(true)
     await press("{Escape}")
     await vi.waitFor(() => expect(el.isConnected).toBe(false))

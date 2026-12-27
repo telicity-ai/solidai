@@ -26,7 +26,7 @@ export function DropdownMenuContent(
       <K.Content
         data-slot="dropdown-menu-content"
         class={cn(
-          "z-50 max-h-[min(60dvh,24rem)] max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain rounded-card bg-card p-2 text-sm wrap-anywhere text-card-foreground shadow-card min-w-40",
+          "z-50 origin-(--kb-menu-content-transform-origin) max-h-[min(60dvh,24rem)] max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain rounded-card bg-card p-2 text-sm wrap-anywhere text-card-foreground shadow-card motion-safe:transition-[opacity,scale] motion-safe:duration-150 motion-safe:ease-out-strong motion-safe:starting:scale-[.97] motion-safe:starting:opacity-0 min-w-40",
           props.class as ClassValue,
         )}
         {...omit(props, "class")}

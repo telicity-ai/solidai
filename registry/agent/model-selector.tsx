@@ -1,7 +1,7 @@
 import type { ComponentProps } from "@solidjs/web"
 import type { ModelOption } from "@solidual/core"
 import type { ClassValue } from "clsx"
-import { ChevronDown } from "lucide"
+import { Check, ChevronDown } from "lucide"
 import {
   createEffect,
   createMemo,
@@ -50,6 +50,7 @@ const levels = [
   { id: "medium", name: "Medium" },
   { id: "high", name: "High" },
 ]
+const quiet = "bg-transparent pointer-fine:enabled:hover:bg-muted"
 export function ModelSelector(p: ModelSelectorProps) {
   const label = (key: keyof typeof defaults) => p.labels?.[key] ?? defaults[key]
   const [open, setOpen] = createSignal(false)
@@ -129,6 +130,7 @@ export function ModelSelector(p: ModelSelectorProps) {
       >
         <Dialog open={open()} onOpenChange={setOpen}>
           <DialogTrigger
+            class={quiet}
             aria-label={`${label("model")}: ${current()?.name ?? p.value}`}
           >
             <span class="truncate">{current()?.name ?? label("model")}</span>
@@ -175,6 +177,7 @@ function Choice(p: {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        class={quiet}
         disabled={!p.options.length}
         aria-disabled={p.busy || !p.options.length ? "true" : "false"}
         aria-label={p.label + (selected() ? `: ${selected()?.name}` : "")}
@@ -197,6 +200,9 @@ function Choice(p: {
                 <DropdownMenuItemDescription>
                   {o().hint}
                 </DropdownMenuItemDescription>
+              </Show>
+              <Show when={p.value === o().id}>
+                <Icon icon={Check} />
               </Show>
             </DropdownMenuItem>
           )}

@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide"
+import { Icon } from "~/registry/ui/icon"
 import {
   Select,
   SelectContent,
@@ -19,7 +21,8 @@ export default function Example() {
       )}
     >
       <SelectTrigger aria-label="Example file">
-        <SelectValue<string>>{(s) => s.selectedOption()}</SelectValue>⌄
+        <SelectValue<string>>{(s) => s.selectedOption()}</SelectValue>
+        <Icon icon={ChevronDown} />
       </SelectTrigger>
       <SelectContent>
         <SelectListbox />

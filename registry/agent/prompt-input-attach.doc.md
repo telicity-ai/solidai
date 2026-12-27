@@ -43,4 +43,4 @@ export default function Example() {
 
 ## Accessibility
 
-The button opens the native file picker. Place one picker in PromptInputActions inside PromptInput to accept drops and pastes anywhere in the form. Text-only pastes remain native. Install prompt-input separately.
+The button opens the native file picker. Place one picker in PromptInputActions inside PromptInput to accept drops and pastes anywhere in the form. Text pastes stay native, including text copied from Word or Excel. Batches can overlap, and Retry sends every file that failed. Install prompt-input separately.

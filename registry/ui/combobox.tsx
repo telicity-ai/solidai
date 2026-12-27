@@ -22,7 +22,7 @@ export function ComboboxTrigger(
       data-slot="combobox-trigger"
       data-state={K.useComboboxContext().isOpen() ? "open" : "closed"}
       class={cn(
-        "inline-flex min-h-8 max-w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-secondary px-[13px] text-sm font-medium wrap-anywhere text-secondary-foreground disabled:opacity-40 pointer-fine:enabled:hover:bg-fill-strong pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
+        "inline-flex min-h-8 max-w-full cursor-pointer items-center justify-center gap-2 rounded-full px-2 disabled:opacity-40 pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
         props.class as ClassValue,
       )}
       {...omit(props, "class")}
@@ -76,7 +76,7 @@ export function ComboboxContent(
         data-slot="combobox-content"
         data-state={K.useComboboxContext().isOpen() ? "open" : "closed"}
         class={cn(
-          "z-50 max-h-[min(60dvh,24rem)] max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain rounded-card bg-card p-2 text-sm wrap-anywhere text-card-foreground shadow-card",
+          "z-50 origin-(--kb-combobox-content-transform-origin) max-h-[min(60dvh,24rem)] max-w-[calc(100vw-1rem)] overflow-auto overscroll-contain rounded-card bg-card p-2 text-sm wrap-anywhere text-card-foreground shadow-card motion-safe:transition-[opacity,scale] motion-safe:duration-150 motion-safe:ease-out-strong motion-safe:starting:scale-[.97] motion-safe:starting:opacity-0",
           props.class as ClassValue,
         )}
         {...omit(props, "class")}
