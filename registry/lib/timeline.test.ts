@@ -1,6 +1,14 @@
 import type { Span } from "@solidual/core"
 import { expect, test } from "vitest"
-import { axis, interval, ownTime, pack, position, slowest } from "./timeline"
+import {
+  axis,
+  durationText,
+  interval,
+  ownTime,
+  pack,
+  position,
+  slowest,
+} from "./timeline"
 
 const s = (startedAt: number, endedAt?: number, spans?: Span[]): Span => ({
   startedAt,
@@ -50,4 +58,15 @@ test("random intervals stay on the axis", () => {
       expect(left >= 0 && width >= 0 && left + width <= 1).toBe(true)
     }
   }
+})
+test("a settled span without an end stays put and has no length", () => {
+  const known = s(1000, 3000)
+  const lost: Span = { ...s(1000), state: "failed" }
+  expect(interval(lost, 9000)).toEqual({ start: 1000, end: 1000 })
+  expect([known, lost, s(1000)].map((x) => durationText(x))).toEqual([
+    "2s",
+    undefined,
+    undefined,
+  ])
+  expect(durationText(s(1000), 9000)).toBe("8s")
 })

@@ -9,7 +9,9 @@ import {
   barClass,
   barStyle,
   duration,
+  durationText,
   interval,
+  live,
   pack,
 } from "~/registry/lib/timeline"
 
@@ -18,15 +20,20 @@ export type LanesProps = Omit<ComponentProps<"div">, "children"> & {
   now?: number
   labels?: Partial<Record<StepState, string>>
 }
+const attention = ["waiting", "running", "failed", "queued", "stopped"] as const
 export function Lanes(p: LanesProps) {
   const spans = createMemo(() => p.lanes.flatMap((l) => l.spans))
-  const clock = createNow(
-    () => p.now === undefined && spans().some((s) => s.endedAt === undefined),
-  )
+  const clock = createNow(() => p.now === undefined && spans().some(live))
   const now = () => p.now ?? clock()
   const scale = createMemo(() => axis(spans(), now()))
   const label = (s: StepState) =>
     p.labels?.[s] ?? s[0]?.toUpperCase() + s.slice(1)
+  // What needs attention, once each. "Done" only when nothing else is left.
+  const summary = (list: readonly Span[]) => {
+    const states = new Set(list.map((s) => s.state))
+    const shown = attention.filter((s) => states.has(s))
+    return (shown.length ? shown : [...states]).map(label).join(" · ")
+  }
   const [width, setWidth] = createSignal<number>()
   let ruler!: HTMLDivElement
   onSettled(() => {
@@ -52,6 +59,7 @@ export function Lanes(p: LanesProps) {
       >
         <div
           ref={ruler}
+          dir="ltr"
           class="flex justify-between text-xs text-muted-foreground tabular-nums @min-[300px]:col-start-2"
         >
           <span>0s</span>
@@ -67,9 +75,7 @@ export function Lanes(p: LanesProps) {
                 <div class="min-w-0 wrap-anywhere">
                   {lane().title}
                   <div class="text-xs text-muted-foreground">
-                    {layout()
-                      .bars.map((b) => label(b.span.state))
-                      .join(" · ")}
+                    {summary(lane().spans)}
                   </div>
                 </div>
                 <div
@@ -82,7 +88,13 @@ export function Lanes(p: LanesProps) {
                       <span
                         data-slot="lane-bar"
                         data-state={b().span.state}
-                        title={`${b().span.title} · ${label(b().span.state)} · ${formatDuration(duration(b().time))}`}
+                        title={[
+                          b().span.title,
+                          label(b().span.state),
+                          durationText(b().span, now()),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                         class={cn(
                           "absolute h-5 rounded-md",
                           barClass(b().span.state),
@@ -100,53 +112,55 @@ export function Lanes(p: LanesProps) {
           }}
         </For>
       </div>
-      <table class="sr-only">
-        <caption>Timeline · {formatDuration(duration(scale()))}</caption>
-        <thead>
-          <tr>
-            <th>Agent</th>
-            <th>Task</th>
-            <th>State</th>
-            <th>Start</th>
-            <th>Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={p.lanes} keyed={(l) => l.id}>
-            {(lane) => (
-              <>
-                <Show when={!lane().spans.length}>
-                  <tr>
-                    <th>{lane().title}</th>
-                    <td colspan="4">No spans</td>
-                  </tr>
-                </Show>
-                <For each={lane().spans} keyed={(s) => s.id}>
-                  {(s) => {
-                    const time = () => interval(s(), now())
-                    return (
-                      <tr>
-                        <th>{lane().title}</th>
-                        <td>{s().title}</td>
-                        <td>{label(s().state)}</td>
-                        <td>
-                          {formatDuration(
-                            duration({
-                              start: scale().start,
-                              end: time().start,
-                            }),
-                          )}
-                        </td>
-                        <td>{formatDuration(duration(time()))}</td>
-                      </tr>
-                    )
-                  }}
-                </For>
-              </>
-            )}
-          </For>
-        </tbody>
-      </table>
+      <div class="sr-only">
+        <table>
+          <caption>Timeline · {formatDuration(duration(scale()))}</caption>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Task</th>
+              <th>State</th>
+              <th>Start</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={p.lanes} keyed={(l) => l.id}>
+              {(lane) => (
+                <>
+                  <Show when={!lane().spans.length}>
+                    <tr>
+                      <th>{lane().title}</th>
+                      <td colspan="4">No spans</td>
+                    </tr>
+                  </Show>
+                  <For each={lane().spans} keyed={(s) => s.id}>
+                    {(s) => {
+                      const time = () => interval(s(), now())
+                      return (
+                        <tr>
+                          <th>{lane().title}</th>
+                          <td>{s().title}</td>
+                          <td>{label(s().state)}</td>
+                          <td>
+                            {formatDuration(
+                              duration({
+                                start: scale().start,
+                                end: time().start,
+                              }),
+                            )}
+                          </td>
+                          <td>{durationText(s(), now()) ?? "Unknown"}</td>
+                        </tr>
+                      )
+                    }}
+                  </For>
+                </>
+              )}
+            </For>
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

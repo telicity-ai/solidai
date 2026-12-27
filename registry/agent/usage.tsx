@@ -51,7 +51,9 @@ export function Usage(p: UsageProps) {
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <span class="font-medium">{summary()?.price ?? "Cost unknown"}</span>
         <Show when={budget() !== undefined}>
-          <span class="text-muted-foreground">of {format(budget() ?? 0)}</span>
+          <span class="text-muted-foreground">
+            {summary() ? "of" : "Budget"} {format(budget() ?? 0)}
+          </span>
         </Show>
       </div>
       <Show when={summary()?.meter}>

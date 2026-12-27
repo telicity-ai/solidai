@@ -1,11 +1,16 @@
-import type { Span, StepState } from "@solidual/core"
+import { formatDuration, type Span, type StepState } from "@solidual/core"
 
 type Interval = { start: number; end: number }
 const elapsed = (a: number, b: number) => Math.min(Number.MAX_VALUE, b - a)
 
+/** Still taking time. A settled span without an end has an unknown one, so it must not grow. */
+export const live = (span: Span) =>
+  span.endedAt === undefined &&
+  (span.state === "running" || span.state === "waiting")
+
 export function interval(span: Span, now?: number): Interval {
   const start = Number.isFinite(span.startedAt) ? span.startedAt : 0
-  const end = span.endedAt ?? now
+  const end = live(span) ? now : span.endedAt
   return {
     start,
     end:
@@ -25,6 +30,13 @@ export function axis(spans: readonly Span[], now?: number): Interval {
 }
 
 export const duration = (t: Interval) => elapsed(t.start, t.end)
+
+/** Undefined while the length is unknown, instead of a made-up "0s". */
+export function durationText(span: Span, now?: number): string | undefined {
+  const end = live(span) ? now : span.endedAt
+  if (end === undefined || !Number.isFinite(end - span.startedAt)) return
+  return formatDuration(duration(interval(span, now)))
+}
 
 export function position(t: Interval, scale: Interval) {
   // Subtract before dividing to preserve millisecond offsets from epoch times.

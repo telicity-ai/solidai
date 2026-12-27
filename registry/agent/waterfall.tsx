@@ -1,9 +1,4 @@
-import {
-  formatCost,
-  formatDuration,
-  type Span,
-  type StepState,
-} from "@solidual/core"
+import { formatCost, type Span, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"
 import { createMemo, For, omit, Show } from "solid-js"
@@ -14,8 +9,9 @@ import {
   axis,
   barClass,
   barStyle,
-  duration,
+  durationText,
   interval,
+  live,
   slowest,
 } from "~/registry/lib/timeline"
 import { createTree, type TreeNode, type TreeProps } from "~/registry/lib/tree"
@@ -48,9 +44,7 @@ export function Waterfall(p: WaterfallProps) {
     nodes().forEach(visit)
     return spans
   })
-  const clock = createNow(
-    () => p.now === undefined && all().some((s) => s.endedAt === undefined),
-  )
+  const clock = createNow(() => p.now === undefined && all().some(live))
   const now = () => p.now ?? clock()
   const scale = createMemo(() => axis(all(), now()))
   const costs = createMemo(() =>
@@ -78,9 +72,9 @@ export function Waterfall(p: WaterfallProps) {
       aria-activedescendant={tree.activeId()}
       class={cn(
         costs()
-          ? "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,14%)_minmax(0,17%)]"
-          : "grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,16%)]",
-        "group/tree grid @container min-w-0 gap-x-2 rounded-card bg-card p-4 text-sm text-card-foreground shadow-card focus-visible:outline-none empty:focus-visible:outline-2 empty:focus-visible:outline-offset-2 empty:focus-visible:outline-foreground",
+          ? "grid-cols-[min(38%,190px)_minmax(0,1fr)_auto_auto]"
+          : "grid-cols-[min(38%,190px)_minmax(0,1fr)_auto]",
+        "group/tree grid min-w-0 gap-x-3 rounded-card bg-card p-4 text-sm text-card-foreground shadow-card focus-visible:outline-none empty:focus-visible:outline-2 empty:focus-visible:outline-offset-2 empty:focus-visible:outline-foreground",
         p.class as ClassValue,
       )}
       {...omit(
@@ -163,13 +157,13 @@ export function Waterfall(p: WaterfallProps) {
                   style={barStyle(time(), scale())}
                 />
               </div>
-              <span class="text-right text-[13px] tabular-nums wrap-anywhere">
-                {formatDuration(duration(time()))}
+              <span class="text-right text-[13px] tabular-nums">
+                {durationText(row().data, now())}
               </span>
               <Show when={costs()}>
                 <span
                   data-slot="waterfall-cost"
-                  class="text-right text-[13px] tabular-nums wrap-anywhere"
+                  class="text-right text-[13px] tabular-nums"
                 >
                   {formatCost(row().data.cost)}
                 </span>

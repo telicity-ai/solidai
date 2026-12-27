@@ -154,3 +154,28 @@ test("budget boundaries, custom currency and included tokens", () => {
   flush()
   expect(meter()).toBeNull()
 })
+test("a lane names each state that needs attention once", () => {
+  const list = ["a", "b", "c"].map((id) => span(id, 5))
+  mount(() => (
+    <Lanes
+      now={9}
+      lanes={[
+        { id: "1", title: "One", spans: list },
+        {
+          id: "2",
+          title: "Two",
+          spans: [...list, span("d"), { ...span("e"), state: "waiting" }],
+        },
+      ]}
+    />
+  ))
+  expect(
+    [...host.querySelectorAll("[data-slot=lane-track]")].map(
+      (e) => e.previousElementSibling?.textContent,
+    ),
+  ).toEqual(["OneDone", "TwoWaiting · Running"])
+})
+test("an unknown cost still shows the budget", () => {
+  mount(() => <Usage budget={5} />)
+  expect(host.textContent).toBe("Cost unknownBudget $5.00")
+})
