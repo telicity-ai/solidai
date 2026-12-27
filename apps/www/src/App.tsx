@@ -147,7 +147,7 @@ function Home() {
         </div>
       </div>
       <HomeDemo />
-      <section class="p w inst">
+      <section class="p w inst" style={{ "align-items": "start" }}>
         <h2>Every step reads the same way</h2>
         <States />
       </section>

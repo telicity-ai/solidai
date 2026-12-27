@@ -63,7 +63,7 @@ for (const [path, title, markdown] of pages) {
   const head = readFileSync("src/theme.js", "utf8")
   const page = html.replace(
     "<head>",
-    `<head><script>${head}</script><title>${title === "solidual" ? title : title + " · solidual"}</title><link rel="alternate" type="text/markdown" href="${md}">`,
+    `<head><script>${head}</script><title>${title === "solidual" ? title : title + " · solidual"}</title><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${md}">`,
   )
   writeFileSync(root + path + "/index.html", page)
   writeFileSync(root + md, "# " + title + "\n\n" + markdown + "\n")

@@ -1,10 +1,26 @@
-import { ArrowUp, Circle, CircleCheck, MessageCircleQuestion } from "lucide"
-import { createSignal, Show } from "solid-js"
-import { TraceIcon, TraceLine } from "~/registry/agent/trace"
-import { Badge } from "~/registry/ui/badge"
+import { createEffect, createSignal, Show } from "solid-js"
+import {
+  Approval,
+  ApprovalNote,
+  ApprovalPreview,
+  ApprovalTitle,
+} from "~/registry/agent/approval"
+import { ContextMeter } from "~/registry/agent/context-meter"
+import { Marker } from "~/registry/agent/marker"
+import { Message, MessageContent } from "~/registry/agent/message"
+import {
+  PromptInput,
+  PromptInputActions,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "~/registry/agent/prompt-input"
+import { Question } from "~/registry/agent/question"
+import { Reasoning } from "~/registry/agent/reasoning"
+import { StreamText } from "~/registry/agent/stream-text"
+import { Terminal } from "~/registry/agent/terminal"
+import { Tool } from "~/registry/agent/tool"
+import { Trace, TraceIcon, TraceLine, TraceTitle } from "~/registry/agent/trace"
 import { Button } from "~/registry/ui/button"
-import { Icon } from "~/registry/ui/icon"
-import { Textarea } from "~/registry/ui/textarea"
 
 const states = [
   ["queued", "Tests are next"],
@@ -29,171 +45,213 @@ export function States() {
     </div>
   )
 }
-export function HomeDemo() {
-  const [answer, setAnswer] = createSignal("")
-  const [branch, setBranch] = createSignal("")
-  const [message, setMessage] = createSignal("")
+
+const command = "pnpm migrate:staging"
+const output = [
+  "Connecting to staging…",
+  "Checking schema…",
+  "Creating processed_events…",
+  "Adding unique event ID…",
+  "Migration complete.",
+]
+const progress = {
+  waiting: "Waiting for approval",
+  running: "Running migration",
+  done: "Migration complete",
+  stopped: "Migration stopped",
+}
+
+function SampleRun() {
+  const [state, setState] = createSignal<keyof typeof progress>("waiting")
+  const [answer, setAnswer] = createSignal<"approved" | "denied">()
+  const [lines, setLines] = createSignal(0)
+  const [answers, setAnswers] = createSignal<Record<string, string[]>>()
   const [queued, setQueued] = createSignal("")
-  function restart() {
-    setAnswer("")
-    setBranch("")
-    setMessage("")
-    setQueued("")
-  }
+
+  createEffect(
+    () => state(),
+    (current) => {
+      if (current !== "running") return
+      let count = 1
+      const timer = window.setInterval(() => {
+        setLines(++count)
+        if (count === output.length) setState("done")
+      }, 850)
+      return () => window.clearInterval(timer)
+    },
+  )
+
+  return (
+    <>
+      <div>
+        <div id="chat" class="card grid content-start gap-4">
+          <Message from="user">
+            <MessageContent>
+              Some payments go through twice. Find out why and fix it.
+            </MessageContent>
+          </Message>
+          <Trace>
+            <Tool
+              step={{
+                id: "read",
+                kind: "tool",
+                state: "done",
+                title: "Read webhook.ts",
+                output: "await charge(event)",
+              }}
+            />
+            <Reasoning
+              state="done"
+              label="Found duplicate events"
+              text="A retry can deliver the same event twice. Check its ID before charging."
+            />
+            <Tool
+              step={{
+                id: "edit",
+                kind: "tool",
+                state: "done",
+                title: "Updated webhook.ts",
+                output: "Added a check for previously processed events.",
+              }}
+            />
+          </Trace>
+          <Message from="assistant">
+            <MessageContent>
+              <StreamText text="The same event can arrive twice. I added a check so each payment is handled once." />
+            </MessageContent>
+          </Message>
+        </div>
+        <div id="ques" class="card">
+          <Question
+            state={answers() ? "done" : "waiting"}
+            answers={answers()}
+            questions={[
+              {
+                id: "branch",
+                title: "Which branch?",
+                options: [
+                  { value: "fix", label: "fix/duplicate-events" },
+                  { value: "main", label: "main" },
+                ],
+              },
+            ]}
+            onSubmit={(value) => {
+              setAnswers(value)
+            }}
+          />
+        </div>
+      </div>
+      <div>
+        <Approval
+          id="appr"
+          state={state()}
+          request={{ id: "migration", answer: answer() }}
+          labels={{
+            denied: "You denied the migration",
+            done: "Ran the migration",
+          }}
+          onRespond={(ok) => {
+            setAnswer(ok ? "approved" : "denied")
+            setLines(ok ? 1 : 0)
+            setState(ok ? "running" : "stopped")
+          }}
+          onAskAgain={() => {
+            setAnswer(undefined)
+            setState("waiting")
+          }}
+        >
+          <ApprovalTitle>Run the migration on staging?</ApprovalTitle>
+          <ApprovalNote>Adds a table to track processed events.</ApprovalNote>
+          <ApprovalPreview>{command}</ApprovalPreview>
+        </Approval>
+        <div id="chg" class="card grid gap-3">
+          <div class="row">
+            webhook.ts<span class="e mut">Proposed change</span>
+          </div>
+          <div class="df">
+            <div class="d">− await charge(event)</div>
+            <div class="a">+ if (await claim(event.id))</div>
+            <div class="a">+ {"  "}await charge(event)</div>
+          </div>
+        </div>
+        <PromptInput
+          status={state() === "running" ? "streaming" : "ready"}
+          onStop={() => setState("stopped")}
+          onSubmit={(text) => {
+            setQueued(text)
+          }}
+        >
+          <PromptInputTextarea placeholder="Add something for the agent" />
+          <PromptInputActions>
+            <span
+              role="status"
+              class="min-w-0 flex-1 truncate text-muted-foreground"
+              title={queued()}
+            >
+              {queued() ? "Queued: " + queued() : progress[state()]}
+            </span>
+            <PromptInputSubmit />
+          </PromptInputActions>
+        </PromptInput>
+      </div>
+      <div>
+        <div class="card">
+          <Trace>
+            <TraceLine state="done">
+              <TraceIcon />
+              <TraceTitle>Found the duplicate</TraceTitle>
+            </TraceLine>
+            <TraceLine state="done">
+              <TraceIcon />
+              <TraceTitle>Added a check</TraceTitle>
+            </TraceLine>
+            <TraceLine state={state()}>
+              <TraceIcon />
+              <TraceTitle>{progress[state()]}</TraceTitle>
+            </TraceLine>
+          </Trace>
+        </div>
+        <div class="card">
+          <ContextMeter
+            usage={{
+              limit: 200000,
+              segments: [
+                { id: "system", label: "System", tokens: 18000 },
+                { id: "tools", label: "Tools", tokens: 36000 },
+                { id: "chat", label: "Messages", tokens: 70000 },
+              ],
+            }}
+          />
+        </div>
+        <div class="card min-h-56">
+          <Terminal
+            command={command}
+            state={state()}
+            output={
+              lines()
+                ? output.slice(0, lines()).join("\n")
+                : state() === "stopped"
+                  ? "Migration cancelled."
+                  : "Pending migration:\n  processed_events\n\nAwaiting approval."
+            }
+          />
+        </div>
+      </div>
+    </>
+  )
+}
+
+export function HomeDemo() {
+  const [run, restart] = createSignal(1)
   return (
     <section class="wall ui" aria-label="Live example">
       <div class="w cols">
-        <div>
-          <div id="chat" class="card grid gap-4">
-            <p class="bub">
-              Some payments go through twice. Find out why and fix it.
-            </p>
-            <div class="tr">
-              {[
-                "Read webhook.ts",
-                "Found two matching events",
-                "Edited webhook.ts",
-              ].map((s, i) => (
-                <div class="tl">
-                  <Icon icon={CircleCheck} />
-                  {s}
-                  <small class="e">{i + 2}s</small>
-                </div>
-              ))}
-            </div>
-            <p>
-              The same event can arrive twice, 40ms apart. I added a check so
-              each one is handled once.
-            </p>
-          </div>
-          <div id="ques" class="card col">
-            <div class="row">
-              <Icon icon={MessageCircleQuestion} />
-              Where should I push the fix?
-            </div>
-            {["fix/duplicate-events", "main"].map((name) => (
-              <button
-                type="button"
-                class="opt"
-                aria-pressed={branch() === name ? "true" : "false"}
-                onClick={() => setBranch(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div id="appr" class={["card col", { live: !answer() }]}>
-            <div class="row">
-              <Badge variant={answer() ? "neutral" : "waiting"}>
-                {answer() || "Your turn"}
-              </Badge>
-              <span class="mut">Database</span>
-            </div>
-            <strong>Run the migration on staging?</strong>
-            <p class="mut">Adds a table to track processed events.</p>
-            <code class="code">pnpm db:migrate --env staging</code>
-            <div class="row">
-              <Show
-                when={!answer()}
-                fallback={
-                  <Button variant="soft" onClick={() => setAnswer("")}>
-                    Ask again
-                  </Button>
-                }
-              >
-                <Button onClick={() => setAnswer("You approved")}>
-                  Approve
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => setAnswer("You denied")}
-                >
-                  Deny
-                </Button>
-              </Show>
-            </div>
-          </div>
-          <div id="chg" class="card col">
-            <div class="row">
-              webhook.ts<span class="e mut">2 changes</span>
-            </div>
-            <div class="df">
-              <div class="d">− await charge(event)</div>
-              <div class="a">+ if (await claim(event.id))</div>
-              <div class="plus">+ await charge(event)</div>
-            </div>
-          </div>
-          <form
-            class="card col"
-            onSubmit={(e) => {
-              e.preventDefault()
-              setQueued(message())
-              setMessage("")
-            }}
-          >
-            <Textarea
-              aria-label="Message the agent"
-              placeholder="Add something for the agent"
-              value={message()}
-              onInput={(e) => setMessage(e.currentTarget.value)}
-            />
-            <div class="row">
-              <span role="status" class="mut">
-                {queued() ? "Queued: " + queued() : "Ask before running"}
-              </span>
-              <Button
-                class="e"
-                size="icon"
-                type="submit"
-                aria-label="Queue message"
-                disabled={!message().trim()}
-              >
-                <Icon icon={ArrowUp} />
-              </Button>
-            </div>
-          </form>
-        </div>
-        <div>
-          <div class="card tr">
-            <div class="tl">
-              <Icon icon={CircleCheck} />
-              Find the duplicate
-            </div>
-            <div class="tl">
-              <Icon icon={CircleCheck} />
-              Add a check
-            </div>
-            <div class="row">
-              <Icon icon={answer() ? Circle : MessageCircleQuestion} />
-              {answer() || "Waiting for approval"}
-            </div>
-            <div class="tl">
-              <Icon icon={Circle} />
-              Run tests
-            </div>
-          </div>
-          <div class="card col">
-            <div class="row">
-              Context<span class="mut e">124k / 200k</span>
-            </div>
-            <div class="meter">
-              <i class="bg-foreground w-[62%]" />
-            </div>
-            <p class="mut">76k tokens left</p>
-          </div>
-          <div class="card">
-            <pre class="term" id="term">
-              $ pnpm test webhook{"\n\n"}
-              <span class="bad">1 test failed</span>handles repeated events
-              {"\n\n"}Expected 1 charge{"\n"}Received 2
-            </pre>
-          </div>
-        </div>
+        <Show keyed when={run()}>
+          {(_run) => <SampleRun />}
+        </Show>
         <div class="wallfoot">
-          <span>Sample task and data</span>
-          <Button variant="ghost" onClick={restart}>
+          <Marker>Sample task and data</Marker>
+          <Button variant="ghost" onClick={() => restart((n) => n + 1)}>
             Restart
           </Button>
         </div>
