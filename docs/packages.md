@@ -37,7 +37,7 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 - 시각은 epoch 밀리초 `number`. `Date`는 직렬화할 때 문자열이 되어 버린다.
 - 비용은 미국 달러 `number`. 다른 통화는 컴포넌트의 `format` prop으로 처리한다.
 - `title`은 상태까지 말하는 문장이다. "Reading files"와 "Read 4 files"는 만드는 쪽이 정한다.
-- 모든 객체는 `id`를 가진다. 화면이 갱신될 때 같은 것임을 알아보는 기준이다.
+- 단계와 실행은 `id`로 구분한다. 파일 변경은 `path`, 비교 줄은 줄 번호로 구분한다.
 - JSON으로 바꿀 수 있는 값만 넣는다. `input`과 `output`은 `unknown`이다.
 
 `TestCase.state`만 `passed/failed/skipped/running`으로 따로 둔다. 시험 결과는 에이전트의 상태가 아니기 때문이다. 화면에서는 `passed`를 done 아이콘으로, `skipped`를 stopped 아이콘으로 그린다.
@@ -66,9 +66,7 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 | `formatDuration(ms)` | `48s`, `4m 12s`, `2h 5m` |
 | `formatTokens(n)` | `812`, `4.1k`, `124k` |
 
-### 더 할 일
-
-- 타입마다 한 줄 TSDoc.
+타입별 설명은 [패키지 소스](../packages/core/src/index.ts)에 있다.
 
 ---
 
@@ -78,8 +76,9 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 
 ```tsx
 import { createChat, toSteps } from "@solidual/ai-sdk"
+import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 
-const chat = createChat()
+const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses })
 
 <For each={chat.messages}>
   {(message) => <Trace steps={toSteps(message, { status: chat.status() })} />}
@@ -134,13 +133,12 @@ const chat = createChat()
 
 `options.title(tool, input, state)`로 도구 이름을 문장으로 바꾼다. 없으면 도구 이름이 나온다. `options.kind(tool)`로 어떤 도구가 `terminal`이나 `subagent`인지 알려 준다. 글(`text`), 출처, 파일 부분은 단계가 아니므로 넘기지 않는다. 글은 Stream Text가 그린다.
 
-### 더 할 일
+### 확인한 범위
 
-- `init`의 반응성은 지원하지 않는다. `id`를 바꾸려면 다시 만든다. README에 적는다.
-- 글이 빠르게 올 때의 비용을 잰다. 지금은 조각마다 전체 목록을 복사한다. 메시지 200개, 초당 50조각에서 한 프레임(16ms)을 넘으면 **바뀐 메시지만** 복사하도록 `replaceMessage`를 고친다.
-- `toSources(message)`: 출처 부분을 `Source[]`로 바꾼다. P2의 Sources에 필요하다.
-- 서버 렌더링에서 초기 `messages`가 그려지는지 확인한다.
-- 실제 모델과 한 번 연결해 본다.
+- `init`은 처음 한 번만 읽는다. `id`가 바뀌면 다시 만든다.
+- `toSources(message)`는 URL과 문서 출처를 순서대로 돌려준다. 링크는 화면에서 `safeHref`로 확인한다.
+- 초기 메시지의 서버 렌더링과 hydration을 시험했다. [측정 조건과 비용](../packages/ai-sdk/README.md)에서 최대 갱신 시간이 16ms 미만이라 전체 복사를 유지했다.
+- 실제 모델 연결은 아직 시험하지 않았다.
 
 ---
 
@@ -148,12 +146,12 @@ const chat = createChat()
 
 `@tanstack/ai-client`의 `ChatClient`를 Solid 2에 붙인다. 공개 이름은 `@solidual/ai-sdk`와 최대한 같게 해서 import만 바꾸면 되게 한다.
 
-`createChat(options)`가 돌려주는 값: `messages`, `status()`, `error()`, `queue()`, `sendMessage`, `stop`, `respond(id, approved)`, `blocked()`, 원본 `client`.
+`createChat(options)`가 돌려주는 값: `messages`, `status()`, `error()`, `queue()`, `removeQueued(id)`, `sendMessage`, `stop`, `respond(id, approved)`, `blocked()`, 원본 `client`.
 
 - 상태는 `client.subscribeSnapshot`으로 받는다. 연결은 `onSettled`에서 `attach()`하고 정리할 때 `detach()`와 `dispose()`를 부른다.
 - **`structuredClone`을 쓰지 않는다.** 하위 에이전트 부분의 `stop()` 함수에서 오류가 난다. [clone.ts](reference/src/clone.ts)를 쓴다.
 - **승인은 `client.getInterrupts()`에서 id로 찾아 `resolveInterrupt(approved)`로 답한다.** `addToolApprovalResponse`는 1.0에서 없어졌다. 예전 예제를 따라 하지 않는다. 이미 닫힌 요청이면 `respond`가 `false`를 돌려준다.
-- **승인이 열려 있으면 `sendMessage`가 오류를 던진다.** AI SDK 쪽은 줄을 세운다. 두 패키지의 가장 큰 차이다. `blocked()`가 참이면 보내기를 막는다. 배포 전에 어댑터가 대신 줄을 세워 두 패키지의 동작을 같게 만든다.
+- 승인이 열려 있으면 원본 `client.sendMessage`는 오류를 던진다. 어댑터의 `sendMessage`는 입력을 보관했다가 모든 답을 보내고 실행이 끝나면 순서대로 전송한다. `removeQueued(id)`로 하나씩 지우거나 `stop()`으로 모두 비운다.
 - 승인이 여럿이면 클라이언트는 전부 답할 때까지 답을 붙들고 있고 메시지에는 표시하지 않는다. 그래서 어댑터가 답을 기억해 복사본에 넣는다. 한 번 답한 것은 바꿀 수 없다.
 - 서버는 요청의 `resume`과 `parentRunId`를 `chat()`에 넘겨야 승인 후 이어진다. 예제에 반드시 넣는다.
 
@@ -175,12 +173,11 @@ const chat = createChat()
 
 위에서부터 먼저 맞는 것을 쓴다. 도구 결과는 별도의 `tool-result` 부분으로 오므로 `toolCallId`로 짝을 짓는다. 하위 에이전트의 메시지는 `steps`로 들어간다.
 
-### 더 할 일
+### 확인한 범위
 
-- **하위 에이전트 안의 승인에 답할 수 있는지 확인한다.** 같은 `getInterrupts()`에 나오는지 아직 보지 못했다.
-- 답을 보내다 네트워크가 끊기면 다시 보낼 수 있는지 확인한다.
-- `threadId`가 바뀌면 다시 만들어야 한다. 예제는 `<Show when={threadId()} keyed>`로 보여준다.
-- 자동 저장, 이어 붙기(resume) 기능은 `ChatClient`가 한다. 옵션이 그대로 전달되는지 시험만 추가한다.
+- `chat()`에서 라우터로 실행한 하위 에이전트의 승인도 상위 `getInterrupts()`에 나타난다. 같은 `respond`로 답한다.
+- 승인 전송이 실패하고 요청이 `error`로 남으면 다시 답할 수 있다. 저장한 승인 대기를 다시 불러와 답하는 시험도 있다.
+- `threadId`가 바뀌면 다시 만든다. [예제와 측정 조건](../packages/tanstack-ai/README.md)을 참고한다.
 
 ---
 
