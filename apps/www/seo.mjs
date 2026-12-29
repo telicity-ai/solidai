@@ -7,7 +7,7 @@ const attr = (text) =>
     .replaceAll("<", "&lt;")
 const image = homepage + "/og.png"
 const alt = "solidh approval card and file diff for a staging migration"
-const repo = "https://github.com/handlecusion/solidh"
+const repo = "https://github.com/telicity-ai/solidh"
 
 function structured(entry, url, title, description) {
   const graph = []

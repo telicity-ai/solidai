@@ -175,7 +175,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 ### 사이트 전체
 
 - `sitemap.xml`: 404를 뺀 모든 페이지의 canonical 주소. 정확한 수정일을 알 수 없으니 `lastmod`는 넣지 않는다.
-- `robots.txt`는 만들지 않는다. 크롤러는 `https://handlecusion.github.io/robots.txt`만 읽고 `/solidh/robots.txt`는 읽지 않는다. 지금은 없으므로 모두 허용된다.
+- `robots.txt`는 만들지 않는다. 크롤러는 `https://telicity-ai.github.io/robots.txt`만 읽고 `/solidh/robots.txt`는 읽지 않는다. 지금은 없으므로 모두 허용된다.
 - `llms.txt`: [llmstxt.org](https://llmstxt.org) 형식. 한 줄 소개, 사실 목록(Solid 2 전용, 필요한 것, 지원 SDK, 배포 방식, 라이선스, 설치 명령), 이어서 Docs, Components, Blocks별 링크와 설명.
 - `llms-full.txt`: 문서와 항목별 설명, 설치 명령, 사용법, props, 접근성. 소스 전문은 넣지 않는다.
 - 페이지별 `.md`는 제목, 설명, canonical 주소로 시작한다.

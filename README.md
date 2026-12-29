@@ -2,29 +2,29 @@
 
 # solidh
 
-solidh is a library of agent UI components for Solid 2. Build chat, review tool calls and approve changes with editable components or start from a [complete screen](https://handlecusion.github.io/solidh/blocks/). Adapters connect AI SDK and TanStack AI to the same six step states.
+solidh is a library of agent UI components for Solid 2. Build chat, review tool calls and approve changes with editable components or start from a [complete screen](https://telicity-ai.github.io/solidh/blocks/). Adapters connect AI SDK and TanStack AI to the same six step states.
 
-**What is inside:** Message Scroller, Prompt Input, Stream Text, Trace, Tool, Approval, Question, Plan Review, Diff, Terminal, Agent Inbox, Waterfall, [and more](https://handlecusion.github.io/solidh/components/), plus the primitives they are built on.
+**What is inside:** Message Scroller, Prompt Input, Stream Text, Trace, Tool, Approval, Question, Plan Review, Diff, Terminal, Agent Inbox, Waterfall, [and more](https://telicity-ai.github.io/solidh/components/), plus the primitives they are built on.
 
 In a Solid 2 project with Tailwind CSS, merge this registry into `components.json` and keep your aliases and CSS path.
 
 ```json
 {
   "registries": {
-    "@solidh": "https://handlecusion.github.io/solidh/r/{name}.json"
+    "@solidh": "https://telicity-ai.github.io/solidh/r/{name}.json"
   }
 }
 ```
 
-Copy [Code Block](https://handlecusion.github.io/solidh/components/code-block/) into your project with the shadcn CLI.
+Copy [Code Block](https://telicity-ai.github.io/solidh/components/code-block/) into your project with the shadcn CLI.
 
 ```sh
 npx shadcn@4.24.1 add @solidh/code-block
 ```
 
-> The `@solidh` npm packages are not published yet. Components that use them and the SDK examples need a [local package registry](https://handlecusion.github.io/solidh/docs/#ai-sdk-manual-setup).
+> The `@solidh` npm packages are not published yet. Components that use them and the SDK examples need a [local package registry](https://telicity-ai.github.io/solidh/docs/#ai-sdk-manual-setup).
 
-- **See it:** https://handlecusion.github.io/solidh/
+- **See it:** https://telicity-ai.github.io/solidh/
 - **Run it here:** `npx -y pnpm@12.31.0 install`, then `npx -y pnpm@12.31.0 build` and `npx -y pnpm@12.31.0 site`. The page is at http://localhost:4173.
 - **Build it:** start with [AGENTS.md](AGENTS.md). The documentation is in Korean.
 

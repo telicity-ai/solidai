@@ -2,7 +2,7 @@
 
 Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.
 
-The @solidh packages are unpublished. Follow the [local registry setup](https://handlecusion.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
+The @solidh packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
 
 ```sh
 npm install @solidh/markdown

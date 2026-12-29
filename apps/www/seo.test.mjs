@@ -157,7 +157,7 @@ for (const path of paths) {
     assert.deepEqual(types, ["WebSite", "SoftwareSourceCode"])
     assert.equal(
       graph[1].codeRepository,
-      "https://github.com/handlecusion/solidh",
+      "https://github.com/telicity-ai/solidh",
     )
   } else if (entry) {
     const kind =

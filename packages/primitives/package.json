@@ -6,15 +6,15 @@
     "message-scroller",
     "questionnaire"
   ],
-  "homepage": "https://handlecusion.github.io/solidh/components/message-scroller/",
+  "homepage": "https://telicity-ai.github.io/solidh/components/message-scroller/",
   "bugs": {
-    "url": "https://github.com/handlecusion/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidh/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/handlecusion/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidh.git",
     "directory": "packages/primitives"
   },
   "type": "module",

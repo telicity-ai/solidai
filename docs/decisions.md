@@ -141,8 +141,8 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 
 2026-12-28에 사용자가 정했다.
 
-- 저장소 전체를 `https://github.com/handlecusion/solidh`에 공개한다.
-- 문서 사이트와 레지스트리는 `https://handlecusion.github.io/solidh/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
+- 저장소 전체를 `https://github.com/telicity-ai/solidh`에 공개한다. 처음에는 개인 계정에 두었다가 2026-12-29에 `telicity-ai` 조직으로 옮겼다.
+- 문서 사이트와 레지스트리는 `https://telicity-ai.github.io/solidh/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
 - 라이선스는 MIT다. 외부에서 가져온 코드는 아래 표를 따른다.
 - npm 패키지는 `handlecusion` 계정이 소유하는 조직 `solidh`에 `@solidh/*`로 배포한다. 그 전에 SEO와 GEO(WP13)를 끝낸다(2026-12-29).
 

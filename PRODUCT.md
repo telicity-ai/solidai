@@ -25,7 +25,7 @@ shadcn CLI로 설치하고 편집기에서 소스를 고친다. Claude Code나 C
 - shadcn/ui와 AI Elements의 구조(Trace, Message, Item)를 따른다.
 - 사이트와 컴포넌트 UI 문구는 영어로 쓴다.
 - Solid 2만 지원한다. Solid 1 호환은 하지 않는다.
-- 이름은 solidh다. 저장소는 `handlecusion/solidh`, npm 이름은 `@solidh/*`, 라이선스는 MIT다. 따로 쓸 도메인은 아직 없다(`docs/decisions.md`).
+- 이름은 solidh다. 저장소는 `telicity-ai/solidh`, npm 이름은 `@solidh/*`, 라이선스는 MIT다. 따로 쓸 도메인은 아직 없다(`docs/decisions.md`).
 
 ## Brand Commitments
 홈은 shadcn/ui와 AI Elements 계열의 익숙한 표준을 따른다. 완성도 기준은 shadcn/ui, AI Elements, Emil Kowalski의 작업이다.
