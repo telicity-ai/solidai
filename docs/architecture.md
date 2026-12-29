@@ -98,14 +98,14 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
   "items": [
     {
       "name": "cn",
-      "description": "Merge classes with custom Tailwind tokens.",
+      "description": "Combine conditional class names and resolve conflicting Tailwind utilities, including the custom radii used by solidh.",
       "type": "registry:lib",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
     },
     {
       "name": "tokens",
-      "description": "Add colors, radii and motion tokens.",
+      "description": "Add colors for waiting, failures and code changes along with radii, shadows and motion settings while keeping your base palette.",
       "type": "registry:style",
       "cssVars": {
         "theme": { "radius-card": "20px", "animate-shimmer": "shimmer 1.8s linear infinite" },
@@ -118,7 +118,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
       "name": "trace",
       "type": "registry:component",
       "title": "Trace",
-      "description": "The line every step is built on",
+      "description": "Follow an agent run step by step and expand individual rows to inspect details or nested activity.",
       "dependencies": ["clsx", "@solidh/core", "@kobalte/core"],
       "registryDependencies": ["@solidh/tokens", "@solidh/cn", "@solidh/icon", "@solidh/collapsible"],
       "files": [
@@ -139,7 +139,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 4. 에이전트 컴포넌트는 `target: "@components/agent/<이름>.tsx"`, 기본 부품은 `type: "registry:ui"`로 두고 target을 쓰지 않는다.
 5. 한 컴포넌트는 한 파일이다. 파일 이름, 항목 이름, 문서 주소가 같은 kebab-case를 쓴다.
 6. 색이나 움직임 토큰을 쓰면 `@solidh/tokens`를 의존성에 넣는다.
-7. `description`은 목업의 한 줄 설명과 같게 쓴다.
+7. `description`은 검색 결과와 shadcn CLI, MCP에 쓰인다. 항목의 기능과 쓰임을 70~160자의 고유한 영어 문장으로 적는다. 화면의 짧은 설명은 `.doc.md` 첫 줄에 둔다. 검색 창은 두 설명을 모두 찾는다.
 
 **`cn`을 `lib/utils.ts`에 두지 않는다.** shadcn을 쓰던 프로젝트에는 그 파일이 이미 있다. 덮어쓰면 사용자 코드를 잃고, 그대로 두면 우리 토큰을 모르는 `cn`이 쓰인다. 그래서 파일을 따로 둔다. `button`처럼 이름이 같은 기본 부품은 사용자 파일과 겹칠 수 있다. CLI가 덮어쓰기 전에 어떻게 묻는지 설치 시험에서 확인하고 설치 안내에 적는다.
 
@@ -275,4 +275,4 @@ export function TraceLine(props: ComponentProps<"div"> & { state?: StepState }) 
 
 - 컴포넌트 페이지: 살아 있는 예제, 설치 명령, 사용 예, 부분 목록, props, 접근성.
 - 예제 코드와 화면은 같은 파일에서 나온다.
-- 코딩 에이전트용으로 각 페이지의 Markdown 판, `/llms.txt`, 레지스트리 목록(`/r/registry.json`)을 함께 낸다. 목업이 약속한 내용이다.
+- 코딩 에이전트용으로 페이지별 Markdown, 설치 안내와 문서 목록(`/llms.txt`), 소스 전문을 뺀 통합 문서(`/llms-full.txt`), 레지스트리 목록(`/r/registry.json`)을 함께 낸다.

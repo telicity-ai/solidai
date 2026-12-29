@@ -53,7 +53,7 @@ flowchart LR
 | WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 완료 |
 | WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 완료 |
 | WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 완료 |
-| WP13 SEO와 GEO | `apps/www/{generate,render,seo}.mjs`, `*.meta.json`의 `description`, `README.md`, 패키지의 `package.json` 소개 항목과 README | WP12 | 진행 중 |
+| WP13 SEO와 GEO | `apps/www/{generate,render,seo}.mjs`, `*.meta.json`의 `description`, `README.md`, 패키지의 `package.json` 소개 항목과 README | WP12 | 완료 (2026-12-29) |
 | WP14 npm 첫 배포 | `.changeset`, 패키지 버전, 사이트와 README의 "아직 배포하지 않음" 문구 | WP13 | 대기. 사용자의 npm 로그인과 버전 확인이 필요하다 |
 
 `registry.json`은 모두가 고치는 파일이라 충돌하기 쉽다. **WP0에서 항목마다 `registry/**/<이름>.meta.json`을 두고 스크립트로 합치게 만든다.** 그러면 각자 자기 파일만 고친다. 합쳐진 `registry.json`은 커밋하지 않는다.
@@ -157,12 +157,12 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 
 검색 엔진과 AI 답변 도구가 solidh를 찾고, 정확히 설명하고, 설치 명령까지 안내하게 한다. **npm 첫 배포보다 먼저 끝낸다.** npm 페이지는 배포한 시점의 README와 소개로 굳기 때문이다.
 
-**지금 부족한 것(2026-12-29에 공개 사이트에서 확인):** 설명이 "Asks before it acts"처럼 짧은 문구뿐이고, canonical, 공유 이미지, 구조화 데이터, sitemap이 없다. `llms.txt`는 링크만 있고 설명이 없다.
+**작업 전 상태(2026-12-29에 공개 사이트에서 확인):** 설명이 "Asks before it acts"처럼 짧은 문구뿐이고, canonical, 공유 이미지, 구조화 데이터, sitemap이 없다. `llms.txt`는 링크만 있고 설명이 없다.
 
 ### 설명 문장
 
 - `*.meta.json`의 `description`을 **그것만 읽어도 무엇인지 아는 문장**으로 바꾼다. shadcn CLI와 MCP가 코딩 에이전트에게 보여 주는 문장이고, 검색 결과의 설명으로도 쓴다. 영어 70자에서 160자, 항목마다 달라야 한다. 무엇인지, 사용자가 무엇을 할 수 있는지를 소스에서 확인한 사실로 적는다. 예: "Approval card for Solid 2 that shows what an agent wants to do and lets a person allow or deny it." 같은 틀을 되풀이하지 않고, 꾸미는 말과 검색어 나열을 쓰지 않는다.
-- **화면에 보이는 짧은 문구는 바꾸지 않는다.** 상세 화면과 갤러리는 `.doc.md`의 첫 줄을 쓴다. 지금은 두 값이 같으므로 `generate.mjs`에서 출처만 나눈다. 검색 창은 둘 다로 찾는다.
+- **화면에 보이는 짧은 문구는 바꾸지 않는다.** 상세 화면과 갤러리는 `.doc.md`의 첫 줄을 쓴다. `generate.mjs`에서 첫 줄을 본문과 분리한다. 검색 창은 둘 다로 찾는다.
 
 ### 페이지마다
 
