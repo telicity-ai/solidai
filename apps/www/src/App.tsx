@@ -15,7 +15,7 @@ import {
 import { CodeBlock, CodeBlockCopyButton } from "~/registry/agent/code-block"
 import { Button } from "~/registry/ui/button"
 import { Icon } from "~/registry/ui/icon"
-import { docs, entries, notice } from "../generated/content.json"
+import { docs, entries, notice, questions } from "../generated/content.json"
 import { HomeDemo, States } from "./home-demo"
 
 // Pages are folders on a static host, so a final slash saves a redirect.
@@ -225,6 +225,13 @@ function Docs() {
           <section>
             <h2 id={d.id}>{d.title}</h2>
             {d.text && <p class="mut mb-4">{d.text}</p>}
+            {d.id === "questions" &&
+              questions.map(([question, answer]) => (
+                <>
+                  <h3>{question}</h3>
+                  <p class="mut mb-4">{answer}</p>
+                </>
+              ))}
             {d.code &&
               (d.lang === "sh" && !d.code.includes("\n") ? (
                 <Command code={d.code} />

@@ -10,6 +10,9 @@ const types = {
   ".css": "text/css",
   ".md": "text/markdown",
   ".json": "application/json",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".xml": "application/xml",
   ".txt": "text/plain",
 }
 export function serve(port = 0) {

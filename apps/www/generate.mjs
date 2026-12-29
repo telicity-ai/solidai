@@ -97,6 +97,26 @@ const config = JSON.stringify(
 )
 const notice =
   "The @solidh npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
+const mcp = "npx shadcn@4.24.1 mcp init --client codex"
+const questions = [
+  ["Does solidh work with Solid 1?", "No. Use solid-js 2 and @solidjs/web 2."],
+  [
+    "How does it differ from shadcn/ui and AI Elements for React?",
+    "The shadcn CLI copies Solid 2 source into your project. The components use Solid props and signals and need no React runtime.",
+  ],
+  [
+    "Which SDKs can I use?",
+    "Adapters map AI SDK and TanStack AI messages to steps. You can also supply steps from your own backend.",
+  ],
+  [
+    "Do I install a package or copy source?",
+    "The registry supplies editable components and blocks. Shared types, primitives, Markdown and SDK adapters live in separate @solidh packages that are still unpublished.",
+  ],
+  [
+    "How can a coding agent install a component?",
+    "After adding @solidh to components.json, run the command below to configure shadcn MCP for Codex. Ask Codex to add @solidh/code-block.",
+  ],
+]
 const docs = [
   [
     "Add the registry",
@@ -141,6 +161,7 @@ const docs = [
     "Solid 2",
     "Read props in JSX to keep them reactive. Use Show for conditional content. Signal writes become visible after a flush. Keep synchronous SDK state in plain fields. Start subscriptions in onSettled and return a cleanup function.",
   ],
+  ["Questions", "", mcp, "sh"],
 ].map(([title, text, code = "", lang = ""]) => ({
   title,
   text,
@@ -228,5 +249,5 @@ const entries = items.flatMap((item) => {
 entries.sort((a, b) => Number(a.group === "lib") - Number(b.group === "lib"))
 writeFileSync(
   dir + "/content.json",
-  JSON.stringify({ entries, docs, notice, homepage }),
+  JSON.stringify({ entries, docs, questions, notice, homepage }),
 )

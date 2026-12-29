@@ -1,78 +1,150 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { base } from "../../scripts/site.mjs"
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { handleRequest } from "./dist/server/server.js"
+import { head } from "./seo.mjs"
 
-const { entries, docs, homepage, notice } = JSON.parse(
+const { entries, docs, questions, homepage, notice } = JSON.parse(
   readFileSync("generated/content.json"),
 )
 const root = "dist/client"
-const attr = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+const theme = readFileSync("src/theme.js", "utf8")
+copyFileSync("../../assets/icon.svg", root + "/assets/icon.svg")
 const fence = (text, lang = "tsx") =>
   "```" + lang + "\n" + text.trim() + "\n```"
 const list = (section) =>
   entries
     .filter((e) => e.section === section)
-    .map((e) => `- [${e.title}](${homepage}${e.path}.md) — ${e.description}`)
+    .map((e) => `- [${e.title}](${homepage}${e.path}.md): ${e.description}`)
     .join("\n")
+const guide = docs
+  .map((d) =>
+    [
+      "## " + d.title,
+      d.text,
+      ...(d.id === "questions"
+        ? questions.map(([q, a]) => "### " + q + "\n\n" + a)
+        : []),
+      d.code && fence(d.code, d.lang),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+  )
+  .join("\n\n")
+const intro =
+  "Build agent interfaces in Solid 2 with editable chat, tool call and approval components from the solidh shadcn registry."
+const setup =
+  "Configure the solidh registry, add components to a Solid 2 project and connect a chat to AI SDK or TanStack AI."
 const pages = [
   [
     "/",
-    "solidh",
-    "Agent UI components for Solid 2\n\n" +
-      notice +
-      "\n\n" +
-      list("components"),
+    "solidh · Agent UI components for Solid 2",
+    intro,
+    [notice, list("components"), list("blocks")].join("\n\n"),
+  ],
+  ["/docs", "Installation and SDK guides for Solid 2 · solidh", setup, guide],
+  [
+    "/components",
+    "Agent UI components and utilities for Solid 2 · solidh",
+    "Browse Solid 2 previews, installation commands and usage examples for chat, agent activity, controls and utilities.",
+    list("components"),
   ],
   [
-    "/docs",
-    "Installation",
-    docs
-      .map(
-        (d) =>
-          "## " +
-          d.title +
-          "\n\n" +
-          d.text +
-          (d.code ? "\n\n" + fence(d.code, d.lang) : ""),
-      )
-      .join("\n\n"),
+    "/blocks",
+    "Agent UI blocks for Solid 2 · solidh",
+    "Explore complete Solid 2 screens for agent workspaces, pending approvals, multi-agent tasks and run inspection.",
+    list("blocks"),
   ],
-  ["/components", "Components", list("components")],
-  ...(list("blocks") ? [["/blocks", "Blocks", list("blocks")]] : []),
-  ...entries.map((e) => [
-    e.path,
-    e.title,
-    [
-      e.description,
+  ...entries.map((e) => {
+    const kind =
+      e.section === "blocks"
+        ? "block"
+        : e.group === "lib"
+          ? "utility"
+          : "component"
+    const body = [
       notice,
       fence(e.command, "sh"),
       fence(e.demo),
       e.doc,
       ...e.parts.map((row) => row.part + " — `" + row.props + "`"),
-      ...e.sources.map((s) => "## " + s.path + "\n\n" + fence(s.code)),
-    ].join("\n\n"),
-  ]),
-  ["/404", "Page not found", "Return to [solidh](" + homepage + ")."],
+    ].join("\n\n")
+    return [
+      e.path,
+      e.title + " " + kind + " for Solid 2 · solidh",
+      e.description,
+      body,
+      e,
+    ]
+  }),
+  [
+    "/404",
+    "Page not found · solidh",
+    "This page could not be found. Return to solidh to browse agent UI components and installation guides for Solid 2.",
+    "Return to [solidh](" + homepage + "/).",
+  ],
 ]
-let index = "# solidh\n\n> Agent UI components for Solid 2\n\n"
-for (const [path, title, markdown] of pages) {
+const command = (id) => docs.find((d) => d.id === id).code
+const urls = []
+const full = []
+for (const [path, title, description, body, entry] of pages) {
   const response = await handleRequest(new Request(homepage + path))
   const html = await response.text()
-  if (!html.includes("<h1") || !response.ok)
+  const charset = '<meta charset="utf-8">'
+  if (!html.includes("<h1") || !html.includes(charset) || !response.ok)
     throw Error(path + " " + html.slice(-500))
   mkdirSync(root + path, { recursive: true })
   const md = path === "/" ? "/index.md" : path + ".md"
-  const about =
-    entries.find((e) => e.path === path)?.description ??
-    "Agent UI components for Solid 2"
-  const head = readFileSync("src/theme.js", "utf8")
+  const url =
+    path === "/404" ? "" : homepage + (path === "/" ? "/" : path + "/")
+  const metadata = head({ title, description, url, md, entry })
   const page = html.replace(
-    "<head>",
-    `<head><script>${head}</script><title>${title === "solidh" ? title : title + " · solidh"}</title><meta name="description" content="${attr(about)}"><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${base}${md}">`,
+    charset,
+    () => charset + `<script>${theme}</script>` + metadata,
   )
   writeFileSync(root + path + "/index.html", page)
-  writeFileSync(root + md, "# " + title + "\n\n" + markdown + "\n")
-  if (path === "/404") writeFileSync(root + "/404.html", page)
-  else index += `- [${title}](${homepage}${md})\n`
+  if (!url) writeFileSync(root + "/404.html", page)
+  else urls.push(url)
+  const markdown = ["# " + title, description, url, body]
+    .filter(Boolean)
+    .join("\n\n")
+  if (entry || path === "/docs") full.push(markdown)
+  const sources =
+    entry?.sources.map((s) => "## " + s.path + "\n\n" + fence(s.code)) ?? []
+  writeFileSync(root + md, [markdown, ...sources].join("\n\n") + "\n")
 }
-writeFileSync(root + "/llms.txt", index)
+writeFileSync(
+  root + "/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => "<url><loc>" + url.replaceAll("&", "&amp;") + "</loc></url>").join("\n")}
+</urlset>
+`,
+)
+writeFileSync(root + "/llms-full.txt", full.join("\n\n") + "\n")
+writeFileSync(
+  root + "/llms.txt",
+  `# solidh
+
+> ${intro}
+
+- Solid 2 only. Use solid-js 2, @solidjs/web 2 and Tailwind CSS.
+- The shadcn CLI copies editable source. Adapters support AI SDK and TanStack AI. You can also supply your own steps.
+- ${notice}
+- License: MIT.
+- In components.json, set registries["@solidh"] to \`${homepage}/r/{name}.json\`.
+- Add Code Block: \`${command("add-a-component")}\`.
+- Configure shadcn MCP for Codex: \`${command("questions")}\`.
+
+## Docs
+
+- [Installation](${homepage}/docs.md): ${setup}
+- [Full reference](${homepage}/llms-full.txt): Read the guides and item documentation in one file.
+
+## Components
+
+${list("components")}
+
+## Blocks
+
+${list("blocks")}
+`,
+)
