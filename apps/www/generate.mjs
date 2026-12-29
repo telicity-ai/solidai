@@ -247,7 +247,14 @@ const entries = items.flatMap((item) => {
   ]
 })
 entries.sort((a, b) => Number(a.group === "lib") - Number(b.group === "lib"))
+const extras = items
+  .filter((item) => !entries.some((e) => e.name === item.name))
+  .map(({ name, description }) => ({
+    name,
+    description,
+    command: install(name),
+  }))
 writeFileSync(
   dir + "/content.json",
-  JSON.stringify({ entries, docs, questions, notice, homepage }),
+  JSON.stringify({ entries, extras, docs, questions, notice, homepage }),
 )

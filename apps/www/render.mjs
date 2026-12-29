@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { handleRequest } from "./dist/server/server.js"
 import { head } from "./seo.mjs"
 
-const { entries, docs, questions, homepage, notice } = JSON.parse(
+const { entries, extras, docs, questions, homepage, notice } = JSON.parse(
   readFileSync("generated/content.json"),
 )
 const root = "dist/client"
@@ -119,6 +119,14 @@ ${urls.map((url) => "<url><loc>" + url.replaceAll("&", "&amp;") + "</loc></url>"
 </urlset>
 `,
 )
+for (const item of extras)
+  full.push(
+    [
+      "# @solidh/" + item.name,
+      item.description,
+      fence(item.command, "sh"),
+    ].join("\n\n"),
+  )
 writeFileSync(root + "/llms-full.txt", full.join("\n\n") + "\n")
 writeFileSync(
   root + "/llms.txt",
