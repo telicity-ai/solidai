@@ -155,7 +155,15 @@ try {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.goto(url + "/")
   await page.keyboard.press("Control+k")
-  await page.keyboard.type("code-block")
+  const search = page.getByRole("dialog").getByRole("textbox")
+  for (const query of ["Code you can copy", "hook for syntax highlighting"]) {
+    await search.fill(query)
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Code Block", exact: true })
+      .waitFor({ timeout: 2000 })
+  }
+  await search.fill("code-block")
   await page.keyboard.press("Enter")
   await page.waitForURL("**/components/code-block/", { timeout: 4000 })
   assert.equal(
