@@ -97,12 +97,12 @@ const config = JSON.stringify(
 )
 const notice =
   "The @solidh npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
-const mcp = "npx shadcn@4.24.1 mcp init --client codex"
+const mcp = "npx shadcn@4.24.1 mcp init --client claude"
 const questions = [
   ["Does solidh work with Solid 1?", "No. Use solid-js 2 and @solidjs/web 2."],
   [
     "How does it differ from shadcn/ui and AI Elements for React?",
-    "The shadcn CLI copies Solid 2 source into your project. The components use Solid props and signals and need no React runtime.",
+    "Those are React components. solidh is written for Solid 2 and needs no React runtime. The same shadcn CLI copies its source into your project.",
   ],
   [
     "Which SDKs can I use?",
@@ -114,7 +114,7 @@ const questions = [
   ],
   [
     "How can a coding agent install a component?",
-    "After adding @solidh to components.json, run the command below to configure shadcn MCP for Codex. Ask Codex to add @solidh/code-block.",
+    "Add @solidh to components.json, then run the command below to connect the shadcn MCP server to Claude Code. For another agent, replace claude with codex, cursor, vscode or opencode. Then ask it to add @solidh/code-block.",
   ],
 ]
 const docs = [

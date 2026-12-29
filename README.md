@@ -4,6 +4,8 @@
 
 solidh is a library of agent UI components for Solid 2. Build chat, review tool calls and approve changes with editable components or start from a [complete screen](https://handlecusion.github.io/solidh/blocks/). Adapters connect AI SDK and TanStack AI to the same six step states.
 
+**What is inside:** Message Scroller, Prompt Input, Stream Text, Trace, Tool, Approval, Question, Plan Review, Diff, Terminal, Agent Inbox, Waterfall, [and more](https://handlecusion.github.io/solidh/components/), plus the primitives they are built on.
+
 In a Solid 2 project with Tailwind CSS, merge this registry into `components.json` and keep your aliases and CSS path.
 
 ```json

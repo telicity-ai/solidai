@@ -52,7 +52,7 @@ for (const fact of [
   notice,
   homepage + "/r/{name}.json",
   "npx shadcn@4.24.1 add @solidh/code-block",
-  "npx shadcn@4.24.1 mcp init --client codex",
+  "npx shadcn@4.24.1 mcp init --client claude",
   "## Docs",
   "## Components",
   "## Blocks",
@@ -205,7 +205,7 @@ for (const path of paths) {
       assert.ok(full.includes(read(md).trim()))
       assert.ok(
         doc.body.textContent.includes(
-          "npx shadcn@4.24.1 mcp init --client codex",
+          "npx shadcn@4.24.1 mcp init --client claude",
         ),
       )
       assert.ok(doc.body.textContent.includes(notice))

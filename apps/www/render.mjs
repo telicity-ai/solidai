@@ -140,7 +140,7 @@ writeFileSync(
 - License: MIT.
 - In components.json, set registries["@solidh"] to \`${homepage}/r/{name}.json\`.
 - Add Code Block: \`${command("add-a-component")}\`.
-- Configure shadcn MCP for Codex: \`${command("questions")}\`.
+- Connect the shadcn MCP server to a coding agent (claude, codex, cursor, vscode or opencode): \`${command("questions")}\`.
 
 ## Docs
 

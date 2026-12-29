@@ -1,7 +1,7 @@
 {
   "name": "command",
   "type": "registry:ui",
-  "description": "Open a command palette to search actions by name and choose one from a keyboard-accessible list.",
+  "description": "Search a list of commands by name and choose one with the pointer, the arrow keys or Enter.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/command.tsx", "type": "registry:ui" }]
