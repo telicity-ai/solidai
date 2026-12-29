@@ -30,6 +30,8 @@ flowchart LR
   WP9 --> WP10[WP10 P2]
   WP10 --> WP11[WP11 P2 블록]
   WP10 --> WP12[WP12 P3와 블록]
+  WP12 --> WP13[WP13 SEO와 GEO]
+  WP13 --> WP14[WP14 npm 첫 배포]
 ```
 
 동시에 할 수 있는 것: WP0이 끝나면 WP1, 2, 5, 6. WP1이 끝나면 WP3, 4. 가장 어렵고 오래 걸릴 것은 WP6이니 일찍 시작한다.
@@ -51,6 +53,8 @@ flowchart LR
 | WP10 P2 | P2 컴포넌트 15개와 남은 부품 | WP9 | 완료 |
 | WP11 P2 블록 | `registry/blocks/{workspace,approval-inbox}` | WP10 | 완료 |
 | WP12 P3와 블록 | P3 컴포넌트 8개, `registry/blocks/{mission-control,run-inspector}` | WP10 | 완료 |
+| WP13 SEO와 GEO | `apps/www/{generate,render,seo}.mjs`, `*.meta.json`의 `description`, `README.md`, 패키지의 `package.json` 소개 항목과 README | WP12 | 진행 중 |
+| WP14 npm 첫 배포 | `.changeset`, 패키지 버전, 사이트와 README의 "아직 배포하지 않음" 문구 | WP13 | 대기. 사용자의 npm 로그인과 버전 확인이 필요하다 |
 
 `registry.json`은 모두가 고치는 파일이라 충돌하기 쉽다. **WP0에서 항목마다 `registry/**/<이름>.meta.json`을 두고 스크립트로 합치게 만든다.** 그러면 각자 자기 파일만 고친다. 합쳐진 `registry.json`은 커밋하지 않는다.
 
@@ -148,6 +152,53 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 | 12c 블록 | `registry/blocks/{mission-control,run-inspector}` |
 
 각자 자기 파일과 시험만 고친다. 상태 표는 리뷰하는 쪽이 고친다.
+
+## WP13 SEO와 GEO
+
+검색 엔진과 AI 답변 도구가 solidual을 찾고, 정확히 설명하고, 설치 명령까지 안내하게 한다. **npm 첫 배포보다 먼저 끝낸다.** npm 페이지는 배포한 시점의 README와 소개로 굳기 때문이다.
+
+**지금 부족한 것(2026-12-29에 공개 사이트에서 확인):** 설명이 "Asks before it acts"처럼 짧은 문구뿐이고, canonical, 공유 이미지, 구조화 데이터, sitemap이 없다. `llms.txt`는 링크만 있고 설명이 없다.
+
+### 설명 문장
+
+- `*.meta.json`의 `description`을 **그것만 읽어도 무엇인지 아는 문장**으로 바꾼다. shadcn CLI와 MCP가 코딩 에이전트에게 보여 주는 문장이고, 검색 결과의 설명으로도 쓴다. 영어 70자에서 160자, 항목마다 달라야 한다. 무엇인지, 사용자가 무엇을 할 수 있는지를 소스에서 확인한 사실로 적는다. 예: "Approval card for Solid 2 that shows what an agent wants to do and lets a person allow or deny it." 같은 틀을 되풀이하지 않고, 꾸미는 말과 검색어 나열을 쓰지 않는다.
+- **화면에 보이는 짧은 문구는 바꾸지 않는다.** 상세 화면과 갤러리는 `.doc.md`의 첫 줄을 쓴다. 지금은 두 값이 같으므로 `generate.mjs`에서 출처만 나눈다. 검색 창은 둘 다로 찾는다.
+
+### 페이지마다
+
+- `title`: 홈은 `solidual · Agent UI components for Solid 2`, 상세는 `Approval component for Solid 2 · solidual`(유틸리티는 utility, 블록은 block). 목록과 Docs도 무엇의 목록인지 말한다. 모두 다르다.
+- `meta description`, 절대 주소 `canonical`(마지막 `/` 포함), Open Graph, Twitter `summary_large_image`, 절대 주소 Markdown `alternate`, `assets/icon.svg` 아이콘.
+- `<meta charset>`은 앞 1024바이트 안에 둔다. 404는 `noindex`이고 canonical과 구조화 데이터가 없다.
+- JSON-LD: 홈은 `WebSite`와 `SoftwareSourceCode`, 상세는 `TechArticle`과 `BreadcrumbList`. 화면이나 저장소에 있는 사실만 적는다. 평점, 사용자 수, 날짜를 지어내지 않는다. `<`를 이스케이프한다. `FAQPage`는 쓰지 않는다.
+- 공유 이미지 `og.png`는 1200×630 한 장을 커밋한다. `DESIGN.md`의 글꼴, 색, 간격으로 그리고 실제 컴포넌트를 보여 준다. 다시 만드는 스크립트를 함께 둔다. 사이트 빌드는 이 스크립트를 돌리지 않는다.
+
+### 사이트 전체
+
+- `sitemap.xml`: 404를 뺀 모든 페이지의 canonical 주소. 정확한 수정일을 알 수 없으니 `lastmod`는 넣지 않는다.
+- `robots.txt`는 만들지 않는다. 크롤러는 `https://handlecusion.github.io/robots.txt`만 읽고 `/solidual/robots.txt`는 읽지 않는다. 지금은 없으므로 모두 허용된다.
+- `llms.txt`: [llmstxt.org](https://llmstxt.org) 형식. 한 줄 소개, 사실 목록(Solid 2 전용, 필요한 것, 지원 SDK, 배포 방식, 라이선스, 설치 명령), 이어서 Docs, Components, Blocks별 링크와 설명.
+- `llms-full.txt`: 문서와 항목별 설명, 설치 명령, 사용법, props, 접근성. 소스 전문은 넣지 않는다.
+- 페이지별 `.md`는 제목, 설명, canonical 주소로 시작한다.
+- Docs 끝에 `Questions`를 둔다. Solid 1에서 되는지, React용 shadcn/ui나 AI Elements와 무엇이 다른지, 어떤 SDK를 쓰는지, npm 패키지인지 복사하는 소스인지, 코딩 에이전트가 어떻게 설치하는지(shadcn MCP). 답은 한두 문장으로 짧게 쓰고 `docs/`와 코드로 확인한다. **홈에는 글을 늘리지 않는다.**
+
+### 저장소와 npm 소개
+
+- `README.md`: 첫 화면에서 무엇인지, 어떻게 설치하는지, 무엇이 들어 있는지 영어로 답한다. 한국어 개발 안내는 그대로 둔다. npm에 아직 없다는 안내는 WP14에서 지운다.
+- 패키지 다섯 개의 `package.json`에 서로 다른 `description`, `keywords`, `homepage`(그 패키지에 맞는 문서 주소), `bugs`를 넣는다. 사람 이름과 메일 주소는 넣지 않는다.
+- 패키지 README는 npm에서 그것만 읽는 사람을 위한 글이다. 첫 문장에서 무엇인지 말하고 `npm install` 명령을 둔다. 상대 링크는 npm에서 깨지니 절대 주소로 바꾼다. 측정 조건과 고지는 지우지 않는다.
+
+**완료:** `node apps/www/seo.test.mjs`가 빌드된 사이트에서 위 규칙을 모두 확인한다(모든 페이지의 제목과 설명이 다르고 길이가 맞음, canonical과 sitemap이 같음, JSON-LD가 파싱됨, `h1`이 하나, 공유 이미지가 1200×630, `llms.txt`와 화면의 내부 링크가 모두 열림, charset 위치). `pnpm test:site`에 넣어 CI와 Pages가 함께 돌린다. 화면은 Docs의 Questions 말고는 달라지지 않는다.
+
+순위나 AI 답변에 나오는지는 약속할 수 없다. Google Search Console과 Bing Webmaster 등록은 사용자 계정이 필요하다.
+
+## WP14 npm 첫 배포
+
+npm 조직 `solidual`(소유자 `handlecusion`)에 `@solidual/{core,markdown,primitives,ai-sdk,tanstack-ai}`를 공개로 배포한다. 배포한 이름과 버전은 다시 쓸 수 없다.
+
+1. 사용자가 npm에 로그인하고 조직을 만든다. 버전을 확인받는다.
+2. 압축 파일을 열어 `dist`, README, LICENSE만 있는지, `workspace:*`가 실제 버전으로 바뀌었는지, 빈 프로젝트에 설치되는지 본다.
+3. `core`부터 배포하고, 진짜 npm에서 설치해 확인한다.
+4. 사이트, README, 빠른 시작에서 "아직 배포하지 않음"과 로컬 레지스트리 안내를 지운다. 공개 주소만으로 빠른 시작을 처음부터 해 본다.
 
 ---
 

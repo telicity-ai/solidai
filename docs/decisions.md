@@ -144,6 +144,7 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 - 저장소 전체를 `https://github.com/handlecusion/solidual`에 공개한다.
 - 문서 사이트와 레지스트리는 `https://handlecusion.github.io/solidual/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
 - 라이선스는 MIT다. 외부에서 가져온 코드는 아래 표를 따른다.
+- npm 패키지는 `handlecusion` 계정이 소유하는 조직 `solidual`에 `@solidual/*`로 배포한다. 그 전에 SEO와 GEO(WP13)를 끝낸다(2026-12-29).
 
 ## 라이선스와 출처
 
@@ -162,6 +163,6 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 
 | 질문 | 지금 가정 | 언제까지 필요한가 |
 |---|---|---|
-| npm 조직 `@solidual`을 가질 수 있나 | 공개 패키지 목록(2026-12, 약 486만 개)에 `solidual`이 들어간 이름은 없다. **패키지 없이 조직만 선점된 경우는 알 수 없다** | 첫 배포 전. 못 가지면 패키지 이름이 전부 바뀌니 가장 먼저 확인할 일이다 |
+| npm 조직 `solidual`을 만들 수 있나 | 사용자가 2026-12-29에 `handlecusion` 계정의 `solidual`에 배포하기로 정했다. 그날 `@solidual/*`로 공개된 패키지는 없었다. **패키지 없이 조직만 선점됐는지는 만들어 봐야 안다** | 첫 배포 전 |
 | 따로 쓸 도메인 | GitHub Pages 주소를 쓴다. 목업은 `example.com` 그대로다 | 급하지 않음. 바꾸면 설치 주소도 바뀐다 |
 | 폴더 이름 | 아직 `solidcn`. T3 Code 프로젝트가 이 경로에 묶여 있어 바꾸지 않았다 | 급하지 않음 |
