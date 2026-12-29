@@ -1,7 +1,7 @@
 {
   "name": "reorder",
   "type": "registry:lib",
-  "description": "Move items with a handle.",
+  "description": "Add keyboard and pointer controls to reorder a list and keep track of the draft while editing an item.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

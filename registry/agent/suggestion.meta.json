@@ -1,7 +1,7 @@
 {
   "name": "suggestion",
   "type": "registry:component",
-  "description": "A next step, one tap away",
+  "description": "Offer follow-up prompts as buttons and pass the selected suggestion to the conversation when the user picks one.",
   "dependencies": ["clsx"],
   "registryDependencies": ["@solidh/tokens", "@solidh/cn", "@solidh/button"],
   "files": [

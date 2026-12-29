@@ -1,7 +1,7 @@
 {
   "name": "diff",
   "type": "registry:component",
-  "description": "Changed lines to accept or reject",
+  "description": "Review added and removed lines in a file, accept or reject individual hunks and undo a decision.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/button", "@solidh/tokens"],
   "files": [

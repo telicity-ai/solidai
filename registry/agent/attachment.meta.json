@@ -1,7 +1,7 @@
 {
   "name": "attachment",
   "type": "registry:component",
-  "description": "Files sent with a message",
+  "description": "A file chip shows upload progress or failure and offers controls to retry an upload or remove the attachment.",
   "dependencies": ["clsx", "lucide", "@solidh/core", "@solidh/markdown"],
   "registryDependencies": [
     "@solidh/tokens",

@@ -1,7 +1,7 @@
 {
   "name": "collapsible",
   "type": "registry:ui",
-  "description": "Reveal optional details.",
+  "description": "Hide optional content behind a trigger that readers can open or close with Enter or Space.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

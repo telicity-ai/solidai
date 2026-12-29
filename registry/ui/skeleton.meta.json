@@ -1,7 +1,7 @@
 {
   "name": "skeleton",
   "type": "registry:ui",
-  "description": "Reserve space while loading.",
+  "description": "Reserve space for loading content with a placeholder whose width, height and visibility you control.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

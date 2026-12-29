@@ -1,7 +1,7 @@
 {
   "name": "message-scroller",
   "type": "registry:component",
-  "description": "Follows the reply, keeps your place",
+  "description": "Follow a streaming reply until the reader scrolls up, preserve their place as history loads and offer a jump back to the end.",
   "dependencies": ["clsx", "lucide", "@solidh/primitives"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens", "@solidh/icon"],
   "files": [

@@ -1,7 +1,7 @@
 {
   "name": "timeline",
   "type": "registry:lib",
-  "description": "Place spans on a shared time axis",
+  "description": "Lay out overlapping spans on a shared time axis and calculate how much time each span spent outside its children.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [],
   "files": [{ "path": "registry/lib/timeline.ts", "type": "registry:lib" }]

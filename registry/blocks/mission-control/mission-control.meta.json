@@ -1,7 +1,7 @@
 {
   "name": "mission-control",
   "type": "registry:block",
-  "description": "Several agents on one task, and what needs you.",
+  "description": "Monitor agents working on the same task, compare their timelines and answer questions or approve actions as they arise.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/lanes",

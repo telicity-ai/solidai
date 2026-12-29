@@ -1,7 +1,7 @@
 {
   "name": "trace",
   "type": "registry:component",
-  "description": "The line every step is built on",
+  "description": "Follow an agent run step by step and expand individual rows to inspect details or nested activity.",
   "dependencies": ["@solidh/core", "lucide", "clsx"],
   "registryDependencies": [
     "@solidh/state-icon",

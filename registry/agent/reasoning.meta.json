@@ -1,7 +1,7 @@
 {
   "name": "reasoning",
   "type": "registry:component",
-  "description": "How long it thought, and about what",
+  "description": "Expand an agent’s reasoning text and see how long the step took from its start and end times.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/trace",

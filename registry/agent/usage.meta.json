@@ -1,7 +1,7 @@
 {
   "name": "usage",
   "type": "registry:component",
-  "description": "Tokens and cost against a budget",
+  "description": "Compare the cost of a run with its budget and see token counts when usage data is available.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

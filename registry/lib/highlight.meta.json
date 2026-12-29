@@ -1,7 +1,7 @@
 {
   "name": "highlight",
   "type": "registry:lib",
-  "description": "Highlight code after typing stops.",
+  "description": "Load a Shiki grammar on demand and turn code into lines of tokens for Code Block, falling back to plain text for unknown languages.",
   "dependencies": ["shiki"],
   "registryDependencies": [],
   "files": [

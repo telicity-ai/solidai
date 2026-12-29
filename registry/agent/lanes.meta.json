@@ -1,7 +1,7 @@
 {
   "name": "lanes",
   "type": "registry:component",
-  "description": "Who worked when",
+  "description": "Compare work across agents on a shared timeline with a separate row of activity spans for each agent.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
     "@solidh/cn",

@@ -1,7 +1,7 @@
 {
   "name": "test-results",
   "type": "registry:component",
-  "description": "What passed and what did not",
+  "description": "Scan a test report by outcome and open an individual test case to investigate a failure.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/cn",

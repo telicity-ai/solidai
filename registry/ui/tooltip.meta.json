@@ -1,7 +1,7 @@
 {
   "name": "tooltip",
   "type": "registry:ui",
-  "description": "Explain a control.",
+  "description": "Explain a control with a hint that appears on focus or after a hover delay and closes on Escape.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

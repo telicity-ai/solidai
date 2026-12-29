@@ -1,7 +1,7 @@
 {
   "name": "tree",
   "type": "registry:lib",
-  "description": "Navigate a hierarchy with the keyboard",
+  "description": "Turn nested data into visible rows and manage keyboard navigation, expansion and selection in a Solid 2 tree.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

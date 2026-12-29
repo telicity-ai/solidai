@@ -1,7 +1,7 @@
 {
   "name": "theme",
   "type": "registry:style",
-  "description": "Use the neutral canvas and ink palette.",
+  "description": "Apply the optional solidh light and dark palettes to base colors such as the page background, text and cards.",
   "cssVars": {
     "light": {
       "background": "#ffffff",

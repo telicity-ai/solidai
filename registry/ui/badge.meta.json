@@ -1,7 +1,7 @@
 {
   "name": "badge",
   "type": "registry:ui",
-  "description": "Label a status.",
+  "description": "Label a status in a small pill with neutral, waiting and failed variants for different kinds of updates.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

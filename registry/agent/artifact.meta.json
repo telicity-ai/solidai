@@ -1,7 +1,7 @@
 {
   "name": "artifact",
   "type": "registry:component",
-  "description": "A document beside the chat",
+  "description": "Keep a document beside the conversation and let readers switch versions or close the document panel.",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
     "@solidh/tokens",

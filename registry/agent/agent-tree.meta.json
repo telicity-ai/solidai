@@ -1,7 +1,7 @@
 {
   "name": "agent-tree",
   "type": "registry:component",
-  "description": "Who started whom",
+  "description": "Explore a tree of agents and their child runs. Collapsed branches still show the most urgent state inside.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/tree",

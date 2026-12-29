@@ -1,7 +1,7 @@
 {
   "name": "input-group",
   "type": "registry:ui",
-  "description": "Put controls in one fieldset.",
+  "description": "Combine an input or textarea with buttons and supporting text inside a single fieldset.",
   "dependencies": ["clsx"],
   "registryDependencies": [
     "@solidh/cn",

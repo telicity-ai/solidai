@@ -40,7 +40,7 @@ function Header(props: { path: string }) {
   const [query, setQuery] = createSignal("")
   const matches = () =>
     entries.filter((e) =>
-      (e.title + " " + e.name + " " + e.description)
+      (e.title + " " + e.name + " " + e.lede + " " + e.description)
         .toLowerCase()
         .includes(query().trim().toLowerCase()),
     )
@@ -313,7 +313,7 @@ function Gallery(props: { section: string }) {
                 </div>
               </div>
               <a href={to(e.path)}>{e.title}</a>
-              <p>{e.description}</p>
+              <p>{e.lede}</p>
             </div>
           )}
         </For>
@@ -328,7 +328,7 @@ function Detail(props: { entry: Entry }) {
   return (
     <article>
       <h1>{props.entry.title}</h1>
-      <p class="lede">{props.entry.description}</p>
+      <p class="lede">{props.entry.lede}</p>
       <div class="row mt-6 mb-3">
         <div class="seg">
           {["Preview", "Code"].map((value, i) => (

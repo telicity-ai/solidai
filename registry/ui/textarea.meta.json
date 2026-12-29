@@ -1,7 +1,7 @@
 {
   "name": "textarea",
   "type": "registry:ui",
-  "description": "Grow a multiline input with its content.",
+  "description": "Let a multiline text field grow as the user types and receive the updated text on each change.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

@@ -1,7 +1,7 @@
 {
   "name": "question",
   "type": "registry:component",
-  "description": "Asks when it needs a choice",
+  "description": "Ask for a choice or a written answer during an agent run and collect responses across multiple questions.",
   "dependencies": ["@solidh/core", "clsx", "@solidh/primitives", "lucide"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens", "@solidh/icon"],
   "files": [

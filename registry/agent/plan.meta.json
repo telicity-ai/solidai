@@ -1,7 +1,7 @@
 {
   "name": "plan",
   "type": "registry:component",
-  "description": "The steps, and how far along",
+  "description": "Track progress through an agent’s ordered plan with a summary and a trace showing the state of each step.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": ["@solidh/trace", "@solidh/cn", "@solidh/tokens"],
   "files": [

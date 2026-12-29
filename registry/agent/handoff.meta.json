@@ -1,7 +1,7 @@
 {
   "name": "handoff",
   "type": "registry:component",
-  "description": "What was passed on, what was not",
+  "description": "See which agent took over a task, what the previous agent passed along and why it left items out.",
   "dependencies": ["clsx", "@solidh/core", "lucide"],
   "registryDependencies": ["@solidh/tokens", "@solidh/cn", "@solidh/icon"],
   "files": [

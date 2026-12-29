@@ -1,7 +1,7 @@
 {
   "name": "queue",
   "type": "registry:component",
-  "description": "Messages waiting their turn",
+  "description": "Review messages waiting to be sent and let the user edit, reorder, remove or send one immediately.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/cn",

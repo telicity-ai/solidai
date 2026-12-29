@@ -1,7 +1,7 @@
 {
   "name": "ansi",
   "type": "registry:lib",
-  "description": "Read terminal text in chunks",
+  "description": "Parse terminal output in chunks, keeping ANSI color and bold formatting across updates and tracking hidden lines.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

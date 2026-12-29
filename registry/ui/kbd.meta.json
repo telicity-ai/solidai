@@ -1,7 +1,7 @@
 {
   "name": "kbd",
   "type": "registry:ui",
-  "description": "Show a keyboard shortcut.",
+  "description": "Display the keys in a keyboard shortcut individually or group them into a single sequence.",
   "dependencies": ["clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

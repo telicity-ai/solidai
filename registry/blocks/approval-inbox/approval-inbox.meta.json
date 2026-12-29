@@ -1,7 +1,7 @@
 {
   "name": "approval-inbox",
   "type": "registry:block",
-  "description": "Every open request, with the reason beside it.",
+  "description": "Select a pending request, review the reason and related changes, then approve or deny the action in one screen.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/block-frame",

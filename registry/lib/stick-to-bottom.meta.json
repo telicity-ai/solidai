@@ -1,7 +1,7 @@
 {
   "name": "stick-to-bottom",
   "type": "registry:lib",
-  "description": "Follow output until the reader scrolls up",
+  "description": "Keep a scrolling log at the latest output as text changes or the viewport resizes, pausing when the reader scrolls up.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

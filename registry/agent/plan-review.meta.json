@@ -1,7 +1,7 @@
 {
   "name": "plan-review",
   "type": "registry:component",
-  "description": "Edit the plan before it starts",
+  "description": "Let people rename, reorder or remove steps in an agent’s proposed plan before starting or rejecting it.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/plan",

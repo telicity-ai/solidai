@@ -1,7 +1,7 @@
 {
   "name": "code-block",
   "type": "registry:component",
-  "description": "Code you can copy",
+  "description": "Display a code snippet with a copy button, an optional file title and a hook for syntax highlighting.",
   "dependencies": ["lucide", "clsx"],
   "registryDependencies": [
     "@solidh/cn",

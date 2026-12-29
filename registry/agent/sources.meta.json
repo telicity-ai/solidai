@@ -1,7 +1,7 @@
 {
   "name": "sources",
   "type": "registry:component",
-  "description": "What the answer is based on",
+  "description": "Expand the citations behind an answer, open checked links in new tabs and read titles even when a URL is unavailable.",
   "dependencies": ["clsx", "lucide", "@solidh/core", "@solidh/markdown"],
   "registryDependencies": [
     "@solidh/tokens",

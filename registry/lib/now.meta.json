@@ -1,7 +1,7 @@
 {
   "name": "now",
   "type": "registry:lib",
-  "description": "Show a clock while work is active.",
+  "description": "Read the current time in milliseconds from a shared timer that ticks while Solid 2 callers are active.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

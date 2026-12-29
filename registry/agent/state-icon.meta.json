@@ -1,7 +1,7 @@
 {
   "name": "state-icon",
   "type": "registry:component",
-  "description": "Mark the state of a step",
+  "description": "Pair a step label with the corresponding icon for any of the six agent states, including a spinner while work runs.",
   "dependencies": ["@solidh/core", "lucide", "clsx"],
   "registryDependencies": ["@solidh/icon", "@solidh/cn", "@solidh/tokens"],
   "files": [

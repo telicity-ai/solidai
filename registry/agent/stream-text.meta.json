@@ -1,7 +1,7 @@
 {
   "name": "stream-text",
   "type": "registry:component",
-  "description": "Markdown that renders as it arrives",
+  "description": "Render a growing Markdown reply in Solid 2 as new text arrives, with code blocks styled for chat.",
   "dependencies": ["clsx", "@solidh/markdown"],
   "registryDependencies": [
     "@solidh/cn",

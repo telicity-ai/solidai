@@ -1,7 +1,7 @@
 {
   "name": "terminal",
   "type": "registry:component",
-  "description": "A command and its live output",
+  "description": "Read a command and its output as it runs, with the working directory and exit code when supplied.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/trace",

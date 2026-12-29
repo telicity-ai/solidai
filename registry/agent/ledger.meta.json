@@ -1,7 +1,7 @@
 {
   "name": "ledger",
   "type": "registry:component",
-  "description": "What it changed, with undo",
+  "description": "Inspect a record of changes an agent made and undo supported actions while tracking the result of each reversal.",
   "dependencies": ["clsx", "@solidh/core", "lucide"],
   "registryDependencies": [
     "@solidh/tokens",

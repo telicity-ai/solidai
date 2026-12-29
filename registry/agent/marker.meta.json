@@ -1,7 +1,7 @@
 {
   "name": "marker",
   "type": "registry:component",
-  "description": "A note between turns",
+  "description": "Place a short note between chat turns with divider lines that screen readers skip.",
   "dependencies": ["clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

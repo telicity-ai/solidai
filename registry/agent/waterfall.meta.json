@@ -1,7 +1,7 @@
 {
   "name": "waterfall",
   "type": "registry:component",
-  "description": "Where the time went",
+  "description": "Inspect nested spans on a time axis and find the step that spent the most time outside its children.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/tree",

@@ -1,7 +1,7 @@
 {
   "name": "workspace",
   "type": "registry:block",
-  "description": "One agent, its plan and its changes.",
+  "description": "Switch between agent runs, chat about a task, review its plan and inspect file changes alongside the conversation.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/block-frame",

@@ -1,7 +1,7 @@
 {
   "name": "popover",
   "type": "registry:ui",
-  "description": "Show details beside a control.",
+  "description": "Attach a panel to a trigger so people can read details and close the panel without leaving the page.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/popover.tsx", "type": "registry:ui" }]

@@ -1,7 +1,7 @@
 {
   "name": "approval",
   "type": "registry:component",
-  "description": "Asks before it acts",
+  "description": "Review the exact command an agent wants to run, approve or deny it and see the outcome in the same card.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/button",

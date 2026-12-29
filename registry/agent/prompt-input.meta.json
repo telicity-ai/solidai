@@ -1,7 +1,7 @@
 {
   "name": "prompt-input",
   "type": "registry:component",
-  "description": "Write, attach, stop",
+  "description": "Write and submit a prompt, stop an active reply and restore the draft if submission fails.",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
     "@solidh/cn",

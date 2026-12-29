@@ -1,7 +1,7 @@
 {
   "name": "recap",
   "type": "registry:component",
-  "description": "What happened while you were away",
+  "description": "Catch up on completed, failed and stopped runs since a given time and see requests that still need an answer.",
   "dependencies": ["clsx", "@solidh/core"],
   "registryDependencies": [
     "@solidh/tokens",

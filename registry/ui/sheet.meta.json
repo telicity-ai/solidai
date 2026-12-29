@@ -1,7 +1,7 @@
 {
   "name": "sheet",
   "type": "registry:ui",
-  "description": "Open a panel at the edge of the screen.",
+  "description": "Open a dialog at the edge of the screen with space for a title, description and close control.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/sheet.tsx", "type": "registry:ui" }]

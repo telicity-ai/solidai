@@ -1,7 +1,7 @@
 {
   "name": "prompt-input-attach",
   "type": "registry:component",
-  "description": "Pick, drop or paste files",
+  "description": "Add a file picker to a prompt form and collect files that users drop or paste into the form.",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
     "@solidh/tokens",

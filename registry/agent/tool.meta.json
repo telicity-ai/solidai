@@ -1,7 +1,7 @@
 {
   "name": "tool",
   "type": "registry:component",
-  "description": "A call, its result or its error",
+  "description": "Inspect an agent’s tool call, expand long input or output and read the error when a call fails.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
     "@solidh/trace",

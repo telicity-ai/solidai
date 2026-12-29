@@ -1,7 +1,7 @@
 {
   "name": "web-preview",
   "type": "registry:component",
-  "description": "The page it just built, running",
+  "description": "View a page in a sandboxed frame with an address bar, reload control and optional navigation and close actions.",
   "dependencies": ["clsx", "lucide", "@solidh/markdown"],
   "registryDependencies": [
     "@solidh/tokens",

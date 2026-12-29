@@ -174,10 +174,12 @@ function signatures({ path, code }) {
   })
 }
 // "## " sections become page headings, so the outline stays in order.
-function sections(doc, description) {
+function sections(doc) {
   const [usage, ...rest] = doc.split(/^## /m)
+  const [lede, ...body] = usage.split("\n")
   return {
-    usage: usage.replace(description, "").trim(),
+    lede,
+    usage: body.join("\n").trim(),
     sections: rest.map((part) => {
       const [title, ...body] = part.split("\n")
       return { title: title.trim(), body: body.join("\n").trim() }
@@ -194,7 +196,7 @@ const entries = items.flatMap((item) => {
   const group = meta.split("/")[0]
   const section = item.type === "registry:block" ? "blocks" : "components"
   const doc = read(base + ".doc.md")
-  const page = sections(doc, item.description)
+  const page = sections(doc)
   const sources = item.files.map(({ path }) => ({ path, code: read(path) }))
   return [
     {

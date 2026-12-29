@@ -1,7 +1,7 @@
 {
   "name": "block-frame",
   "type": "registry:component",
-  "description": "Shared layout and request card for blocks.",
+  "description": "Build a responsive workspace around a selectable list of runs and reuse its request card for command approvals.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
     "@solidh/agent-inbox",

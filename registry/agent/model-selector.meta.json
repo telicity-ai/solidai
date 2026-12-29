@@ -1,7 +1,7 @@
 {
   "name": "model-selector",
   "type": "registry:component",
-  "description": "Pick a model and effort",
+  "description": "Search the available models, choose one for a conversation and optionally set its reasoning effort.",
   "dependencies": ["clsx", "lucide", "@solidh/core"],
   "registryDependencies": [
     "@solidh/tokens",

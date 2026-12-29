@@ -1,7 +1,7 @@
 {
   "name": "run-inspector",
   "type": "registry:block",
-  "description": "Where a finished run spent its time and money.",
+  "description": "Select a span in a run’s waterfall to examine timing, cost, context usage and errors in a detail panel.",
   "dependencies": ["@solidh/core"],
   "registryDependencies": [
     "@solidh/waterfall",

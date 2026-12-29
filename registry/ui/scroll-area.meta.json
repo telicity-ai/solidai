@@ -1,7 +1,7 @@
 {
   "name": "scroll-area",
   "type": "registry:ui",
-  "description": "Scroll long content.",
+  "description": "Give long content a focusable scroll region that readers can navigate with the arrow keys.",
   "dependencies": ["clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

@@ -1,7 +1,7 @@
 {
   "name": "tokens",
   "type": "registry:style",
-  "description": "Add semantic colors, shapes, shadows and motion.",
+  "description": "Add colors for waiting, failures and code changes along with radii, shadows and motion settings while keeping your base palette.",
   "cssVars": {
     "light": {
       "waiting": "#c2410c",

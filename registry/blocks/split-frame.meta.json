@@ -1,7 +1,7 @@
 {
   "name": "split-frame",
   "type": "registry:component",
-  "description": "Shared layout and cost summary for two-column blocks.",
+  "description": "Arrange two panels side by side or stack them in narrow spaces and total known costs while flagging missing prices.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

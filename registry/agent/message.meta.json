@@ -1,7 +1,7 @@
 {
   "name": "message",
   "type": "registry:component",
-  "description": "One turn from either side",
+  "description": "Compose a user or assistant turn with a sender label, message content and a separate area for actions.",
   "dependencies": ["clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

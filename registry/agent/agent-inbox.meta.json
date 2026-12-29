@@ -1,7 +1,7 @@
 {
   "name": "agent-inbox",
   "type": "registry:component",
-  "description": "Every task, yours first",
+  "description": "Browse agent runs in order of attention, see how many requests need answers and select a run with the keyboard.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
     "@solidh/state-icon",

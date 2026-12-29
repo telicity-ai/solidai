@@ -1,7 +1,7 @@
 {
   "name": "autonomy",
   "type": "registry:component",
-  "description": "How far it can go alone",
+  "description": "Let people choose how independently an agent can work by switching between the levels you define.",
   "dependencies": ["clsx"],
   "registryDependencies": [
     "@solidh/cn",

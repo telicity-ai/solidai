@@ -1,7 +1,7 @@
 {
   "name": "file-tree",
   "type": "registry:component",
-  "description": "Files it made or changed",
+  "description": "Browse changed files by folder, compare line counts and see both paths when an agent renames a file.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/tree",

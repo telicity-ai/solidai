@@ -1,7 +1,7 @@
 {
   "name": "select",
   "type": "registry:ui",
-  "description": "Choose from a list.",
+  "description": "Pick a value from a list of options and show the current selection inside the trigger.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/select.tsx", "type": "registry:ui" }]

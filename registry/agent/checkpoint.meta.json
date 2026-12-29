@@ -1,7 +1,7 @@
 {
   "name": "checkpoint",
   "type": "registry:component",
-  "description": "A point you can go back to",
+  "description": "Mark a point in an agent run and offer a restore action so the user can return to that checkpoint.",
   "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
     "@solidh/cn",

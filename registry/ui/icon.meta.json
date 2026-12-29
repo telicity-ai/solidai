@@ -1,7 +1,7 @@
 {
   "name": "icon",
   "type": "registry:ui",
-  "description": "Draw a Lucide outline.",
+  "description": "Render Lucide node data as an inline SVG in Solid 2 and size the decorative icon with CSS classes.",
   "dependencies": ["lucide", "clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

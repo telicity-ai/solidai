@@ -1,7 +1,7 @@
 {
   "name": "button",
   "type": "registry:ui",
-  "description": "Trigger an action.",
+  "description": "Trigger an action with a Solid 2 button and choose an outline, soft or ghost style or an icon-only size.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [

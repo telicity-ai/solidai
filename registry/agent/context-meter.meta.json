@@ -1,7 +1,7 @@
 {
   "name": "context-meter",
   "type": "registry:component",
-  "description": "What fills the context window",
+  "description": "See how much of a model’s context window is in use with a segmented bar or a compact ring.",
   "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
