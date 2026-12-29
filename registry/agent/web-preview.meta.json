@@ -2,12 +2,12 @@
   "name": "web-preview",
   "type": "registry:component",
   "description": "The page it just built, running",
-  "dependencies": ["clsx", "lucide", "@solidual/markdown"],
+  "dependencies": ["clsx", "lucide", "@solidh/markdown"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon"
   ],
   "files": [
     {

@@ -4,10 +4,10 @@
   "description": "Put controls in one fieldset.",
   "dependencies": ["clsx"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/textarea",
-    "@solidual/tokens"
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/textarea",
+    "@solidh/tokens"
   ],
   "files": [
     {

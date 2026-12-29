@@ -2,13 +2,13 @@
   "name": "terminal",
   "type": "registry:component",
   "description": "A command and its live output",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [
-    "@solidual/trace",
-    "@solidual/stick-to-bottom",
-    "@solidual/ansi",
-    "@solidual/button",
-    "@solidual/tokens"
+    "@solidh/trace",
+    "@solidh/stick-to-bottom",
+    "@solidh/ansi",
+    "@solidh/button",
+    "@solidh/tokens"
   ],
   "files": [
     {

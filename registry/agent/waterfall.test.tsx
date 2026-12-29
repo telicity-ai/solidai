@@ -1,5 +1,5 @@
+import type { Span } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { Span } from "@solidual/core"
 import { createSignal, type Element, flush } from "solid-js"
 import { afterEach, expect, test, vi } from "vitest"
 import { Lanes } from "./lanes"

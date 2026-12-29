@@ -2,8 +2,8 @@
   "name": "context-meter",
   "type": "registry:component",
   "description": "What fills the context window",
-  "dependencies": ["@solidual/core", "clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "dependencies": ["@solidh/core", "clsx"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/context-meter.tsx",

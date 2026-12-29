@@ -1,5 +1,5 @@
+import type { FileChange, Run, StepState } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { FileChange, Run, StepState } from "@solidual/core"
 import { createSignal, type Element, flush } from "solid-js"
 import { afterEach, expect, test, vi } from "vitest"
 import { AgentInbox } from "./agent-inbox"

@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/noNoninteractiveTabindex: Both regions scroll independently.
+
+import { formatDuration } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatDuration } from "@solidual/core"
 import { createMemo, createSignal, For, omit, Show } from "solid-js"
 import { ContextMeter } from "~/registry/agent/context-meter"
 import { Usage } from "~/registry/agent/usage"

@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Group a title with supporting information.",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/ui/item.tsx",

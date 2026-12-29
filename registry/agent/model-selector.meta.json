@@ -2,14 +2,14 @@
   "name": "model-selector",
   "type": "registry:component",
   "description": "Pick a model and effort",
-  "dependencies": ["clsx", "lucide", "@solidual/core"],
+  "dependencies": ["clsx", "lucide", "@solidh/core"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/command",
-    "@solidual/dialog",
-    "@solidual/dropdown-menu",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/command",
+    "@solidh/dialog",
+    "@solidh/dropdown-menu",
+    "@solidh/icon"
   ],
   "files": [
     {

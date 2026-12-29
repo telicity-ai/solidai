@@ -2,12 +2,8 @@
   "name": "message-scroller",
   "type": "registry:component",
   "description": "Follows the reply, keeps your place",
-  "dependencies": ["clsx", "lucide", "@solidual/primitives"],
-  "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/tokens",
-    "@solidual/icon"
-  ],
+  "dependencies": ["clsx", "lucide", "@solidh/primitives"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens", "@solidh/icon"],
   "files": [
     {
       "path": "registry/agent/message-scroller.tsx",

@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/noNoninteractiveTabindex: Both regions scroll independently.
+
+import { formatCost, formatDuration, isSettled } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatCost, formatDuration, isSettled } from "@solidual/core"
 import { createMemo, createSignal, For, omit, Show } from "solid-js"
 import { Lanes } from "~/registry/agent/lanes"
 import { Question } from "~/registry/agent/question"

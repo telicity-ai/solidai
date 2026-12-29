@@ -1,7 +1,7 @@
+import * as AI from "@solidh/ai-sdk"
+import type { Step } from "@solidh/core"
+import * as TS from "@solidh/tanstack-ai"
 import { render } from "@solidjs/web"
-import * as AI from "@solidual/ai-sdk"
-import type { Step } from "@solidual/core"
-import * as TS from "@solidual/tanstack-ai"
 import { type Accessor, flush } from "solid-js"
 import { afterEach, expect, test } from "vitest"
 // Resolve the server from the adapter workspace that owns the dev dependency.

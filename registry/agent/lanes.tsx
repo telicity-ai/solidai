@@ -1,5 +1,5 @@
+import { formatDuration, type Span, type StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatDuration, type Span, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { createMemo, createSignal, For, omit, onSettled, Show } from "solid-js"
 import { StateIcon } from "~/registry/agent/state-icon"

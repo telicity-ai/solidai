@@ -2,16 +2,16 @@
   "name": "run-inspector",
   "type": "registry:block",
   "description": "Where a finished run spent its time and money.",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [
-    "@solidual/waterfall",
-    "@solidual/usage",
-    "@solidual/context-meter",
-    "@solidual/split-frame",
-    "@solidual/now",
-    "@solidual/timeline",
-    "@solidual/button",
-    "@solidual/tokens"
+    "@solidh/waterfall",
+    "@solidh/usage",
+    "@solidh/context-meter",
+    "@solidh/split-frame",
+    "@solidh/now",
+    "@solidh/timeline",
+    "@solidh/button",
+    "@solidh/tokens"
   ],
   "files": [
     {

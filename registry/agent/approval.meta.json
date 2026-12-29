@@ -2,13 +2,13 @@
   "name": "approval",
   "type": "registry:component",
   "description": "Asks before it acts",
-  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/button",
-    "@solidual/state-icon",
-    "@solidual/icon",
-    "@solidual/cn",
-    "@solidual/tokens"
+    "@solidh/button",
+    "@solidh/state-icon",
+    "@solidh/icon",
+    "@solidh/cn",
+    "@solidh/tokens"
   ],
   "files": [
     {

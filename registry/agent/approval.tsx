@@ -1,5 +1,5 @@
+import type { StepRequest, StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { StepRequest, StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { Terminal, Undo2 } from "lucide"
 import {

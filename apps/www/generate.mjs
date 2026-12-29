@@ -31,7 +31,7 @@ function quickstart(sdk, title) {
   const sections = [
     [
       title,
-      "From the solidual checkout with Node 24 and OPENAI_API_KEY in the server environment, run this to create a temporary app. Open the printed URL. Ask “What time?” and approve the clock read. Ask again and deny it. Request a long story and press Stop while it streams.",
+      "From the solidh checkout with Node 24 and OPENAI_API_KEY in the server environment, run this to create a temporary app. Open the printed URL. Ask “What time?” and approve the clock read. Ask again and deny it. Request a long story and press Stop while it streams.",
       "npx -y pnpm@12.31.0 example:" + sdk,
       "sh",
     ],
@@ -59,7 +59,7 @@ function quickstart(sdk, title) {
         "echo '@import \"tailwindcss\";' > src/app.css",
         "npm install",
         "npx shadcn@4.24.1 add " +
-          chatItems.map((name) => "@solidual/" + name).join(" ") +
+          chatItems.map((name) => "@solidh/" + name).join(" ") +
           " -y",
       ].join("\n"),
       "sh",
@@ -89,14 +89,14 @@ function quickstart(sdk, title) {
     ...rest,
   ])
 }
-const install = (name) => "npx shadcn@4.24.1 add @solidual/" + name
+const install = (name) => "npx shadcn@4.24.1 add @solidh/" + name
 const config = JSON.stringify(
-  { registries: { "@solidual": homepage + "/r/{name}.json" } },
+  { registries: { "@solidh": homepage + "/r/{name}.json" } },
   null,
   2,
 )
 const notice =
-  "The @solidual npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
+  "The @solidh npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
 const docs = [
   [
     "Add the registry",
@@ -121,8 +121,8 @@ const docs = [
     "Quick starts",
     "Choose one SDK. Both examples use a local registry for unpublished packages. Clone the repository and install its dependencies once.",
     [
-      "git clone https://github.com/handlecusion/solidual.git",
-      "cd solidual",
+      "git clone https://github.com/handlecusion/solidh.git",
+      "cd solidh",
       "npx -y pnpm@12.31.0 install --frozen-lockfile",
     ].join("\n"),
     "sh",

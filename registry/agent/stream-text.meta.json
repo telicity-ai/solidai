@@ -2,11 +2,11 @@
   "name": "stream-text",
   "type": "registry:component",
   "description": "Markdown that renders as it arrives",
-  "dependencies": ["clsx", "@solidual/markdown"],
+  "dependencies": ["clsx", "@solidh/markdown"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/tokens",
-    "@solidual/code-block"
+    "@solidh/cn",
+    "@solidh/tokens",
+    "@solidh/code-block"
   ],
   "files": [
     {

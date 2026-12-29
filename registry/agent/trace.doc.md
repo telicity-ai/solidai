@@ -11,7 +11,7 @@ import {
   TraceTitle,
   TraceContent,
 } from "~/components/agent/trace"
-import type { Step } from "@solidual/core"
+import type { Step } from "@solidh/core"
 import { Show, createSignal } from "solid-js"
 import { Button } from "~/components/ui/button"
 

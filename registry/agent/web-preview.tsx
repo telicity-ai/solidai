@@ -1,5 +1,5 @@
+import { safeHref } from "@solidh/markdown"
 import type { ComponentProps } from "@solidjs/web"
-import { safeHref } from "@solidual/markdown"
 import type { ClassValue } from "clsx"
 import { ExternalLink, RefreshCw, X } from "lucide"
 import { createMemo, createSignal, omit, onSettled, Show } from "solid-js"

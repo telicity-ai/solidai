@@ -2,7 +2,7 @@
   "name": "timeline",
   "type": "registry:lib",
   "description": "Place spans on a shared time axis",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [],
   "files": [{ "path": "registry/lib/timeline.ts", "type": "registry:lib" }]
 }

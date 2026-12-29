@@ -3,7 +3,7 @@
   "type": "registry:component",
   "description": "One turn from either side",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/message.tsx",

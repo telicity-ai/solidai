@@ -2,12 +2,8 @@
   "name": "diff",
   "type": "registry:component",
   "description": "Changed lines to accept or reject",
-  "dependencies": ["@solidual/core", "clsx"],
-  "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/tokens"
-  ],
+  "dependencies": ["@solidh/core", "clsx"],
+  "registryDependencies": ["@solidh/cn", "@solidh/button", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/diff.tsx",

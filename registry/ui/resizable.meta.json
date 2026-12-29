@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Adjust the space between panels.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/resizable.tsx", "type": "registry:ui" }]
 }

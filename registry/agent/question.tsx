@@ -1,6 +1,6 @@
+import type { Question as Item, StepState } from "@solidh/core"
+import * as Q from "@solidh/primitives/questionnaire"
 import type { ComponentProps } from "@solidjs/web"
-import type { Question as Item, StepState } from "@solidual/core"
-import * as Q from "@solidual/primitives/questionnaire"
 import type { ClassValue } from "clsx"
 import { Check, Circle, Square } from "lucide"
 import {

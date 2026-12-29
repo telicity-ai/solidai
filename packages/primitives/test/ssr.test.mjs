@@ -20,7 +20,7 @@ test("README matches the compiled examples with package imports", () => {
   expect(read("README.md")).toContain(
     read("test/examples.tsx").replaceAll(
       'from "../src/',
-      'from "@solidual/primitives/',
+      'from "@solidh/primitives/',
     ),
   )
 })

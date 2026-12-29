@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Choose one option from a short list.",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/ui/segmented-control.tsx",

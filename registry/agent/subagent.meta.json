@@ -2,8 +2,8 @@
   "name": "subagent",
   "type": "registry:component",
   "description": "Work handed to another agent",
-  "dependencies": ["@solidual/core"],
-  "registryDependencies": ["@solidual/trace", "@solidual/tokens"],
+  "dependencies": ["@solidh/core"],
+  "registryDependencies": ["@solidh/trace", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/subagent.tsx",

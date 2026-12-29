@@ -2,12 +2,12 @@
   "name": "agent-inbox",
   "type": "registry:component",
   "description": "Every task, yours first",
-  "dependencies": ["@solidual/core", "clsx"],
+  "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
-    "@solidual/state-icon",
-    "@solidual/tree",
-    "@solidual/cn",
-    "@solidual/tokens"
+    "@solidh/state-icon",
+    "@solidh/tree",
+    "@solidh/cn",
+    "@solidh/tokens"
   ],
   "files": [
     {

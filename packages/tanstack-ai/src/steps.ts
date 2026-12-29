@@ -1,4 +1,4 @@
-import type { Step, StepKind, StepState } from "@solidual/core"
+import type { Step, StepKind, StepState } from "@solidh/core"
 import type {
   ChatClientState,
   ToolCallPart,

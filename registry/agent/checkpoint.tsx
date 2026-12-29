@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/useSemanticElements: custom focus behavior on ARIA groups and controls
+
+import type { Checkpoint as Point } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { Checkpoint as Point } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { Flag } from "lucide"
 import { createMemo, createSignal, omit, onCleanup, Show } from "solid-js"

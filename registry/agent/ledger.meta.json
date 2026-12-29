@@ -2,12 +2,12 @@
   "name": "ledger",
   "type": "registry:component",
   "description": "What it changed, with undo",
-  "dependencies": ["clsx", "@solidual/core", "lucide"],
+  "dependencies": ["clsx", "@solidh/core", "lucide"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon"
   ],
   "files": [
     {

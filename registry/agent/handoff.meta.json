@@ -2,12 +2,8 @@
   "name": "handoff",
   "type": "registry:component",
   "description": "What was passed on, what was not",
-  "dependencies": ["clsx", "@solidual/core", "lucide"],
-  "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/icon"
-  ],
+  "dependencies": ["clsx", "@solidh/core", "lucide"],
+  "registryDependencies": ["@solidh/tokens", "@solidh/cn", "@solidh/icon"],
   "files": [
     {
       "path": "registry/agent/handoff.tsx",

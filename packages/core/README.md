@@ -1,9 +1,9 @@
-# @solidual/core
+# @solidh/core
 
 Shared types and pure helpers for agent UIs. No runtime dependencies.
 
 ```ts
-import { summarize, type StepState } from "@solidual/core"
+import { summarize, type StepState } from "@solidh/core"
 
 const states: StepState[] = ["done", "waiting"]
 export const state = summarize(states)

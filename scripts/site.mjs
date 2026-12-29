@@ -1,4 +1,4 @@
-// The docs site can live below a path, such as https://example.github.io/solidual.
+// The docs site can live below a path, such as https://example.github.io/solidh.
 const url = new URL(process.env.SITE_URL ?? "http://localhost:4173")
 export const base = url.pathname.replace(/\/$/, "")
 export const homepage = url.origin + base

@@ -2,12 +2,12 @@
   "name": "tool",
   "type": "registry:component",
   "description": "A call, its result or its error",
-  "dependencies": ["@solidual/core", "clsx"],
+  "dependencies": ["@solidh/core", "clsx"],
   "registryDependencies": [
-    "@solidual/trace",
-    "@solidual/button",
-    "@solidual/cn",
-    "@solidual/tokens"
+    "@solidh/trace",
+    "@solidh/button",
+    "@solidh/cn",
+    "@solidh/tokens"
   ],
   "files": [
     {

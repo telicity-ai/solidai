@@ -1,5 +1,5 @@
 import { render } from "@solidjs/web"
-import { createChat, toSteps } from "@solidual/tanstack-ai"
+import { createChat, toSteps } from "@solidh/tanstack-ai"
 import { fetchServerSentEvents } from "@tanstack/ai-client"
 import { View } from "./View"
 import "./app.css"

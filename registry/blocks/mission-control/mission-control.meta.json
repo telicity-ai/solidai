@@ -2,15 +2,15 @@
   "name": "mission-control",
   "type": "registry:block",
   "description": "Several agents on one task, and what needs you.",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [
-    "@solidual/lanes",
-    "@solidual/question",
-    "@solidual/block-frame",
-    "@solidual/split-frame",
-    "@solidual/now",
-    "@solidual/button",
-    "@solidual/tokens"
+    "@solidh/lanes",
+    "@solidh/question",
+    "@solidh/block-frame",
+    "@solidh/split-frame",
+    "@solidh/now",
+    "@solidh/button",
+    "@solidh/tokens"
   ],
   "files": [
     {

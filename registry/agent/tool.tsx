@@ -1,5 +1,5 @@
+import type { Step } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { Step } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { createMemo, createSignal, For, omit, Show } from "solid-js"
 import {

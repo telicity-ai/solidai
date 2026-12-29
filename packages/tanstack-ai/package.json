@@ -1,10 +1,10 @@
 {
-  "name": "@solidual/tanstack-ai",
+  "name": "@solidh/tanstack-ai",
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/handlecusion/solidual.git",
+    "url": "git+https://github.com/handlecusion/solidh.git",
     "directory": "packages/tanstack-ai"
   },
   "type": "module",
@@ -31,7 +31,7 @@
     "solid-js": "^2.0.6"
   },
   "dependencies": {
-    "@solidual/core": "workspace:*"
+    "@solidh/core": "workspace:*"
   },
   "devDependencies": {
     "@tanstack/ai": "1.16.0"

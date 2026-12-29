@@ -4,10 +4,10 @@
   "description": "How far it can go alone",
   "dependencies": ["clsx"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/segmented-control",
-    "@solidual/tokens"
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/segmented-control",
+    "@solidh/tokens"
   ],
   "files": [
     {

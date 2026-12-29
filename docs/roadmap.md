@@ -72,14 +72,14 @@ flowchart LR
 - 시험 중 Solid 개발 경고가 나오면 실패하게 한다.
 - `docs/reference`의 시험을 CI에서도 돌린다.
 - `meta.json`을 합치는 스크립트와 레지스트리 검사 스크립트: import한 `~/registry/...`가 모두 `registryDependencies`에 있는지, 이름이 npm 패키지와 겹치지 않는지, 설명이 있는지.
-- **설치 시험 스크립트** `pnpm test:install <이름>`: 임시 폴더에 빈 Solid 2 프로젝트를 만들고, 레지스트리 JSON은 로컬 서버로, 아직 배포하지 않은 `@solidual/*` 패키지는 로컬 npm 레지스트리(Verdaccio)로 내보낸다. `.npmrc`의 `@solidual:registry`를 로컬 주소로 두면 진짜 npm에는 가지 않는다. 설치한 뒤 `tsc`와 빌드를 돌린다. `DISABLE_TELEMETRY=1`을 준다.
+- **설치 시험 스크립트** `pnpm test:install <이름>`: 임시 폴더에 빈 Solid 2 프로젝트를 만들고, 레지스트리 JSON은 로컬 서버로, 아직 배포하지 않은 `@solidh/*` 패키지는 로컬 npm 레지스트리(Verdaccio)로 내보낸다. `.npmrc`의 `@solidh:registry`를 로컬 주소로 두면 진짜 npm에는 가지 않는다. 설치한 뒤 `tsc`와 빌드를 돌린다. `DISABLE_TELEMETRY=1`을 준다.
 - 부품을 눈으로 볼 간단한 화면(`pnpm demo`). 모든 `*.demo.tsx`를 목록으로 보여준다.
 
 **완료:** 새로 받은 저장소에서 `pnpm install && pnpm check`(타입, lint, 시험, 빌드)가 통과한다. 바깥으로 배포하는 작업은 넣지 않는다.
 
 ## WP1 core
 
-[packages.md](packages.md#solidualcore)대로. 참고 코드를 옮긴다.
+[packages.md](packages.md#solidhcore)대로. 참고 코드를 옮긴다.
 
 **완료:** 참고 시험을 옮기고 함수마다 경계값 시험(0, 음수, 단위가 바뀌는 지점). 의존성 0개. 빌드 결과에 Solid import가 없다.
 
@@ -120,7 +120,7 @@ flowchart LR
 - 모든 항목으로 설치 시험을 돌린다.
 - `/llms.txt`, 페이지별 Markdown, `/r/registry.json`.
 
-**완료:** 로컬에서 만든 주소로 `npx shadcn@latest add @solidual/trace`가 되고 코딩 에이전트가 MCP로 목록을 읽는다. 공개 배포는 도메인과 호스팅을 사용자가 정한 뒤에 한다.
+**완료:** 로컬에서 만든 주소로 `npx shadcn@latest add @solidh/trace`가 되고 코딩 에이전트가 MCP로 목록을 읽는다. 공개 배포는 도메인과 호스팅을 사용자가 정한 뒤에 한다.
 
 ## WP9 P1 마무리
 
@@ -155,7 +155,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 
 ## WP13 SEO와 GEO
 
-검색 엔진과 AI 답변 도구가 solidual을 찾고, 정확히 설명하고, 설치 명령까지 안내하게 한다. **npm 첫 배포보다 먼저 끝낸다.** npm 페이지는 배포한 시점의 README와 소개로 굳기 때문이다.
+검색 엔진과 AI 답변 도구가 solidh를 찾고, 정확히 설명하고, 설치 명령까지 안내하게 한다. **npm 첫 배포보다 먼저 끝낸다.** npm 페이지는 배포한 시점의 README와 소개로 굳기 때문이다.
 
 **지금 부족한 것(2026-12-29에 공개 사이트에서 확인):** 설명이 "Asks before it acts"처럼 짧은 문구뿐이고, canonical, 공유 이미지, 구조화 데이터, sitemap이 없다. `llms.txt`는 링크만 있고 설명이 없다.
 
@@ -166,7 +166,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 
 ### 페이지마다
 
-- `title`: 홈은 `solidual · Agent UI components for Solid 2`, 상세는 `Approval component for Solid 2 · solidual`(유틸리티는 utility, 블록은 block). 목록과 Docs도 무엇의 목록인지 말한다. 모두 다르다.
+- `title`: 홈은 `solidh · Agent UI components for Solid 2`, 상세는 `Approval component for Solid 2 · solidh`(유틸리티는 utility, 블록은 block). 목록과 Docs도 무엇의 목록인지 말한다. 모두 다르다.
 - `meta description`, 절대 주소 `canonical`(마지막 `/` 포함), Open Graph, Twitter `summary_large_image`, 절대 주소 Markdown `alternate`, `assets/icon.svg` 아이콘.
 - `<meta charset>`은 앞 1024바이트 안에 둔다. 404는 `noindex`이고 canonical과 구조화 데이터가 없다.
 - JSON-LD: 홈은 `WebSite`와 `SoftwareSourceCode`, 상세는 `TechArticle`과 `BreadcrumbList`. 화면이나 저장소에 있는 사실만 적는다. 평점, 사용자 수, 날짜를 지어내지 않는다. `<`를 이스케이프한다. `FAQPage`는 쓰지 않는다.
@@ -175,7 +175,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 ### 사이트 전체
 
 - `sitemap.xml`: 404를 뺀 모든 페이지의 canonical 주소. 정확한 수정일을 알 수 없으니 `lastmod`는 넣지 않는다.
-- `robots.txt`는 만들지 않는다. 크롤러는 `https://handlecusion.github.io/robots.txt`만 읽고 `/solidual/robots.txt`는 읽지 않는다. 지금은 없으므로 모두 허용된다.
+- `robots.txt`는 만들지 않는다. 크롤러는 `https://handlecusion.github.io/robots.txt`만 읽고 `/solidh/robots.txt`는 읽지 않는다. 지금은 없으므로 모두 허용된다.
 - `llms.txt`: [llmstxt.org](https://llmstxt.org) 형식. 한 줄 소개, 사실 목록(Solid 2 전용, 필요한 것, 지원 SDK, 배포 방식, 라이선스, 설치 명령), 이어서 Docs, Components, Blocks별 링크와 설명.
 - `llms-full.txt`: 문서와 항목별 설명, 설치 명령, 사용법, props, 접근성. 소스 전문은 넣지 않는다.
 - 페이지별 `.md`는 제목, 설명, canonical 주소로 시작한다.
@@ -193,7 +193,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 
 ## WP14 npm 첫 배포
 
-npm 조직 `solidual`(소유자 `handlecusion`)에 `@solidual/{core,markdown,primitives,ai-sdk,tanstack-ai}`를 공개로 배포한다. 배포한 이름과 버전은 다시 쓸 수 없다.
+npm 조직 `solidh`(소유자 `handlecusion`)에 `@solidh/{core,markdown,primitives,ai-sdk,tanstack-ai}`를 공개로 배포한다. 배포한 이름과 버전은 다시 쓸 수 없다.
 
 1. 사용자가 npm에 로그인하고 조직을 만든다. 버전을 확인받는다.
 2. 압축 파일을 열어 `dist`, README, LICENSE만 있는지, `workspace:*`가 실제 버전으로 바뀌었는지, 빈 프로젝트에 설치되는지 본다.

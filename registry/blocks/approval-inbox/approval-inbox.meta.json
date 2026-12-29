@@ -2,12 +2,12 @@
   "name": "approval-inbox",
   "type": "registry:block",
   "description": "Every open request, with the reason beside it.",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [
-    "@solidual/block-frame",
-    "@solidual/diff",
-    "@solidual/tokens",
-    "@solidual/trace"
+    "@solidh/block-frame",
+    "@solidh/diff",
+    "@solidh/tokens",
+    "@solidh/trace"
   ],
   "files": [
     {

@@ -1,5 +1,5 @@
+import { byAttention, needsYou, type Run, type StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { byAttention, needsYou, type Run, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import {
   createEffect,

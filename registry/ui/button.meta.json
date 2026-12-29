@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Trigger an action.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/ui/button.tsx",

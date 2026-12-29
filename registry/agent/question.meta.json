@@ -2,12 +2,8 @@
   "name": "question",
   "type": "registry:component",
   "description": "Asks when it needs a choice",
-  "dependencies": ["@solidual/core", "clsx", "@solidual/primitives", "lucide"],
-  "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/tokens",
-    "@solidual/icon"
-  ],
+  "dependencies": ["@solidh/core", "clsx", "@solidh/primitives", "lucide"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens", "@solidh/icon"],
   "files": [
     {
       "path": "registry/agent/question.tsx",

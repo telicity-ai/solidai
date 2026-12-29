@@ -1,5 +1,5 @@
+import type { StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import {
   CircleCheck,

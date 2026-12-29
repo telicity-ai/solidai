@@ -2,7 +2,7 @@
 
 기본 부품 23개, 에이전트 컴포넌트 37개, 블록 4개. 이름과 한 줄 설명은 목업의 Components 화면과 같다.
 
-이 문서는 **무엇을 만족해야 하는지**를 정한다. 모양은 [DESIGN.md](../DESIGN.md)와 목업, 쓰는 방식은 [architecture.md](architecture.md#컴포넌트-쓰는-법)를 따른다. 데이터 타입은 모두 `@solidual/core`에서 온다([정의](reference/src/core.ts)).
+이 문서는 **무엇을 만족해야 하는지**를 정한다. 모양은 [DESIGN.md](../DESIGN.md)와 목업, 쓰는 방식은 [architecture.md](architecture.md#컴포넌트-쓰는-법)를 따른다. 데이터 타입은 모두 `@solidh/core`에서 온다([정의](reference/src/core.ts)).
 
 표기: **S** shadcn/ui, **E** AI Elements, **A** affectUI. 구조를 참고할 곳이다. 원본은 React이므로 동작과 접근성을 읽고 코드는 새로 쓴다. A의 유료 항목은 개념만 참고한다.
 
@@ -78,7 +78,7 @@ P1 리뷰에서 실제로 나온 문제다. P2부터는 처음부터 지킨다.
 ### Message Scroller · `message-scroller` · S
 Follows the reply, keeps your place
 
-`@solidual/primitives/message-scroller`에 모양을 입힌다. 부분 이름은 `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`.
+`@solidh/primitives/message-scroller`에 모양을 입힌다. 부분 이름은 `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`.
 
 - 동작은 [packages.md](packages.md#message-scroller)의 아홉 가지. 여기서 다시 구현하지 않는다.
 - `MessageScrollerContent`에 `messages`를 주면 `anchor={(m) => m.role === "user"}`로 방금 보낸 글을 화면에 올린다. 읽던 위치가 위쪽이어도 자기가 보낸 글은 보여야 한다.
@@ -101,7 +101,7 @@ Markdown that renders as it arrives
 interface StreamTextProps { text: string; streaming?: boolean }
 ```
 
-`@solidual/markdown`에 글자 모양을 입히고 `code`에 Code Block을 넣는다. `streaming`이면 글 끝에 커서를 붙이고 `aria-busy="true"`를 준다. 커서는 마지막 블록의 마지막 글자 뒤에 온다. 표와 코드는 가로로 스크롤되고 바깥 폭을 넓히지 않는다. 글자를 하나씩 늦춰 보이는 효과는 넣지 않는다. 받은 것은 바로 보인다.
+`@solidh/markdown`에 글자 모양을 입히고 `code`에 Code Block을 넣는다. `streaming`이면 글 끝에 커서를 붙이고 `aria-busy="true"`를 준다. 커서는 마지막 블록의 마지막 글자 뒤에 온다. 표와 코드는 가로로 스크롤되고 바깥 폭을 넓히지 않는다. 글자를 하나씩 늦춰 보이는 효과는 넣지 않는다. 받은 것은 바로 보인다.
 
 ### Marker · `marker` · S
 A note between turns
@@ -265,7 +265,7 @@ interface QuestionProps {
 }
 ```
 
-`@solidual/primitives/questionnaire`를 쓴다. 질문이 하나이고 하나만 고르며 직접 입력이 없으면 **누르는 즉시 제출한다.** 그 밖에는 Next와 Submit이 나온다. 고른 답은 바탕이 ink로 바뀌고 나머지는 50%로 흐려진다. 답한 뒤에도 선택지가 그대로 남고 무엇을 골랐는지 보인다. `onSubmit`이 실패하면 고른 답을 살려 다시 연다. 질문의 id가 바뀌거나 다시 `waiting`이 되면 새로 시작한다. 전부 건너뛰면 `onSubmit` 대신 `onSkip`만 부른다. `allowOther`면 "Something else" 입력이 붙는다. 여기에는 이름표가 있어야 한다.
+`@solidh/primitives/questionnaire`를 쓴다. 질문이 하나이고 하나만 고르며 직접 입력이 없으면 **누르는 즉시 제출한다.** 그 밖에는 Next와 Submit이 나온다. 고른 답은 바탕이 ink로 바뀌고 나머지는 50%로 흐려진다. 답한 뒤에도 선택지가 그대로 남고 무엇을 골랐는지 보인다. `onSubmit`이 실패하면 고른 답을 살려 다시 연다. 질문의 id가 바뀌거나 다시 `waiting`이 되면 새로 시작한다. 전부 건너뛰면 `onSubmit` 대신 `onSkip`만 부른다. `allowOther`면 "Something else" 입력이 붙는다. 여기에는 이름표가 있어야 한다.
 
 즉시 제출은 클릭(보조 기술 포함), Enter와 글자 단축키에 적용한다. 진짜 radio는 화살표로 움직이기만 해도 선택되므로, 화살표로 바뀐 것을 제출하면 안 된다.
 

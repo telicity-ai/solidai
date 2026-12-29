@@ -1,5 +1,5 @@
+import type { ModelOption } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { ModelOption } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { Check, ChevronDown } from "lucide"
 import {

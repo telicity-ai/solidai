@@ -66,5 +66,5 @@
       "color-destructive": "var(--destructive)"
     }
   },
-  "registryDependencies": ["@solidual/tokens"]
+  "registryDependencies": ["@solidh/tokens"]
 }

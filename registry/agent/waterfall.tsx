@@ -1,4 +1,4 @@
-import { formatCost, type Span, type StepState } from "@solidual/core"
+import { formatCost, type Span, type StepState } from "@solidh/core"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"
 import { createMemo, For, omit, Show } from "solid-js"

@@ -1,4 +1,4 @@
-import type { ContextUsage, Span } from "@solidual/core"
+import type { ContextUsage, Span } from "@solidh/core"
 export interface InspectorSpan extends Span {
   spans?: InspectorSpan[]
   error?: string

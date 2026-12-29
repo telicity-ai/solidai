@@ -1,5 +1,5 @@
+import type { Step, StepState } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { Step, StepState } from "@solidual/core"
 import { createSignal, type Element, For, flush } from "solid-js"
 import { afterEach, expect, test, vi } from "vitest"
 import { Reasoning } from "./reasoning"

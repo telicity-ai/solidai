@@ -6,7 +6,7 @@
 
 | 결정 | 내용 |
 |---|---|
-| 이름 | **solidual**. 이전 이름 solidcn은 같은 이름의 공개 프로젝트가 있어 버렸다. |
+| 이름 | **solidh**. 2026-12-29에 사용자가 solidual에서 바꿨다. 그 전 이름 solidcn은 같은 이름의 공개 프로젝트가 있어 버렸다. |
 | 지원 범위 | **Solid 2만.** 비어 있는 부분은 새 패키지를 만들어 채운다. |
 | 주 사용자 | Solid로 에이전트 제품을 만드는 개발자 |
 | UI 언어 | 영어 |
@@ -22,7 +22,7 @@
 
 ### 2. 새 패키지는 다섯 개
 
-`@solidual/core`, `primitives`, `markdown`, `ai-sdk`, `tanstack-ai`. 상세는 [packages.md](packages.md).
+`@solidh/core`, `primitives`, `markdown`, `ai-sdk`, `tanstack-ai`. 상세는 [packages.md](packages.md).
 
 만들지 **않는** 것과 이유:
 
@@ -42,8 +42,8 @@
 
 레지스트리 항목 두 개로 나눈다.
 
-- `@solidual/tokens`: `--waiting`, `--added`, `--wall`처럼 shadcn에 없는 토큰, 반지름, 움직임. 컴포넌트의 의존성으로 자동 설치된다.
-- `@solidual/theme`: `--background`, `--foreground` 등 기본 색까지 목업과 같게 바꾼다. 사용자가 직접 고를 때만 설치된다.
+- `@solidh/tokens`: `--waiting`, `--added`, `--wall`처럼 shadcn에 없는 토큰, 반지름, 움직임. 컴포넌트의 의존성으로 자동 설치된다.
+- `@solidh/theme`: `--background`, `--foreground` 등 기본 색까지 목업과 같게 바꾼다. 사용자가 직접 고를 때만 설치된다.
 
 시험함: `tokens`는 사용자가 정한 `--background`를 그대로 두고, `theme`은 덮어썼다.
 
@@ -63,7 +63,7 @@ WP7c에서 승인 명령은 스크롤 없이 줄을 감아 전부 보인다. 잘
 
 ### 7. AI SDK의 실험 기능 하나에 기댄다
 
-`@solidual/ai-sdk`는 `experimental_queue`를 기본으로 켠다. 이름처럼 마이너 버전에서 바뀔 수 있다. 그래도 켜는 이유는, 끄면 실행 중에 보낸 메시지 때문에 멈출 수 없는 요청이 생기기 때문이다. `ai`를 올릴 때마다 줄 세우기 시험을 먼저 본다.
+`@solidh/ai-sdk`는 `experimental_queue`를 기본으로 켠다. 이름처럼 마이너 버전에서 바뀔 수 있다. 그래도 켜는 이유는, 끄면 실행 중에 보낸 메시지 때문에 멈출 수 없는 요청이 생기기 때문이다. `ai`를 올릴 때마다 줄 세우기 시험을 먼저 본다.
 
 ### 8. 변경과 계획의 비동기 동작
 
@@ -94,13 +94,13 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 
 | 패키지 | 이유 | 대신 |
 |---|---|---|
-| `@ai-sdk/solid` 1.2.13 | Solid 1, 오래된 AI SDK용. 원본 저장소에서도 빠졌다 | `@solidual/ai-sdk` |
-| `@tanstack/ai-solid` 1.5.0 | `solid-js ^1.9.10` | `@solidual/tanstack-ai` |
+| `@ai-sdk/solid` 1.2.13 | Solid 1, 오래된 AI SDK용. 원본 저장소에서도 빠졌다 | `@solidh/ai-sdk` |
+| `@tanstack/ai-solid` 1.5.0 | `solid-js ^1.9.10` | `@solidh/tanstack-ai` |
 | `corvu`, `@corvu/*` | `solid-js ^1.8` | `@kobalte/core` |
 | `lucide-solid` 1.96.0 | `solid-js ^1.4.7` | `lucide`와 `Icon` |
-| `solid-markdown` 2.1.1 | `solid-js ^1.6` | `@solidual/markdown` |
+| `solid-markdown` 2.1.1 | `solid-js ^1.6` | `@solidh/markdown` |
 | `@tanstack/solid-virtual` 3.14.4 | `solid-js ^1.3` | 없음. 위 설명 참고 |
-| `@shadcn/react` 0.3.1 | React 전용 | `@solidual/primitives` |
+| `@shadcn/react` 0.3.1 | React 전용 | `@solidh/primitives` |
 | `@solidjs/start` 2.2.5 | `solid-js ^1.9.15` | `@solidjs/vite-plugin` start 모드 |
 | `vite-plugin-solid` 2.x | Solid 1용 | `@solidjs/vite-plugin` |
 
@@ -135,16 +135,16 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 - 실제 모델과 연결한 동작. 지금까지는 가짜 모델 응답으로 시험했다.
 - TanStack 어댑터의 서버 렌더링과 hydration. AI SDK 어댑터, 마크다운, P1 부품은 확인했다.
 
-- `@solidual/theme`이 설치된 실제 화면.
+- `@solidh/theme`이 설치된 실제 화면.
 
 ## 공개
 
 2026-12-28에 사용자가 정했다.
 
-- 저장소 전체를 `https://github.com/handlecusion/solidual`에 공개한다.
-- 문서 사이트와 레지스트리는 `https://handlecusion.github.io/solidual/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
+- 저장소 전체를 `https://github.com/handlecusion/solidh`에 공개한다.
+- 문서 사이트와 레지스트리는 `https://handlecusion.github.io/solidh/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
 - 라이선스는 MIT다. 외부에서 가져온 코드는 아래 표를 따른다.
-- npm 패키지는 `handlecusion` 계정이 소유하는 조직 `solidual`에 `@solidual/*`로 배포한다. 그 전에 SEO와 GEO(WP13)를 끝낸다(2026-12-29).
+- npm 패키지는 `handlecusion` 계정이 소유하는 조직 `solidh`에 `@solidh/*`로 배포한다. 그 전에 SEO와 GEO(WP13)를 끝낸다(2026-12-29).
 
 ## 라이선스와 출처
 
@@ -163,6 +163,6 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 
 | 질문 | 지금 가정 | 언제까지 필요한가 |
 |---|---|---|
-| npm 조직 `solidual`을 만들 수 있나 | 사용자가 2026-12-29에 `handlecusion` 계정의 `solidual`에 배포하기로 정했다. 그날 `@solidual/*`로 공개된 패키지는 없었다. **패키지 없이 조직만 선점됐는지는 만들어 봐야 안다** | 첫 배포 전 |
+| npm 조직 `solidh`을 만들 수 있나 | 사용자가 2026-12-29에 `handlecusion` 계정의 `solidh`에 배포하기로 정했다. 그날 `@solidh/*`로 공개된 패키지는 없었다. **패키지 없이 조직만 선점됐는지는 만들어 봐야 안다** | 첫 배포 전 |
 | 따로 쓸 도메인 | GitHub Pages 주소를 쓴다. 목업은 `example.com` 그대로다 | 급하지 않음. 바꾸면 설치 주소도 바뀐다 |
 | 폴더 이름 | 아직 `solidcn`. T3 Code 프로젝트가 이 경로에 묶여 있어 바꾸지 않았다 | 급하지 않음 |

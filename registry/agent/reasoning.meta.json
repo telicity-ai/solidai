@@ -2,11 +2,11 @@
   "name": "reasoning",
   "type": "registry:component",
   "description": "How long it thought, and about what",
-  "dependencies": ["@solidual/core"],
+  "dependencies": ["@solidh/core"],
   "registryDependencies": [
-    "@solidual/trace",
-    "@solidual/stick-to-bottom",
-    "@solidual/tokens"
+    "@solidh/trace",
+    "@solidh/stick-to-bottom",
+    "@solidh/tokens"
   ],
   "files": [
     {

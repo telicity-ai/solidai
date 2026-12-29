@@ -1,4 +1,4 @@
-import { createChat } from "@solidual/tanstack-ai"
+import { createChat } from "@solidh/tanstack-ai"
 import { fetchServerSentEvents } from "@tanstack/ai-client"
 import { Show } from "solid-js"
 

@@ -1,5 +1,5 @@
+import type { Step } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { Step } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { omit } from "solid-js"
 import { Trace } from "~/registry/agent/trace"

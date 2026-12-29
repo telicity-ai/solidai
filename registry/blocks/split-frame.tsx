@@ -1,5 +1,5 @@
+import { formatCost } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatCost } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { omit } from "solid-js"
 import { cn } from "~/registry/lib/cn"

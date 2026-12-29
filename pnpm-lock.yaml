@@ -203,19 +203,19 @@ importers:
       '@solidjs/web':
         specifier: 2.0.6
         version: 2.0.6(solid-js@2.0.6)
-      '@solidual/ai-sdk':
+      '@solidh/ai-sdk':
         specifier: workspace:*
         version: link:packages/ai-sdk
-      '@solidual/core':
+      '@solidh/core':
         specifier: workspace:*
         version: link:packages/core
-      '@solidual/markdown':
+      '@solidh/markdown':
         specifier: workspace:*
         version: link:packages/markdown
-      '@solidual/primitives':
+      '@solidh/primitives':
         specifier: workspace:*
         version: link:packages/primitives
-      '@solidual/tanstack-ai':
+      '@solidh/tanstack-ai':
         specifier: workspace:*
         version: link:packages/tanstack-ai
       '@tailwindcss/vite':
@@ -278,7 +278,7 @@ importers:
 
   packages/ai-sdk:
     dependencies:
-      '@solidual/core':
+      '@solidh/core':
         specifier: workspace:*
         version: link:../core
       ai:
@@ -317,7 +317,7 @@ importers:
 
   packages/tanstack-ai:
     dependencies:
-      '@solidual/core':
+      '@solidh/core':
         specifier: workspace:*
         version: link:../core
       '@tanstack/ai-client':

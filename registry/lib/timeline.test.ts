@@ -1,4 +1,4 @@
-import type { Span } from "@solidual/core"
+import type { Span } from "@solidh/core"
 import { expect, test } from "vitest"
 import {
   axis,

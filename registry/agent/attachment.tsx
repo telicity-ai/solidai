@@ -1,6 +1,6 @@
+import type { Attachment as FileInfo } from "@solidh/core"
+import { safeHref } from "@solidh/markdown"
 import type { ComponentProps } from "@solidjs/web"
-import type { Attachment as FileInfo } from "@solidual/core"
-import { safeHref } from "@solidual/markdown"
 import type { ClassValue } from "clsx"
 import { FileText, X } from "lucide"
 import { createEffect, createMemo, createSignal, omit, Show } from "solid-js"

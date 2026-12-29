@@ -1,3 +1,3 @@
-import "@solidual/core"
+import "@solidh/core"
 import { cn } from "~/registry/lib/cn"
 export const probe = cn("rounded-card", "rounded-none")

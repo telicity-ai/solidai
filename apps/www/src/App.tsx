@@ -1,7 +1,7 @@
 import "./tokens.css"
 import "./site.css"
+import { Markdown } from "@solidh/markdown"
 import { createRouter } from "@solidjs/router"
-import { Markdown } from "@solidual/markdown"
 import { Moon, Search, Smartphone, Sun, X } from "lucide"
 import {
   createSignal,
@@ -69,7 +69,7 @@ function Header(props: { path: string }) {
     <header>
       <div class="w">
         <a class="logo" href={to("/")}>
-          solidual
+          solidh
         </a>
         <nav aria-label="Main">
           {["docs", ...sections].map((section) => (
@@ -511,7 +511,7 @@ function route(path: string, Content: () => Element) {
               </a>
               <a href={`${base}llms.txt`}>llms.txt</a>
               <a href={`${base}r/registry.json`}>Registry</a>
-              <a href="https://github.com/handlecusion/solidual">GitHub</a>
+              <a href="https://github.com/handlecusion/solidh">GitHub</a>
             </div>
           </footer>
         </>

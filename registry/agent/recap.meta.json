@@ -2,11 +2,11 @@
   "name": "recap",
   "type": "registry:component",
   "description": "What happened while you were away",
-  "dependencies": ["clsx", "@solidual/core"],
+  "dependencies": ["clsx", "@solidh/core"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/state-icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/state-icon"
   ],
   "files": [
     {

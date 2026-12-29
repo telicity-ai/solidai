@@ -1,6 +1,6 @@
 import "../../demo.css"
+import type { DiffHunk, Step } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { DiffHunk, Step } from "@solidual/core"
 import axe from "axe-core"
 import { createSignal, flush, type Element as View } from "solid-js"
 import { afterEach, expect, test, vi } from "vitest"

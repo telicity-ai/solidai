@@ -2,13 +2,13 @@
   "name": "trace",
   "type": "registry:component",
   "description": "The line every step is built on",
-  "dependencies": ["@solidual/core", "lucide", "clsx"],
+  "dependencies": ["@solidh/core", "lucide", "clsx"],
   "registryDependencies": [
-    "@solidual/state-icon",
-    "@solidual/icon",
-    "@solidual/cn",
-    "@solidual/tokens",
-    "@solidual/now"
+    "@solidh/state-icon",
+    "@solidh/icon",
+    "@solidh/cn",
+    "@solidh/tokens",
+    "@solidh/now"
   ],
   "files": [
     {

@@ -2,12 +2,12 @@
   "name": "file-tree",
   "type": "registry:component",
   "description": "Files it made or changed",
-  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/tree",
-    "@solidual/icon",
-    "@solidual/cn",
-    "@solidual/tokens"
+    "@solidh/tree",
+    "@solidh/icon",
+    "@solidh/cn",
+    "@solidh/tokens"
   ],
   "files": [
     {

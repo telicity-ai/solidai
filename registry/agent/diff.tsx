@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/useSemanticElements lint/a11y/noNoninteractiveTabindex: custom focus behavior on ARIA groups and controls
+
+import type { DiffHunk, FileChange } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { DiffHunk, FileChange } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { createMemo, createSignal, For, omit, Show } from "solid-js"
 import { cn } from "~/registry/lib/cn"

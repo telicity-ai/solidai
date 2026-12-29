@@ -1,5 +1,5 @@
+import { needsYou, type Run } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { needsYou, type Run } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { createMemo, For, omit, Show } from "solid-js"
 import { StateIcon } from "~/registry/agent/state-icon"

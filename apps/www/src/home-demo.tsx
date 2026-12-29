@@ -1,4 +1,4 @@
-import type { FileChange, Step, StepState } from "@solidual/core"
+import type { FileChange, Step, StepState } from "@solidh/core"
 import { createEffect, createSignal, Show } from "solid-js"
 import {
   Approval,

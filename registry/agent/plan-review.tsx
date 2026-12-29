@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/useSemanticElements: custom focus behavior on ARIA groups and controls
+
+import type { Step } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { Step } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { GripVertical, Pencil, X } from "lucide"
 import {

@@ -1,5 +1,5 @@
+import { formatCost, type Run, type StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatCost, type Run, type StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { type Element, omit, Show } from "solid-js"
 import { createDuration, TraceIcon, TraceLine } from "~/registry/agent/trace"

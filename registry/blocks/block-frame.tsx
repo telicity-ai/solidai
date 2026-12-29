@@ -1,5 +1,5 @@
+import type { Run, StepRequest, StepState } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { Run, StepRequest, StepState } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { omit, Show } from "solid-js"
 import { AgentInbox } from "~/registry/agent/agent-inbox"

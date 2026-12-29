@@ -4,10 +4,10 @@
   "description": "Write, attach, stop",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/tokens",
-    "@solidual/icon",
-    "@solidual/button"
+    "@solidh/cn",
+    "@solidh/tokens",
+    "@solidh/icon",
+    "@solidh/button"
   ],
   "files": [
     {

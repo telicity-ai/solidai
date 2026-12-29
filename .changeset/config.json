@@ -3,11 +3,11 @@
   "commit": false,
   "fixed": [
     [
-      "@solidual/core",
-      "@solidual/markdown",
-      "@solidual/primitives",
-      "@solidual/ai-sdk",
-      "@solidual/tanstack-ai"
+      "@solidh/core",
+      "@solidh/markdown",
+      "@solidh/primitives",
+      "@solidh/ai-sdk",
+      "@solidh/tanstack-ai"
     ]
   ],
   "linked": [],

@@ -2,13 +2,13 @@
   "name": "agent-tree",
   "type": "registry:component",
   "description": "Who started whom",
-  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/tree",
-    "@solidual/state-icon",
-    "@solidual/icon",
-    "@solidual/cn",
-    "@solidual/tokens"
+    "@solidh/tree",
+    "@solidh/state-icon",
+    "@solidh/icon",
+    "@solidh/cn",
+    "@solidh/tokens"
   ],
   "files": [
     {

@@ -1,6 +1,6 @@
 import "../../demo.css"
+import type { LedgerEntry, Run } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { LedgerEntry, Run } from "@solidual/core"
 import axe from "axe-core"
 import { createSignal, type Element, flush } from "solid-js"
 import { afterEach, assert, expect, test, vi } from "vitest"

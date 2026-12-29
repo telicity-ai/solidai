@@ -1,5 +1,5 @@
+import type { LedgerEntry } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { LedgerEntry } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { Undo2 } from "lucide"
 import { createSignal, For, omit, onCleanup, Show } from "solid-js"

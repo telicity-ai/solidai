@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Filter options as you type.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [{ "path": "registry/ui/combobox.tsx", "type": "registry:ui" }]
 }

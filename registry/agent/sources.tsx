@@ -1,6 +1,6 @@
+import type { Source } from "@solidh/core"
+import { safeHref } from "@solidh/markdown"
 import type { ComponentProps } from "@solidjs/web"
-import type { Source } from "@solidual/core"
-import { safeHref } from "@solidual/markdown"
 import type { ClassValue } from "clsx"
 import { ChevronDown, FileText, Globe } from "lucide"
 import { For, omit, Show } from "solid-js"

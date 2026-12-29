@@ -2,13 +2,13 @@
   "name": "attachment",
   "type": "registry:component",
   "description": "Files sent with a message",
-  "dependencies": ["clsx", "lucide", "@solidual/core", "@solidual/markdown"],
+  "dependencies": ["clsx", "lucide", "@solidh/core", "@solidh/markdown"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/state-icon",
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/state-icon",
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon"
   ],
   "files": [
     {

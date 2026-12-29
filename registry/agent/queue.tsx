@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/useSemanticElements: custom focus behavior on ARIA groups and controls
+
+import type { QueueItem } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import type { QueueItem } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { GripVertical, Pencil, Send, X } from "lucide"
 import { For, omit, Show } from "solid-js"

@@ -2,8 +2,8 @@
   "name": "usage",
   "type": "registry:component",
   "description": "Tokens and cost against a budget",
-  "dependencies": ["@solidual/core", "clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "dependencies": ["@solidh/core", "clsx"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/usage.tsx",

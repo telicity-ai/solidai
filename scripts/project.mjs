@@ -41,7 +41,7 @@ export function project(url) {
       lib: "~/lib",
       hooks: "~/hooks",
     },
-    registries: { "@solidual": `${url}/{name}.json` },
+    registries: { "@solidh": `${url}/{name}.json` },
   }
   return { pkg, ts, components }
 }

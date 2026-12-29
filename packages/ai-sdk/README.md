@@ -1,11 +1,11 @@
-# @solidual/ai-sdk
+# @solidh/ai-sdk
 
-From the solidual checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:ai-sdk`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](../../examples/ai-sdk) and the Docs quick start for manual installation.
+From the solidh checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:ai-sdk`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](../../examples/ai-sdk) and the Docs quick start for manual installation.
 
 Use AI SDK chat state in a Solid 2 owner.
 
 ```ts
-import { createChat } from "@solidual/ai-sdk"
+import { createChat } from "@solidh/ai-sdk"
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 
 export function useConversation() {

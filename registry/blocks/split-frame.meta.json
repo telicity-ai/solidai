@@ -2,8 +2,8 @@
   "name": "split-frame",
   "type": "registry:component",
   "description": "Shared layout and cost summary for two-column blocks.",
-  "dependencies": ["@solidual/core", "clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "dependencies": ["@solidh/core", "clsx"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/blocks/split-frame.tsx",

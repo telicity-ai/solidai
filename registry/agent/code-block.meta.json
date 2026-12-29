@@ -4,10 +4,10 @@
   "description": "Code you can copy",
   "dependencies": ["lucide", "clsx"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon",
-    "@solidual/tokens"
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon",
+    "@solidh/tokens"
   ],
   "files": [
     {

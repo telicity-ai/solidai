@@ -1,4 +1,4 @@
-import type { StepState } from "@solidual/core"
+import type { StepState } from "@solidh/core"
 import { createSignal } from "solid-js"
 import {
   Approval,

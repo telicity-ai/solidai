@@ -1,12 +1,12 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# solidual
+# solidh
 
 Agent UI components for Solid 2. Copy the source into your project and change anything.
 
-> Early work. The `@solidual` npm packages are not published yet, so components that depend on them and the SDK examples need a local package registry. The docs explain how to run one.
+> Early work. The `@solidh` npm packages are not published yet, so components that depend on them and the SDK examples need a local package registry. The docs explain how to run one.
 
-- **See it:** https://handlecusion.github.io/solidual/
+- **See it:** https://handlecusion.github.io/solidh/
 - **Run it here:** `npx -y pnpm@12.31.0 install`, then `npx -y pnpm@12.31.0 build` and `npx -y pnpm@12.31.0 site`. The page is at http://localhost:4173.
 - **Build it:** start with [AGENTS.md](AGENTS.md). The documentation is in Korean.
 

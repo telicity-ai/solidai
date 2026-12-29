@@ -1,11 +1,11 @@
-# @solidual/tanstack-ai
+# @solidh/tanstack-ai
 
-From the solidual checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:tanstack-ai`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](../../examples/tanstack-ai) and the Docs quick start for manual installation.
+From the solidh checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:tanstack-ai`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](../../examples/tanstack-ai) and the Docs quick start for manual installation.
 
 Use TanStack AI chat state in Solid 2. Options are read once. Remount when the thread changes.
 
 ```tsx
-import { createChat } from "@solidual/tanstack-ai"
+import { createChat } from "@solidh/tanstack-ai"
 import { fetchServerSentEvents } from "@tanstack/ai-client"
 import { Show } from "solid-js"
 

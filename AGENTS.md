@@ -1,8 +1,8 @@
-# solidual 작업 안내
+# solidh 작업 안내
 
 Solid 2로 에이전트 화면을 만드는 개발자를 위한 컴포넌트 라이브러리다. 소스는 shadcn CLI로 배포하고, 프레임워크 어댑터처럼 고쳐 쓸 일이 적은 코드는 npm 패키지로 배포한다.
 
-**지금 상태(2026-12-28):** P1에서 P3까지(WP0에서 WP12) 구현과 자동 시험이 끝났다. 저장소와 [문서 사이트](https://handlecusion.github.io/solidual/)는 `main`을 따라 공개된다. 진행은 [docs/roadmap.md](docs/roadmap.md)의 상태 표에 있다. 실제 모델과 VoiceOver 확인이 남았고, npm에는 아직 아무것도 배포하지 않았다.
+**지금 상태(2026-12-28):** P1에서 P3까지(WP0에서 WP12) 구현과 자동 시험이 끝났다. 저장소와 [문서 사이트](https://handlecusion.github.io/solidh/)는 `main`을 따라 공개된다. 진행은 [docs/roadmap.md](docs/roadmap.md)의 상태 표에 있다. 실제 모델과 VoiceOver 확인이 남았고, npm에는 아직 아무것도 배포하지 않았다.
 
 ## 읽는 순서
 

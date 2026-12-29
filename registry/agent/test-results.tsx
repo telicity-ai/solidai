@@ -1,5 +1,5 @@
+import { formatDuration, type TestCase, type TestReport } from "@solidh/core"
 import type { ComponentProps } from "@solidjs/web"
-import { formatDuration, type TestCase, type TestReport } from "@solidual/core"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"
 import { createSignal, For, omit, Show } from "solid-js"

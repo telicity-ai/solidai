@@ -4,10 +4,10 @@
   "description": "Pick, drop or paste files",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon"
   ],
   "files": [
     {

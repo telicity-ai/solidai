@@ -2,7 +2,7 @@ What happened while you were away
 
 ```tsx
 // Example data
-import type { Run } from "@solidual/core"
+import type { Run } from "@solidh/core"
 import { Recap } from "~/components/agent/recap"
 export default function Example() {
   const runs: Run[] = [

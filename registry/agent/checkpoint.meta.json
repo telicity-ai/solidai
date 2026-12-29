@@ -2,12 +2,12 @@
   "name": "checkpoint",
   "type": "registry:component",
   "description": "A point you can go back to",
-  "dependencies": ["@solidual/core", "clsx", "lucide"],
+  "dependencies": ["@solidh/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidual/cn",
-    "@solidual/button",
-    "@solidual/icon",
-    "@solidual/tokens"
+    "@solidh/cn",
+    "@solidh/button",
+    "@solidh/icon",
+    "@solidh/tokens"
   ],
   "files": [
     {

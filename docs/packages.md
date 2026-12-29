@@ -2,11 +2,11 @@
 
 | 패키지 | 하는 일 | peer | 의존 | 참고 코드 | 난이도 |
 |---|---|---|---|---|---|
-| [`@solidual/core`](#solidualcore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
-| [`@solidual/ai-sdk`](#solidualai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
-| [`@solidual/tanstack-ai`](#solidualtanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
-| [`@solidual/markdown`](#solidualmarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
-| [`@solidual/primitives`](#solidualprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
+| [`@solidh/core`](#solidhcore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
+| [`@solidh/ai-sdk`](#solidhai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
+| [`@solidh/tanstack-ai`](#solidhtanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
+| [`@solidh/markdown`](#solidhmarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
+| [`@solidh/primitives`](#solidhprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
 
 참고 코드는 [reference/src](reference/src)에 있고 시험을 통과했다. 그대로 옮긴 뒤 아래 "더 할 일"을 채운다. 옮길 때는 시험도 같이 옮긴다.
 
@@ -14,7 +14,7 @@
 
 ---
 
-## @solidual/core
+## @solidh/core
 
 Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야 한다.
 
@@ -71,12 +71,12 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 
 ---
 
-## @solidual/ai-sdk
+## @solidh/ai-sdk
 
 `ai`의 `AbstractChat`에 Solid 2용 상태를 붙인다. 전송, 스트리밍 해석, 도구 실행은 `ai`가 한다.
 
 ```tsx
-import { createChat, toSteps } from "@solidual/ai-sdk"
+import { createChat, toSteps } from "@solidh/ai-sdk"
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 
 const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses })
@@ -143,9 +143,9 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ---
 
-## @solidual/tanstack-ai
+## @solidh/tanstack-ai
 
-`@tanstack/ai-client`의 `ChatClient`를 Solid 2에 붙인다. 공개 이름은 `@solidual/ai-sdk`와 최대한 같게 해서 import만 바꾸면 되게 한다.
+`@tanstack/ai-client`의 `ChatClient`를 Solid 2에 붙인다. 공개 이름은 `@solidh/ai-sdk`와 최대한 같게 해서 import만 바꾸면 되게 한다.
 
 `createChat(options)`가 돌려주는 값: `messages`, `status()`, `error()`, `queue()`, `removeQueued(id)`, `sendMessage`, `stop`, `respond(id, approved)`, `blocked()`, 원본 `client`.
 
@@ -182,7 +182,7 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ---
 
-## @solidual/markdown
+## @solidh/markdown
 
 글이 들어오는 동안 마크다운을 그린다. 스타일은 없다. 레지스트리의 Stream Text가 감싸서 모양을 준다.
 
@@ -206,7 +206,7 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ---
 
-## @solidual/primitives
+## @solidh/primitives
 
 `@shadcn/react` 0.3.1(MIT)의 `message-scroller`와 `questionnaire`를 Solid 2로 옮긴다. React 코드를 줄마다 옮기지 말고 **동작을 옮긴다.** 원본은 `npm pack @shadcn/react@0.3.1`로 받아 `dist/*/index.js`(각 약 20KB)와 타입 선언을 본다. 문서는 ui.shadcn.com의 Message Scroller와 Questionnaire 페이지다. 파일 머리에 출처를, 패키지에 MIT 고지를 넣는다.
 

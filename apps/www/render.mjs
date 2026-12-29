@@ -17,7 +17,7 @@ const list = (section) =>
 const pages = [
   [
     "/",
-    "solidual",
+    "solidh",
     "Agent UI components for Solid 2\n\n" +
       notice +
       "\n\n" +
@@ -52,9 +52,9 @@ const pages = [
       ...e.sources.map((s) => "## " + s.path + "\n\n" + fence(s.code)),
     ].join("\n\n"),
   ]),
-  ["/404", "Page not found", "Return to [solidual](" + homepage + ")."],
+  ["/404", "Page not found", "Return to [solidh](" + homepage + ")."],
 ]
-let index = "# solidual\n\n> Agent UI components for Solid 2\n\n"
+let index = "# solidh\n\n> Agent UI components for Solid 2\n\n"
 for (const [path, title, markdown] of pages) {
   const response = await handleRequest(new Request(homepage + path))
   const html = await response.text()
@@ -68,7 +68,7 @@ for (const [path, title, markdown] of pages) {
   const head = readFileSync("src/theme.js", "utf8")
   const page = html.replace(
     "<head>",
-    `<head><script>${head}</script><title>${title === "solidual" ? title : title + " · solidual"}</title><meta name="description" content="${attr(about)}"><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${base}${md}">`,
+    `<head><script>${head}</script><title>${title === "solidh" ? title : title + " · solidh"}</title><meta name="description" content="${attr(about)}"><link rel="icon" href="data:,"><link rel="alternate" type="text/markdown" href="${base}${md}">`,
   )
   writeFileSync(root + path + "/index.html", page)
   writeFileSync(root + md, "# " + title + "\n\n" + markdown + "\n")

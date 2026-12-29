@@ -1,4 +1,4 @@
-# @solidual/markdown
+# @solidh/markdown
 
 Render streaming Markdown in Solid 2. Pass the full answer on each update.
 Elements keep their identity as long as their position and type stay the
@@ -7,7 +7,7 @@ reach the page. No styles are included.
 The API may change in minor releases during 0.x.
 
 ```tsx
-import { Markdown } from "@solidual/markdown"
+import { Markdown } from "@solidh/markdown"
 
 export function Answer(props: { text: string }) {
   return <Markdown text={props.text} />

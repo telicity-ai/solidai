@@ -9,7 +9,7 @@ The root slot drops the Root suffix.
 
 ## Message scroller
 
-Import from `@solidual/primitives/message-scroller`. Prefix these names with
+Import from `@solidh/primitives/message-scroller`. Prefix these names with
 `MessageScroller`. Root also exports as MessageScroller.
 
 | Part     | Props and defaults                                                                                              |
@@ -69,7 +69,7 @@ false immediately so callers can retry after mount.
 
 ## Questionnaire
 
-Import from `@solidual/primitives/questionnaire`. Prefix each name with
+Import from `@solidh/primitives/questionnaire`. Prefix each name with
 `Questionnaire`. Put navigation inside Root, outside the items.
 
 | Part           | Props and defaults                                                                                               |
@@ -136,7 +136,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerRoot,
   MessageScrollerViewport,
-} from "@solidual/primitives/message-scroller"
+} from "@solidh/primitives/message-scroller"
 export function MessagesExample() {
   return (
     <MessageScrollerProvider autoScroll>
@@ -154,7 +154,7 @@ export function MessagesExample() {
   )
 }
 
-import * as Q from "@solidual/primitives/questionnaire"
+import * as Q from "@solidh/primitives/questionnaire"
 export function QuestionsExample(props: {
   onAnswer?: (data: FormData) => void
   controlled?: string

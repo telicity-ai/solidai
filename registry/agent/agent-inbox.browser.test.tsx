@@ -1,6 +1,6 @@
 import "../../demo.css"
+import type { Run, StepState } from "@solidh/core"
 import { render } from "@solidjs/web"
-import type { Run, StepState } from "@solidual/core"
 import axe from "axe-core"
 import { createSignal, flush, type Element as View } from "solid-js"
 import { afterEach, expect, test } from "vitest"

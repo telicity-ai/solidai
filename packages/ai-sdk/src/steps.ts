@@ -4,7 +4,7 @@ import type {
   StepKind,
   StepRequest,
   StepState,
-} from "@solidual/core"
+} from "@solidh/core"
 import {
   type ChatStatus,
   getToolOrDynamicToolName,

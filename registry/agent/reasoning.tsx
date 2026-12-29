@@ -1,4 +1,4 @@
-import type { StepState } from "@solidual/core"
+import type { StepState } from "@solidh/core"
 import { omit, onSettled } from "solid-js"
 import {
   createDuration,

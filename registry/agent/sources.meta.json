@@ -2,12 +2,12 @@
   "name": "sources",
   "type": "registry:component",
   "description": "What the answer is based on",
-  "dependencies": ["clsx", "lucide", "@solidual/core", "@solidual/markdown"],
+  "dependencies": ["clsx", "lucide", "@solidh/core", "@solidh/markdown"],
   "registryDependencies": [
-    "@solidual/tokens",
-    "@solidual/cn",
-    "@solidual/collapsible",
-    "@solidual/icon"
+    "@solidh/tokens",
+    "@solidh/cn",
+    "@solidh/collapsible",
+    "@solidh/icon"
   ],
   "files": [
     {

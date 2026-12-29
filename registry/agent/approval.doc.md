@@ -2,7 +2,7 @@ Asks before it acts
 
 ```tsx
 // Example data
-import type { StepState } from "@solidual/core"
+import type { StepState } from "@solidh/core"
 import { createSignal } from "solid-js"
 import {
   Approval,
@@ -43,8 +43,8 @@ export default function Example() {
 ## AI SDK
 
 ```tsx
-import type { Chat } from "@solidual/ai-sdk"
-import type { Step } from "@solidual/core"
+import type { Chat } from "@solidh/ai-sdk"
+import type { Step } from "@solidh/core"
 import {
   Approval,
   ApprovalTitle,
@@ -73,8 +73,8 @@ export function Command(props: { chat: Chat; step: Step; command: string }) {
 ## TanStack AI
 
 ```tsx
-import type { Chat } from "@solidual/tanstack-ai"
-import type { Step } from "@solidual/core"
+import type { Chat } from "@solidh/tanstack-ai"
+import type { Step } from "@solidh/core"
 import {
   Approval,
   ApprovalPreview,

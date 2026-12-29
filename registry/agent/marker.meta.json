@@ -3,7 +3,7 @@
   "type": "registry:component",
   "description": "A note between turns",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidual/cn", "@solidual/tokens"],
+  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
   "files": [
     {
       "path": "registry/agent/marker.tsx",
