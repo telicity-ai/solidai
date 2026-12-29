@@ -1,5 +1,3 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # solidh
 
 solidh is a library of agent UI components for Solid 2. Build chat, review tool calls and approve changes with editable components or start from a [complete screen](https://telicity-ai.github.io/solidh/blocks/). Adapters connect AI SDK and TanStack AI to the same six step states.
@@ -42,14 +40,14 @@ npx shadcn@4.24.1 add @solidh/code-block
 
 MIT. Notices for ported code are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 개발
+## Development
 
-Node 24와 pnpm 12.31.0에서 `pnpm install`을 실행한다. pnpm이 없으면 명령마다 `pnpm` 대신 `npx -y pnpm@12.31.0`을 쓴다. Chromium이 없으면 `pnpm exec playwright install --no-shell chromium`으로 준비한다.
+Use Node 24 and pnpm 12.31.0, then run `pnpm install`. If pnpm is not installed, use `npx -y pnpm@12.31.0` in place of `pnpm`. If Chromium is missing, run `pnpm exec playwright install --no-shell chromium`.
 
-- `pnpm check`는 패키지와 예제 빌드, 타입, Biome, Vitest, 레지스트리 검사와 참고 코드 시험을 돌린다. 참고 코드 의존성은 npm으로 따로 설치한다.
-- `pnpm demo`는 `registry/**/*.demo.tsx`의 기본 내보내기를 그린다. 설명은 같은 이름의 `.doc.md`에 둔다.
-- `pnpm registry`는 `.meta.json`을 모아 `registry.json`을 만든다. `pnpm registry:check`로 이름, 설명, 의존성을 확인한다.
-- `pnpm test:install cn`은 임시 프로젝트에 소스를 설치한다. `cn` 대신 `probe`를 주면 로컬 npm 패키지와 경로 치환도 시험한다. 외부 의존성을 받으려면 인터넷 연결이 필요하다.
-- `*.browser.test.tsx`는 Chromium에서, 일반 `*.test.tsx`는 jsdom에서 실행한다. 경고가 예상되면 시험 안에서 `~/test/setup`의 `expectWarning(/경고 코드/)`을 한 번 호출한다.
+- `pnpm check` builds the packages and the demo, then runs the type check, Biome, Vitest, the registry check and the reference code tests. It installs the reference code dependencies separately with npm.
+- `pnpm demo` shows the default export of every `registry/**/*.demo.tsx`. Each description is in the `.doc.md` file with the same name.
+- `pnpm registry` collects the `.meta.json` files into `registry.json`. `pnpm registry:check` checks names, descriptions and dependencies.
+- `pnpm test:install cn` installs that item's source into a temporary project. Use `probe` instead of `cn` to also test the local npm packages and path rewriting. Both need an internet connection to download other dependencies.
+- `*.browser.test.tsx` files run in Chromium and other `*.test.tsx` files run in jsdom. If a test should cause a warning, call `expectWarning(/WARNING_CODE/)` from `~/test/setup` once in that test.
 
-다섯 패키지는 버전을 함께 올린다. 0.x에서는 마이너 버전에서도 공개 API가 바뀔 수 있다.
+The five packages share one version number. During 0.x, the public API can change in a minor release.
