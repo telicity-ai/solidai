@@ -1,5 +1,15 @@
 {
   "name": "@solidh/primitives",
+  "description": "Unstyled Solid 2 components for scrolling chat history and building multi-step questionnaires.",
+  "keywords": [
+    "solid-js",
+    "message-scroller",
+    "questionnaire"
+  ],
+  "homepage": "https://handlecusion.github.io/solidh/components/message-scroller/",
+  "bugs": {
+    "url": "https://github.com/handlecusion/solidh/issues"
+  },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {

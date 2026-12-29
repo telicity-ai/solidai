@@ -1,8 +1,14 @@
 # @solidh/ai-sdk
 
-From the solidh checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:ai-sdk`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](../../examples/ai-sdk) and the Docs quick start for manual installation.
+A Solid 2 adapter for AI SDK chat with streaming messages, tool approvals and a send queue.
 
-Use AI SDK chat state in a Solid 2 owner.
+The @solidh packages are unpublished. Follow the [local registry setup](https://handlecusion.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
+
+```sh
+npm install @solidh/ai-sdk ai@7
+```
+
+From the solidh checkout, install dependencies with `npx -y pnpm@12.31.0 install --frozen-lockfile`. Set `OPENAI_API_KEY` in the server environment and run `npx -y pnpm@12.31.0 example:ai-sdk`. Ask “What time?” to approve or deny a server clock read. Request a long story to try Stop. See [the complete example](https://github.com/handlecusion/solidh/tree/main/examples/ai-sdk) and the Docs quick start for manual installation.
 
 ```ts
 import { createChat } from "@solidh/ai-sdk"

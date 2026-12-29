@@ -1,5 +1,16 @@
 {
   "name": "@solidh/ai-sdk",
+  "description": "A Solid 2 adapter for AI SDK chat with streaming messages, tool approvals and a send queue.",
+  "keywords": [
+    "solid-js",
+    "ai-sdk",
+    "chat",
+    "tool-approval"
+  ],
+  "homepage": "https://handlecusion.github.io/solidh/docs/#ai-sdk",
+  "bugs": {
+    "url": "https://github.com/handlecusion/solidh/issues"
+  },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {

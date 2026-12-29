@@ -1,5 +1,16 @@
 {
   "name": "@solidh/tanstack-ai",
+  "description": "Connect TanStack AI chat to Solid 2 and respond to tool requests from parent and child agents.",
+  "keywords": [
+    "solid-js",
+    "tanstack-ai",
+    "chat",
+    "subagents"
+  ],
+  "homepage": "https://handlecusion.github.io/solidh/docs/#tanstack-ai",
+  "bugs": {
+    "url": "https://github.com/handlecusion/solidh/issues"
+  },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {

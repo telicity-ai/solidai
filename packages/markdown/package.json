@@ -1,5 +1,16 @@
 {
   "name": "@solidh/markdown",
+  "description": "Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.",
+  "keywords": [
+    "solid-js",
+    "markdown",
+    "streaming",
+    "marked"
+  ],
+  "homepage": "https://handlecusion.github.io/solidh/components/stream-text/",
+  "bugs": {
+    "url": "https://github.com/handlecusion/solidh/issues"
+  },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {

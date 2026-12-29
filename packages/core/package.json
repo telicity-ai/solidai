@@ -1,5 +1,15 @@
 {
   "name": "@solidh/core",
+  "description": "Shared TypeScript types and pure helpers for agent runs, step states, approvals and usage.",
+  "keywords": [
+    "typescript",
+    "agent-ui",
+    "step-state"
+  ],
+  "homepage": "https://handlecusion.github.io/solidh/docs/#six-states",
+  "bugs": {
+    "url": "https://github.com/handlecusion/solidh/issues"
+  },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {

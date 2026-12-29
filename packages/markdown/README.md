@@ -1,6 +1,14 @@
 # @solidh/markdown
 
-Render streaming Markdown in Solid 2. Pass the full answer on each update.
+Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.
+
+The @solidh packages are unpublished. Follow the [local registry setup](https://handlecusion.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
+
+```sh
+npm install @solidh/markdown
+```
+
+Pass the full answer on each update.
 Elements keep their identity as long as their position and type stay the
 same. Custom renderers receive reactive props. Read them in JSX so changes
 reach the page. No styles are included.

@@ -1,6 +1,14 @@
-# Solid 2 primitives
+# @solidh/primitives
 
-Unstyled ESM parts for Solid 2. Minor releases may change the API during 0.x.
+Unstyled Solid 2 components for scrolling chat history and building multi-step questionnaires.
+
+The @solidh packages are unpublished. Follow the [local registry setup](https://handlecusion.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
+
+```sh
+npm install @solidh/primitives
+```
+
+Minor releases may change the API during 0.x.
 The examples below are type checked and rendered in tests.
 
 Each DOM part accepts native props, a ref and `as` (a tag or forwarding component).
