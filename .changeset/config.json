@@ -7,7 +7,8 @@
       "@solidh/markdown",
       "@solidh/primitives",
       "@solidh/ai-sdk",
-      "@solidh/tanstack-ai"
+      "@solidh/tanstack-ai",
+      "@solidh/ag-ui"
     ]
   ],
   "linked": [],
