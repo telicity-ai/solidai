@@ -196,7 +196,7 @@ const { run, steps, messages } = view.snapshot()
 ```
 
 - 텍스트는 단계가 아니라 `messages`로 모인다. 도구 호출, 추론, 서브에이전트는 단계다.
-- 승인은 `RUN_FINISHED`의 interrupt outcome으로 온다. 단계가 `waiting`이 되고 `request.id`는 interrupt id다. `respond(id, approved, reason?)`는 다음 `RunAgentInput.resume`에 넣을 항목을 돌려주고, 모르는 id거나 이미 답했으면 `undefined`다. payload `{approved, reason}`은 이 어댑터의 관례다.
+- 승인은 `RUN_FINISHED`의 interrupt outcome으로 온다. 단계가 `waiting`이 되고 `request.id`는 interrupt id다. `respond(id, approved, reason?)`는 다음 `RunAgentInput.resume`에 넣을 항목을 돌려주고, 모르는 id거나 이미 답했거나 실행이 끝났으면 `undefined`다. payload `{approved, reason}`은 이 어댑터의 관례다.
 - 승인했지만 다른 interrupt가 남으면 단계는 `queued`다. 다음 `RUN_STARTED`에서 `running`으로 돌아간다.
 - `RUN_ERROR`는 실행을 `failed`로, 열려 있던 단계를 `stopped`로 만든다. `usage`는 core `TokenUsage`로 합산한다.
 - `CUSTOM`은 그리지 않는다. `onCustom(name, value)`로만 전달한다.
