@@ -1,11 +1,11 @@
-# npm 패키지 여섯 개
+# Six npm packages
 
 | 패키지 | 하는 일 | peer | 의존 | 참고 코드 | 난이도 |
 |---|---|---|---|---|---|
 | [`@solidh/core`](#solidhcore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
 | [`@solidh/ai-sdk`](#solidhai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
 | [`@solidh/tanstack-ai`](#solidhtanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
-| [`@solidh/ag-ui`](#solidhag-ui) | AG-UI 1.0 이벤트를 단계로 접음 | 없음 | `core` | 없음 | 중간 |
+| [`@solidh/ag-ui`](#solidhag-ui) | Folds AG-UI 1.0 events into steps | none | `core` | none | medium |
 | [`@solidh/markdown`](#solidhmarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
 | [`@solidh/primitives`](#solidhprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
 
@@ -185,7 +185,7 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ## @solidh/ag-ui
 
-AG-UI 1.0 이벤트 스트림을 여섯 상태로 접는 순수 리듀서다. 전송과 Solid 바인딩은 아직 없다.
+A pure reducer that folds an AG-UI 1.0 event stream into the six step states. Transport and a Solid binding are not included yet.
 
 ```ts
 import { createView } from "@solidh/ag-ui"
@@ -195,11 +195,11 @@ for (const event of events) view.apply(event)
 const { run, steps, messages } = view.snapshot()
 ```
 
-- 텍스트는 단계가 아니라 `messages`로 모인다. 도구 호출, 추론, 서브에이전트는 단계다.
-- 승인은 `RUN_FINISHED`의 interrupt outcome으로 온다. 단계가 `waiting`이 되고 `request.id`는 interrupt id다. `respond(id, approved, reason?)`는 다음 `RunAgentInput.resume`에 넣을 항목을 돌려주고, 모르는 id거나 이미 답했거나 실행이 끝났으면 `undefined`다. payload `{approved, reason}`은 이 어댑터의 관례다.
-- 승인했지만 다른 interrupt가 남으면 단계는 `queued`다. 다음 `RUN_STARTED`에서 `running`으로 돌아간다.
-- `RUN_ERROR`는 실행을 `failed`로, 열려 있던 단계를 `stopped`로 만든다. `usage`는 core `TokenUsage`로 합산한다.
-- `CUSTOM`은 그리지 않는다. `onCustom(name, value)`로만 전달한다.
+- Text collects into `messages`, not steps. Tool calls, reasoning, and subagents are steps.
+- Approval arrives as a `RUN_FINISHED` interrupt outcome. The step becomes `waiting` and `request.id` is the interrupt id. `respond(id, approved, reason?)` returns the entry to put in the next `RunAgentInput.resume`, or `undefined` for an unknown id, an already-answered interrupt, or a finished run. The payload `{approved, reason}` is this adapter's convention.
+- If approved while another interrupt remains, the step is `queued`. It returns to `running` on the next `RUN_STARTED`.
+- `RUN_ERROR` makes the run `failed` and open steps `stopped`. `usage` is summed into core `TokenUsage`.
+- `CUSTOM` is not rendered. It is only forwarded through `onCustom(name, value)`.
 
 ---
 
