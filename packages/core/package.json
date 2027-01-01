@@ -1,20 +1,20 @@
 {
-  "name": "@solidh/core",
+  "name": "@solidai/core",
   "description": "Shared TypeScript types and pure helpers for agent runs, step states, approvals and usage.",
   "keywords": [
     "typescript",
     "agent-ui",
     "step-state"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/docs/#six-states",
+  "homepage": "https://telicity-ai.github.io/solidai/docs/#six-states",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/core"
   },
   "type": "module",

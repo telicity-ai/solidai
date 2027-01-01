@@ -1,11 +1,11 @@
-# @solidh/markdown
+# @solidai/markdown
 
 Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.
 
-The @solidh packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidh/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
+The @solidai packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidai/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
 
 ```sh
-npm install @solidh/markdown
+npm install @solidai/markdown
 ```
 
 Pass the full answer on each update.
@@ -15,7 +15,7 @@ reach the page. No styles are included.
 The API may change in minor releases during 0.x.
 
 ```tsx
-import { Markdown } from "@solidh/markdown"
+import { Markdown } from "@solidai/markdown"
 
 export function Answer(props: { text: string }) {
   return <Markdown text={props.text} />

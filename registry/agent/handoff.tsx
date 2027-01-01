@@ -1,4 +1,4 @@
-import type { Handoff as Transfer } from "@solidh/core"
+import type { Handoff as Transfer } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { ArrowRight } from "lucide"

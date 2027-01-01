@@ -4,10 +4,10 @@
   "description": "Combine an input or textarea with buttons and supporting text inside a single fieldset.",
   "dependencies": ["clsx"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/textarea",
-    "@solidh/tokens"
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/textarea",
+    "@solidai/tokens"
   ],
   "files": [
     {

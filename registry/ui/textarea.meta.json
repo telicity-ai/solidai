@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Let a multiline text field grow as the user types and receive the updated text on each change.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/textarea.tsx",

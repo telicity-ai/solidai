@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Search a list of commands by name and choose one with the pointer, the arrow keys or Enter.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [{ "path": "registry/ui/command.tsx", "type": "registry:ui" }]
 }

@@ -4,10 +4,10 @@
   "description": "Write and submit a prompt, stop an active reply and restore the draft if submission fails.",
   "dependencies": ["clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/tokens",
-    "@solidh/icon",
-    "@solidh/button"
+    "@solidai/cn",
+    "@solidai/tokens",
+    "@solidai/icon",
+    "@solidai/button"
   ],
   "files": [
     {

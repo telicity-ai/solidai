@@ -2,13 +2,13 @@
   "name": "queue",
   "type": "registry:component",
   "description": "Review messages waiting to be sent and let the user edit, reorder, remove or send one immediately.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/reorder",
-    "@solidh/icon",
-    "@solidh/tokens"
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/reorder",
+    "@solidai/icon",
+    "@solidai/tokens"
   ],
   "files": [
     {

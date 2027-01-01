@@ -1,4 +1,4 @@
-import { type Step, summarize } from "@solidh/core"
+import { type Step, summarize } from "@solidai/core"
 import { createMemo, omit, Show } from "solid-js"
 import {
   createDuration,

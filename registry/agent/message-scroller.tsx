@@ -1,4 +1,4 @@
-import * as S from "@solidh/primitives/message-scroller"
+import * as S from "@solidai/primitives/message-scroller"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { ArrowDown, ArrowUp } from "lucide"
@@ -6,7 +6,7 @@ import { type Element, For, omit, untrack } from "solid-js"
 import { cn } from "~/registry/lib/cn"
 import { Icon } from "~/registry/ui/icon"
 
-export { MessageScrollerProvider } from "@solidh/primitives/message-scroller"
+export { MessageScrollerProvider } from "@solidai/primitives/message-scroller"
 
 export function MessageScroller(
   props: ComponentProps<typeof S.MessageScroller>,

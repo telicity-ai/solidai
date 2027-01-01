@@ -2,8 +2,8 @@
   "name": "diff",
   "type": "registry:component",
   "description": "Review added and removed lines in a file, accept or reject individual hunks and undo a decision.",
-  "dependencies": ["@solidh/core", "clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/button", "@solidh/tokens"],
+  "dependencies": ["@solidai/core", "clsx"],
+  "registryDependencies": ["@solidai/cn", "@solidai/button", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/diff.tsx",

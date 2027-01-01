@@ -2,12 +2,12 @@
   "name": "agent-inbox",
   "type": "registry:component",
   "description": "Browse agent runs in order of attention, see how many requests need answers and select a run with the keyboard.",
-  "dependencies": ["@solidh/core", "clsx"],
+  "dependencies": ["@solidai/core", "clsx"],
   "registryDependencies": [
-    "@solidh/state-icon",
-    "@solidh/tree",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/state-icon",
+    "@solidai/tree",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

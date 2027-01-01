@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Explain a control with a hint that appears on focus or after a hover delay and closes on Escape.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/tooltip.tsx",

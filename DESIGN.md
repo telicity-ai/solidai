@@ -1,5 +1,5 @@
 ---
-name: solidh
+name: solidai
 description: Neutral, hairline-drawn agent UI for Solid 2 where color appears only when it means something.
 colors:
   canvas: "#ffffff"
@@ -172,7 +172,7 @@ components:
     padding: "8px 14px"
 ---
 
-# Design System: solidh
+# Design System: solidai
 
 ## Overview
 

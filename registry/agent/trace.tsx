@@ -1,4 +1,4 @@
-import { formatDuration, type Step, type StepState } from "@solidh/core"
+import { formatDuration, type Step, type StepState } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"

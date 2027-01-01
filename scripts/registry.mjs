@@ -14,7 +14,7 @@ export function registry(dir = "registry") {
     .map((p) => json(`${dir}/${p}`))
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "solidh",
+    name: "solidai",
     homepage,
     items,
   }
@@ -61,7 +61,7 @@ export function check(items, read = (path) => readFileSync(path, "utf8")) {
           if (
             !owner ||
             (owner !== item.name &&
-              !item.registryDependencies?.includes(`@solidh/${owner}`))
+              !item.registryDependencies?.includes(`@solidai/${owner}`))
           )
             throw Error(`${path}: registryDependencies ${id}`)
         } else {

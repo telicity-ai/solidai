@@ -1,4 +1,4 @@
-import type { LedgerEntry } from "@solidh/core"
+import type { LedgerEntry } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { Undo2 } from "lucide"

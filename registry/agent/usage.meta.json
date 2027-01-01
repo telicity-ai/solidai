@@ -2,8 +2,8 @@
   "name": "usage",
   "type": "registry:component",
   "description": "Compare the cost of a run with its budget and see token counts when usage data is available.",
-  "dependencies": ["@solidh/core", "clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "dependencies": ["@solidai/core", "clsx"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/usage.tsx",

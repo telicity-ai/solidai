@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Choose one value from a row of labeled options and disable individual choices that are unavailable.",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/segmented-control.tsx",

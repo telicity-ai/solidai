@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Organize related views into tabs so users can move between panels with the keyboard.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [{ "path": "registry/ui/tabs.tsx", "type": "registry:ui" }]
 }

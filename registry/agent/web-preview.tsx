@@ -1,4 +1,4 @@
-import { safeHref } from "@solidh/markdown"
+import { safeHref } from "@solidai/markdown"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { ExternalLink, RefreshCw, X } from "lucide"

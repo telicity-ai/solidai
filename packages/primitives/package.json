@@ -1,20 +1,20 @@
 {
-  "name": "@solidh/primitives",
+  "name": "@solidai/primitives",
   "description": "Unstyled Solid 2 components for scrolling chat history and building multi-step questionnaires.",
   "keywords": [
     "solid-js",
     "message-scroller",
     "questionnaire"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/components/message-scroller/",
+  "homepage": "https://telicity-ai.github.io/solidai/components/message-scroller/",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/primitives"
   },
   "type": "module",

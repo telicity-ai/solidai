@@ -1,4 +1,4 @@
-import type { ContextUsage, FileChange, Run, Step } from "@solidh/core"
+import type { ContextUsage, FileChange, Run, Step } from "@solidai/core"
 import type { RequestCardData } from "~/registry/blocks/block-frame"
 
 export interface Turn {

@@ -1,5 +1,5 @@
 import "../../demo.css"
-import type { DiffHunk, Step } from "@solidh/core"
+import type { DiffHunk, Step } from "@solidai/core"
 import { render } from "@solidjs/web"
 import axe from "axe-core"
 import { createSignal, flush, type Element as View } from "solid-js"

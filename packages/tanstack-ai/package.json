@@ -1,5 +1,5 @@
 {
-  "name": "@solidh/tanstack-ai",
+  "name": "@solidai/tanstack-ai",
   "description": "Connect TanStack AI chat to Solid 2 and respond to tool requests from parent and child agents.",
   "keywords": [
     "solid-js",
@@ -7,15 +7,15 @@
     "chat",
     "subagents"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/docs/#tanstack-ai",
+  "homepage": "https://telicity-ai.github.io/solidai/docs/#tanstack-ai",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/tanstack-ai"
   },
   "type": "module",
@@ -42,7 +42,7 @@
     "solid-js": "^2.0.6"
   },
   "dependencies": {
-    "@solidh/core": "workspace:*"
+    "@solidai/core": "workspace:*"
   },
   "devDependencies": {
     "@tanstack/ai": "1.16.0"

@@ -1,5 +1,5 @@
 // Example data
-import type { Run } from "@solidh/core"
+import type { Run } from "@solidai/core"
 import { Recap } from "~/registry/agent/recap"
 export default function Example() {
   const runs: Run[] = [

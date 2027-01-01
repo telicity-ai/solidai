@@ -2,7 +2,7 @@
   "name": "patch",
   "type": "registry:lib",
   "description": "Convert a unified diff into file changes with paths, addition and deletion counts and hunks for review.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [],
   "files": [
     {

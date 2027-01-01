@@ -2,14 +2,14 @@
   "name": "model-selector",
   "type": "registry:component",
   "description": "Search the available models, choose one for a conversation and optionally set its reasoning effort.",
-  "dependencies": ["clsx", "lucide", "@solidh/core"],
+  "dependencies": ["clsx", "lucide", "@solidai/core"],
   "registryDependencies": [
-    "@solidh/tokens",
-    "@solidh/cn",
-    "@solidh/command",
-    "@solidh/dialog",
-    "@solidh/dropdown-menu",
-    "@solidh/icon"
+    "@solidai/tokens",
+    "@solidai/cn",
+    "@solidai/command",
+    "@solidai/dialog",
+    "@solidai/dropdown-menu",
+    "@solidai/icon"
   ],
   "files": [
     {

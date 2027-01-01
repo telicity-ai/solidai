@@ -1,4 +1,4 @@
-import { Markdown } from "@solidh/markdown"
+import { Markdown } from "@solidai/markdown"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { createEffect, omit, untrack } from "solid-js"

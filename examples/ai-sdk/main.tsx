@@ -1,5 +1,5 @@
 import { render } from "@solidjs/web"
-import { createChat, toSteps } from "@solidh/ai-sdk"
+import { createChat, toSteps } from "@solidai/ai-sdk"
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 import { View } from "./View"
 import "./app.css"

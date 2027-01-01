@@ -1,4 +1,4 @@
-import type { DiffHunk, DiffLine, FileChange } from "@solidh/core"
+import type { DiffHunk, DiffLine, FileChange } from "@solidai/core"
 
 // Git quotes path bytes, including multi-byte UTF-8 characters, in octal.
 function path(raw: string, prefix = true) {

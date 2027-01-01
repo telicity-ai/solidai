@@ -1,5 +1,5 @@
 {
-  "name": "@solidh/markdown",
+  "name": "@solidai/markdown",
   "description": "Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.",
   "keywords": [
     "solid-js",
@@ -7,15 +7,15 @@
     "streaming",
     "marked"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/components/stream-text/",
+  "homepage": "https://telicity-ai.github.io/solidai/components/stream-text/",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/markdown"
   },
   "type": "module",

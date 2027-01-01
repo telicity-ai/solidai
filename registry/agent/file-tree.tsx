@@ -1,4 +1,4 @@
-import type { FileChange } from "@solidh/core"
+import type { FileChange } from "@solidai/core"
 import type { ClassValue } from "clsx"
 import { ChevronRight, File, Folder } from "lucide"
 import { createMemo, For, omit, Show } from "solid-js"

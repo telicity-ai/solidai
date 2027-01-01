@@ -2,12 +2,12 @@
   "name": "sources",
   "type": "registry:component",
   "description": "Expand the citations behind an answer, open checked links in new tabs and read titles even when a URL is unavailable.",
-  "dependencies": ["clsx", "lucide", "@solidh/core", "@solidh/markdown"],
+  "dependencies": ["clsx", "lucide", "@solidai/core", "@solidai/markdown"],
   "registryDependencies": [
-    "@solidh/tokens",
-    "@solidh/cn",
-    "@solidh/collapsible",
-    "@solidh/icon"
+    "@solidai/tokens",
+    "@solidai/cn",
+    "@solidai/collapsible",
+    "@solidai/icon"
   ],
   "files": [
     {

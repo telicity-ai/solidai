@@ -1,6 +1,6 @@
 import "./tokens.css"
 import "./site.css"
-import { Markdown } from "@solidh/markdown"
+import { Markdown } from "@solidai/markdown"
 import { createRouter } from "@solidjs/router"
 import { Moon, Search, Smartphone, Sun, X } from "lucide"
 import {
@@ -69,7 +69,7 @@ function Header(props: { path: string }) {
     <header>
       <div class="w">
         <a class="logo" href={to("/")}>
-          solidh
+          solidai
         </a>
         <nav aria-label="Main">
           {["docs", ...sections].map((section) => (
@@ -518,7 +518,7 @@ function route(path: string, Content: () => Element) {
               </a>
               <a href={`${base}llms.txt`}>llms.txt</a>
               <a href={`${base}r/registry.json`}>Registry</a>
-              <a href="https://github.com/telicity-ai/solidh">GitHub</a>
+              <a href="https://github.com/telicity-ai/solidai">GitHub</a>
             </div>
           </footer>
         </>

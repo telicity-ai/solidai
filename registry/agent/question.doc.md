@@ -31,7 +31,7 @@ Question renders a form with a fieldset per question. Use unique question IDs an
 
 | Name      | Type                                                           | Default  | Description                                                                                      |
 | --------- | -------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| questions | `Question[]`                                                   | required | Questions from @solidh/core, in order                                                            |
+| questions | `Question[]`                                                   | required | Questions from @solidai/core, in order                                                           |
 | state     | `StepState`                                                    | required | Accept input while waiting                                                                       |
 | answers   | `Record<string, string[]>`                                     | —        | Show saved answers by question ID                                                                |
 | onSubmit  | `(answers: Record<string, string[]>) => void \| Promise<void>` | required | Receive one array per question, empty for a skipped question. Throw or reject to reopen the form |

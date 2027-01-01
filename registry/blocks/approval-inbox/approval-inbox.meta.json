@@ -2,12 +2,12 @@
   "name": "approval-inbox",
   "type": "registry:block",
   "description": "Select a pending request, review the reason and related changes, then approve or deny the action in one screen.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [
-    "@solidh/block-frame",
-    "@solidh/diff",
-    "@solidh/tokens",
-    "@solidh/trace"
+    "@solidai/block-frame",
+    "@solidai/diff",
+    "@solidai/tokens",
+    "@solidai/trace"
   ],
   "files": [
     {

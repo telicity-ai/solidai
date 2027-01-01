@@ -2,8 +2,8 @@
   "name": "plan",
   "type": "registry:component",
   "description": "Track progress through an agent’s ordered plan with a summary and a trace showing the state of each step.",
-  "dependencies": ["@solidh/core", "clsx"],
-  "registryDependencies": ["@solidh/trace", "@solidh/cn", "@solidh/tokens"],
+  "dependencies": ["@solidai/core", "clsx"],
+  "registryDependencies": ["@solidai/trace", "@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/plan.tsx",

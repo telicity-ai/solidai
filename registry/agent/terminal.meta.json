@@ -2,13 +2,13 @@
   "name": "terminal",
   "type": "registry:component",
   "description": "Read a command and its output as it runs, with the working directory and exit code when supplied.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [
-    "@solidh/trace",
-    "@solidh/stick-to-bottom",
-    "@solidh/ansi",
-    "@solidh/button",
-    "@solidh/tokens"
+    "@solidai/trace",
+    "@solidai/stick-to-bottom",
+    "@solidai/ansi",
+    "@solidai/button",
+    "@solidai/tokens"
   ],
   "files": [
     {

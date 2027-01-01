@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Group actions in a dropdown menu with item labels, descriptions and separators between related choices.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [{ "path": "registry/ui/dropdown-menu.tsx", "type": "registry:ui" }]
 }

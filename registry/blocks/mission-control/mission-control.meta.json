@@ -2,15 +2,15 @@
   "name": "mission-control",
   "type": "registry:block",
   "description": "Monitor agents working on the same task, compare their timelines and answer questions or approve actions as they arise.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [
-    "@solidh/lanes",
-    "@solidh/question",
-    "@solidh/block-frame",
-    "@solidh/split-frame",
-    "@solidh/now",
-    "@solidh/button",
-    "@solidh/tokens"
+    "@solidai/lanes",
+    "@solidai/question",
+    "@solidai/block-frame",
+    "@solidai/split-frame",
+    "@solidai/now",
+    "@solidai/button",
+    "@solidai/tokens"
   ],
   "files": [
     {

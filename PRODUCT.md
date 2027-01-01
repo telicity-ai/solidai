@@ -10,7 +10,7 @@ web
 Solid 2로 에이전트 제품을 만드는 외부 개발자. 채팅, 도구 실행, 승인, 여러 에이전트 관리 화면을 직접 그리는 대신 소스를 받아 자기 제품에 맞게 고치려고 찾아온다.
 
 ## Product Purpose
-solidh는 에이전트 화면에 필요한 Solid 2 컴포넌트를 소스로 제공한다. Solid 2에 없는 SDK 어댑터와 동작 부품은 새 npm 패키지로 만든다. 방문자가 무엇이 들어 있는지 바로 알아보고 첫 컴포넌트를 설치하면 성공이다.
+solidai는 에이전트 화면에 필요한 Solid 2 컴포넌트를 소스로 제공한다. Solid 2에 없는 SDK 어댑터와 동작 부품은 새 npm 패키지로 만든다. 방문자가 무엇이 들어 있는지 바로 알아보고 첫 컴포넌트를 설치하면 성공이다.
 
 ## Positioning
 에이전트의 일을 사람이 읽고, 끼어들고, 답할 수 있는 단위로 나눈 Solid 2 컴포넌트. 대화뿐 아니라 승인, 하위 에이전트, 실행 분석까지 같은 여섯 상태를 공유한다.
@@ -25,7 +25,7 @@ shadcn CLI로 설치하고 편집기에서 소스를 고친다. Claude Code나 C
 - shadcn/ui와 AI Elements의 구조(Trace, Message, Item)를 따른다.
 - 사이트와 컴포넌트 UI 문구는 영어로 쓴다.
 - Solid 2만 지원한다. Solid 1 호환은 하지 않는다.
-- 이름은 solidh다. 저장소는 `telicity-ai/solidh`, npm 이름은 `@solidh/*`, 라이선스는 MIT다. 따로 쓸 도메인은 아직 없다(`docs/decisions.md`).
+- 이름은 solidai다. 저장소는 `telicity-ai/solidai`, npm 이름은 `@solidai/*`, 라이선스는 MIT다. 따로 쓸 도메인은 아직 없다(`docs/decisions.md`).
 
 ## Brand Commitments
 홈은 shadcn/ui와 AI Elements 계열의 익숙한 표준을 따른다. 완성도 기준은 shadcn/ui, AI Elements, Emil Kowalski의 작업이다.

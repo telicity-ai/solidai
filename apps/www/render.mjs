@@ -30,26 +30,26 @@ const guide = docs
   )
   .join("\n\n")
 const intro =
-  "Build agent interfaces in Solid 2 with editable chat, tool call and approval components from the solidh shadcn registry."
+  "Build agent interfaces in Solid 2 with editable chat, tool call and approval components from the solidai shadcn registry."
 const setup =
-  "Configure the solidh registry, add components to a Solid 2 project and connect a chat to AI SDK or TanStack AI."
+  "Configure the solidai registry, add components to a Solid 2 project and connect a chat to AI SDK or TanStack AI."
 const pages = [
   [
     "/",
-    "solidh · Agent UI components for Solid 2",
+    "solidai · Agent UI components for Solid 2",
     intro,
     [notice, list("components"), list("blocks")].join("\n\n"),
   ],
-  ["/docs", "Installation and SDK guides for Solid 2 · solidh", setup, guide],
+  ["/docs", "Installation and SDK guides for Solid 2 · solidai", setup, guide],
   [
     "/components",
-    "Agent UI components and utilities for Solid 2 · solidh",
+    "Agent UI components and utilities for Solid 2 · solidai",
     "Browse Solid 2 previews, installation commands and usage examples for chat, agent activity, controls and utilities.",
     list("components"),
   ],
   [
     "/blocks",
-    "Agent UI blocks for Solid 2 · solidh",
+    "Agent UI blocks for Solid 2 · solidai",
     "Explore complete Solid 2 screens for agent workspaces, pending approvals, multi-agent tasks and run inspection.",
     list("blocks"),
   ],
@@ -69,7 +69,7 @@ const pages = [
     ].join("\n\n")
     return [
       e.path,
-      e.title + " " + kind + " for Solid 2 · solidh",
+      e.title + " " + kind + " for Solid 2 · solidai",
       e.description,
       body,
       e,
@@ -77,9 +77,9 @@ const pages = [
   }),
   [
     "/404",
-    "Page not found · solidh",
-    "This page could not be found. Return to solidh to browse agent UI components and installation guides for Solid 2.",
-    "Return to [solidh](" + homepage + "/).",
+    "Page not found · solidai",
+    "This page could not be found. Return to solidai to browse agent UI components and installation guides for Solid 2.",
+    "Return to [solidai](" + homepage + "/).",
   ],
 ]
 const command = (id) => docs.find((d) => d.id === id).code
@@ -122,7 +122,7 @@ ${urls.map((url) => "<url><loc>" + url.replaceAll("&", "&amp;") + "</loc></url>"
 for (const item of extras)
   full.push(
     [
-      "# @solidh/" + item.name,
+      "# @solidai/" + item.name,
       item.description,
       fence(item.command, "sh"),
     ].join("\n\n"),
@@ -130,7 +130,7 @@ for (const item of extras)
 writeFileSync(root + "/llms-full.txt", full.join("\n\n") + "\n")
 writeFileSync(
   root + "/llms.txt",
-  `# solidh
+  `# solidai
 
 > ${intro}
 
@@ -138,7 +138,7 @@ writeFileSync(
 - The shadcn CLI copies editable source. Adapters support AI SDK and TanStack AI. You can also supply your own steps.
 - ${notice}
 - License: MIT.
-- In components.json, set registries["@solidh"] to \`${homepage}/r/{name}.json\`.
+- In components.json, set registries["@solidai"] to \`${homepage}/r/{name}.json\`.
 - Add Code Block: \`${command("add-a-component")}\`.
 - Connect the shadcn MCP server to a coding agent (claude, codex, cursor, vscode or opencode): \`${command("questions")}\`.
 
