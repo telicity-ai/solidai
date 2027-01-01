@@ -144,7 +144,7 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 - 저장소 전체를 `https://github.com/telicity-ai/solidai`에 공개한다. 처음에는 개인 계정에 두었다가 2026-12-29에 `telicity-ai` 조직으로 옮겼다.
 - 문서 사이트와 레지스트리는 `https://telicity-ai.github.io/solidai/`에 둔다. `main`에 푸시하면 `.github/workflows/pages.yml`이 시험한 뒤 배포한다.
 - 라이선스는 MIT다. 외부에서 가져온 코드는 아래 표를 따른다.
-- npm 패키지는 `handlecusion` 계정이 소유하는 조직 `solidai`에 `@solidai/*`로 배포한다. 그 전에 SEO와 GEO(WP13)를 끝낸다(2026-12-29).
+- 2027-01-01에 `handlecusion` 계정으로 npm 무료 조직 `solidai`를 만들었다. 사용자가 `@solidai/*` 다섯 패키지의 첫 공개 버전을 `0.1.0`으로 정했다. 실제 배포는 별도로 진행한다.
 
 ## 라이선스와 출처
 
@@ -163,5 +163,4 @@ Diff의 결정과 Queue의 순서는 부모가 확정한다. 저장이 실패하
 
 | 질문 | 지금 가정 | 언제까지 필요한가 |
 |---|---|---|
-| npm 조직 `solidai`를 만들 수 있나 | 2027-01-01에 같은 이름의 조직과 개인 계정이 조회되지 않았다. `handlecusion` 계정으로 조직 생성을 완료해야 확정된다. | 첫 배포 전 |
 | 따로 쓸 도메인 | GitHub Pages 주소를 쓴다. 목업은 `example.com` 그대로다 | 급하지 않음. 바꾸면 설치 주소도 바뀐다 |

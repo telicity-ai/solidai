@@ -2,8 +2,6 @@
 
 Render streaming Markdown in Solid 2 with URL checks and custom renderers for links, images and code.
 
-The @solidai packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidai/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
-
 ```sh
 npm install @solidai/markdown
 ```

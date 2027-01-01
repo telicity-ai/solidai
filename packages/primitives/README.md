@@ -2,8 +2,6 @@
 
 Unstyled Solid 2 components for scrolling chat history and building multi-step questionnaires.
 
-The @solidai packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidai/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
-
 ```sh
 npm install @solidai/primitives
 ```

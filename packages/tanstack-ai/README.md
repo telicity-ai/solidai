@@ -2,8 +2,6 @@
 
 Connect TanStack AI chat to Solid 2 and respond to tool requests from parent and child agents.
 
-The @solidai packages are unpublished. Follow the [local registry setup](https://telicity-ai.github.io/solidai/docs/#ai-sdk-manual-setup) and copy the printed registry line into your project's `.npmrc` before running this command.
-
 ```sh
 npm install @solidai/tanstack-ai @tanstack/ai-client@1
 ```
