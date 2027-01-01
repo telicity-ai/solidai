@@ -1,4 +1,4 @@
-import { isSettled } from "@solidai/core"
+import { isSettled, type Step } from "@solidai/core"
 import type {
   SubagentErrorEvent,
   SubagentFinishedEvent,
@@ -7,11 +7,24 @@ import type {
 import { forgetStep, waitFor } from "../interrupts.js"
 import {
   adopt,
-  closeChunk,
   ensureSubagent,
   finishReasoning,
+  switchTo,
   type ViewState,
 } from "../state.js"
+
+/** Nothing under a failed subagent can still finish. */
+function stopInside(state: ViewState, parent: Step, timestamp?: number): void {
+  for (const [step, owner] of state.parents) {
+    if (owner !== parent) continue
+    if (!isSettled(step.state)) {
+      step.state = "stopped"
+      step.endedAt ??= timestamp
+      forgetStep(state, step)
+    }
+    stopInside(state, step, timestamp)
+  }
+}
 
 /** Closes what the subagent's chunks and reasoning left open. */
 function closeLane(
@@ -20,7 +33,7 @@ function closeLane(
   to: "done" | "stopped",
   timestamp?: number,
 ): void {
-  closeChunk(state, runId, undefined, timestamp)
+  switchTo(state, runId, undefined, timestamp)
   state.lanes.delete(runId)
   const parent = ensureSubagent(state, runId)
   for (const [step, owner] of state.parents)
@@ -36,7 +49,11 @@ export function subagentStarted(
 ): void {
   const step = ensureSubagent(state, event.subagentRunId)
   step.title = event.name ?? "Subagent"
-  step.startedAt = event.timestamp
+  step.startedAt ??= event.timestamp
+  // A resumed subagent is working again.
+  step.endedAt = undefined
+  if (isSettled(step.state) && step.request?.answer !== "denied")
+    step.state = "running"
   adopt(state, step, event.parentSubagentRunId)
 }
 
@@ -46,11 +63,11 @@ export function subagentFinished(
 ): void {
   closeLane(state, event.subagentRunId, "done", event.timestamp)
   const step = ensureSubagent(state, event.subagentRunId)
-  step.endedAt = event.timestamp
   if (event.outcome?.type === "suspended") {
     // Nobody can answer for a run that already ended.
     if (state.run && isSettled(state.run.state)) {
       step.state = "stopped"
+      step.endedAt = event.timestamp
       forgetStep(state, step)
     } else {
       step.state = "waiting"
@@ -59,6 +76,7 @@ export function subagentFinished(
     }
   } else {
     step.state = "done"
+    step.endedAt = event.timestamp
     forgetStep(state, step)
   }
 }
@@ -73,4 +91,5 @@ export function subagentError(
   step.error = event.message
   step.endedAt = event.timestamp
   forgetStep(state, step)
+  stopInside(state, step, event.timestamp)
 }

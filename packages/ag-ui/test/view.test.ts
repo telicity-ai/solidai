@@ -516,14 +516,14 @@ test.each<[string, AgUiEvent[], string]>([
 ])("a run %s closes messages and reasoning", (_, last, state) => {
   const view = viewOf(
     started("r"),
-    { type: "REASONING_MESSAGE_CHUNK", messageId: "r1", delta: "plan" },
+    { type: "REASONING_MESSAGE_START", messageId: "r1" },
     { type: "TEXT_MESSAGE_START", messageId: "m1" },
     { type: "TEXT_MESSAGE_CHUNK", messageId: "m2", delta: "hi" },
     ...last,
   )
   const snap = view.snapshot()
   expect(snap.messages.map((m) => m.state)).toEqual([state, state])
-  expect(snap.steps[0]).toMatchObject({ title: "Thought" })
+  expect(snap.steps[0]).toMatchObject({ title: "Thought", state })
 })
 
 test("a chunked item closes when another starts", () => {
@@ -622,4 +622,74 @@ test("a messages snapshot replaces by id and appends the rest", () => {
     ["m1", "new"],
     ["u1", "hi"],
   ])
+})
+
+test("a failed subagent leaves nothing running or waiting under it", () => {
+  const view = viewOf(
+    started("r"),
+    { type: "SUBAGENT_STARTED", subagentRunId: "a" },
+    { ...toolCall("c1"), subagentRunId: "a" } as AgUiEvent,
+    { type: "SUBAGENT_ERROR", subagentRunId: "a", message: "boom" },
+    end(),
+  )
+  expect(view.snapshot().steps[0]?.steps?.[0]?.state).toBe("stopped")
+})
+
+test("a call left in a finished subagent is stopped by a successful run", () => {
+  const view = viewOf(
+    started("r"),
+    { ...toolCall("c1"), subagentRunId: "a" } as AgUiEvent,
+    { type: "SUBAGENT_FINISHED", subagentRunId: "a" },
+    end(),
+  )
+  expect(view.snapshot().steps[0]?.steps?.[0]?.state).toBe("stopped")
+})
+
+test("a resumed subagent has no end time until it finishes", () => {
+  const view = viewOf(
+    started("r"),
+    { type: "SUBAGENT_STARTED", subagentRunId: "s1", timestamp: 1 },
+    { ...suspended("i1"), timestamp: 2 } as AgUiEvent,
+  )
+  expect(view.snapshot().steps[0]?.endedAt).toBeUndefined()
+  view.apply(started("r2"))
+  view.apply({ type: "SUBAGENT_STARTED", subagentRunId: "s1", timestamp: 3 })
+  expect(view.snapshot().steps[0]).toMatchObject({
+    state: "running",
+    startedAt: 1,
+  })
+  expect(view.snapshot().steps[0]?.endedAt).toBeUndefined()
+})
+
+test("a chunked message closes when another kind reuses its id", () => {
+  const view = viewOf(
+    { type: "TEXT_MESSAGE_CHUNK", messageId: "m1", delta: "hi" },
+    { type: "REASONING_MESSAGE_CHUNK", messageId: "m1", delta: "plan" },
+  )
+  expect(view.snapshot().messages[0]?.state).toBe("done")
+})
+
+test("a chunk without an id continues an explicitly started item", () => {
+  const view = viewOf(
+    { type: "TEXT_MESSAGE_START", messageId: "m1" },
+    { type: "TEXT_MESSAGE_CHUNK", delta: "hi" },
+    toolCall("c1"),
+    { type: "TOOL_CALL_CHUNK", delta: "1" },
+  )
+  expect(view.snapshot().messages).toMatchObject([
+    { text: "hi", state: "running" },
+  ])
+  expect(view.snapshot().steps[0]?.input).toBe(1)
+})
+
+test("reasoning left open by chunks is done when the run finishes", () => {
+  const view = viewOf(
+    started("r"),
+    { type: "REASONING_MESSAGE_CHUNK", messageId: "r1", delta: "plan" },
+    end(),
+  )
+  expect(view.snapshot().steps[0]).toMatchObject({
+    state: "done",
+    title: "Thought",
+  })
 })

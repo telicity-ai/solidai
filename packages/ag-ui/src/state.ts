@@ -43,9 +43,16 @@ export interface ToolCall {
   result?: boolean
 }
 
+export interface OpenItem {
+  type: "text" | "reasoning" | "tool"
+  id: string
+  /** Opened by chunks. It has no end event, so we close it. */
+  chunked?: boolean
+}
+
 export interface Lane {
-  /** The item opened by chunks. It has no end event, so we close it. */
-  chunk?: { type: "text" | "reasoning" | "tool"; id: string }
+  /** The item a chunk without an id continues. */
+  open?: OpenItem
   /** Open reasoning span. */
   span?: string
 }
@@ -114,24 +121,45 @@ export function finishReasoning(
   step.endedAt = timestamp
 }
 
-/** Closes the lane's chunked item when something else starts in the lane. */
-export function closeChunk(
+/** The id a chunk without one continues. */
+export function openId(
   state: ViewState,
+  type: OpenItem["type"],
   subagentRunId?: string,
-  next?: string,
+): string | undefined {
+  const { open } = lane(state, subagentRunId)
+  return open?.type === type ? open.id : undefined
+}
+
+/** Makes `next` the lane's open item and closes a chunked one it replaces. */
+export function switchTo(
+  state: ViewState,
+  subagentRunId: string | undefined,
+  next?: OpenItem,
   timestamp?: number,
 ): void {
-  const open = lane(state, subagentRunId)
-  const { chunk } = open
-  if (!chunk || chunk.id === next) return
-  open.chunk = undefined
-  if (chunk.type === "text") {
-    const message = state.messages.get(chunk.id)
+  const at = lane(state, subagentRunId)
+  const { open } = at
+  if (open && next && open.type === next.type && open.id === next.id) return
+  at.open = next
+  if (!open?.chunked) return
+  if (open.type === "text") {
+    const message = state.messages.get(open.id)
     if (message?.state === "running") message.state = "done"
-  } else if (chunk.type === "reasoning") {
-    const step = state.reasoning.get(chunk.id)
+  } else if (open.type === "reasoning") {
+    const step = state.reasoning.get(open.id)
     if (step && !state.spans.has(step)) finishReasoning(step, "done", timestamp)
   }
+}
+
+/** An explicit end: nothing is left to continue. */
+export function endItem(
+  state: ViewState,
+  type: OpenItem["type"],
+  id: string,
+): void {
+  for (const at of state.lanes.values())
+    if (at.open?.type === type && at.open.id === id) at.open = undefined
 }
 
 export function ensureMessage(

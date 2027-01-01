@@ -17,12 +17,21 @@ Approvals arrive as a `RUN_FINISHED` interrupt outcome. The waiting step carries
 `resume` is an array that must cover every open interrupt of the run. `respond()` returns one entry, so collect them and send the run only when none is left.
 
 ```ts
-const resume = []
+import type { ResumeEntry } from "@solidai/ag-ui"
+
+const resume: ResumeEntry[] = []
+
 // Call this for each answer.
 function answer(id: string, approved: boolean) {
   const entry = view.respond(id, approved)
-  if (entry) resume.push(entry)
-  if (view.snapshot().interrupts.length === 0)
+  if (!entry) return
+  resume.push(entry)
+  sendWhenReady()
+}
+
+// Also call this after applying RUN_FINISHED: an answer can arrive before it.
+function sendWhenReady() {
+  if (resume.length && view.snapshot().run?.state === "queued")
     send({ resume: resume.splice(0) })
 }
 ```

@@ -13,6 +13,16 @@ import {
   type ViewState,
 } from "../state.js"
 
+/** True when the subagent that made the call has already ended. */
+function insideEnded(state: ViewState, id: string): boolean {
+  let at = state.steps.get(id)
+  while (at) {
+    at = state.parents.get(at)
+    if (at && isSettled(at.state)) return true
+  }
+  return false
+}
+
 export function runStarted(state: ViewState, event: RunStartedEvent): void {
   state.run = {
     id: event.runId,
@@ -26,6 +36,7 @@ export function runStarted(state: ViewState, event: RunStartedEvent): void {
   for (const step of state.steps.values())
     if (step.state === "queued" || step.state === "waiting") {
       step.state = "running"
+      step.endedAt = undefined
       const call = state.calls.get(step.id)
       if (call) call.runId = event.runId
     }
@@ -59,7 +70,8 @@ export function runFinished(state: ViewState, event: RunFinishedEvent): void {
               call.runId === run?.id &&
               !call.result &&
               // One still asking for approval never started.
-              state.steps.get(id)?.state === "running",
+              state.steps.get(id)?.state === "running" &&
+              !insideEnded(state, id),
           )
           .map(([id]) => id),
     )

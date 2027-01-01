@@ -9,10 +9,12 @@ import type {
 } from "../events.js"
 import {
   adopt,
-  closeChunk,
+  endItem,
   ensureStep,
   finishReasoning,
   lane,
+  openId,
+  switchTo,
   type ViewState,
 } from "../state.js"
 
@@ -49,7 +51,7 @@ export function reasoningStart(
   event: ReasoningStartEvent,
 ): void {
   const { messageId: id, subagentRunId: owner, timestamp } = event
-  closeChunk(state, owner, undefined, timestamp)
+  switchTo(state, owner, undefined, timestamp)
   lane(state, owner).span = id
   state.spans.add(ensureReasoning(state, id, owner, timestamp))
 }
@@ -59,7 +61,7 @@ export function reasoningMessageStart(
   event: ReasoningMessageStartEvent,
 ): void {
   const { messageId: id, subagentRunId: owner, timestamp } = event
-  closeChunk(state, owner, id, timestamp)
+  switchTo(state, owner, { type: "reasoning", id }, timestamp)
   openMessage(state, id, owner, timestamp)
 }
 
@@ -81,13 +83,9 @@ export function reasoningMessageChunk(
   event: ReasoningMessageChunkEvent,
 ): void {
   const { subagentRunId: owner, timestamp } = event
-  const open = lane(state, owner)
-  const id =
-    event.messageId ??
-    (open.chunk?.type === "reasoning" ? open.chunk.id : undefined)
+  const id = event.messageId ?? openId(state, "reasoning", owner)
   if (!id) return
-  closeChunk(state, owner, id, timestamp)
-  open.chunk = { type: "reasoning", id }
+  switchTo(state, owner, { type: "reasoning", id, chunked: true }, timestamp)
   append(openMessage(state, id, owner, timestamp), event.delta)
 }
 
@@ -95,6 +93,7 @@ export function reasoningMessageEnd(
   state: ViewState,
   event: ReasoningMessageEndEvent,
 ): void {
+  endItem(state, "reasoning", event.messageId)
   const step = state.reasoning.get(event.messageId)
   // Inside a span, more messages may follow.
   if (step && !state.spans.has(step))
@@ -103,7 +102,7 @@ export function reasoningMessageEnd(
 
 export function reasoningEnd(state: ViewState, event: ReasoningEndEvent): void {
   const { messageId: id, subagentRunId: owner, timestamp } = event
-  closeChunk(state, owner, undefined, timestamp)
+  switchTo(state, owner, undefined, timestamp)
   const open = lane(state, owner)
   if (open.span === id) open.span = undefined
   const step = state.steps.get(`reasoning:${id}`)

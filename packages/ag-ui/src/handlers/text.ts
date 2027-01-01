@@ -4,7 +4,13 @@ import type {
   TextMessageEndEvent,
   TextMessageStartEvent,
 } from "../events.js"
-import { closeChunk, ensureMessage, lane, type ViewState } from "../state.js"
+import {
+  endItem,
+  ensureMessage,
+  openId,
+  switchTo,
+  type ViewState,
+} from "../state.js"
 
 /** True for a subagent's message, which is not part of the conversation. */
 function isHidden(state: ViewState, id: string, owner?: string): boolean {
@@ -17,7 +23,7 @@ export function textMessageStart(
   event: TextMessageStartEvent,
 ): void {
   const { messageId: id, subagentRunId: owner } = event
-  closeChunk(state, owner, id)
+  switchTo(state, owner, { type: "text", id })
   if (!isHidden(state, id, owner)) ensureMessage(state, id, event.role)
 }
 
@@ -34,6 +40,7 @@ export function textMessageEnd(
   event: TextMessageEndEvent,
 ): void {
   const { messageId: id, subagentRunId: owner } = event
+  endItem(state, "text", id)
   if (!isHidden(state, id, owner)) ensureMessage(state, id).state = "done"
 }
 
@@ -42,12 +49,9 @@ export function textMessageChunk(
   event: TextMessageChunkEvent,
 ): void {
   const owner = event.subagentRunId
-  const open = lane(state, owner)
-  const id =
-    event.messageId ?? (open.chunk?.type === "text" ? open.chunk.id : undefined)
+  const id = event.messageId ?? openId(state, "text", owner)
   if (!id) return
-  closeChunk(state, owner, id)
-  open.chunk = { type: "text", id }
+  switchTo(state, owner, { type: "text", id, chunked: true })
   if (!isHidden(state, id, owner))
     ensureMessage(state, id, event.role).text += event.delta ?? ""
 }

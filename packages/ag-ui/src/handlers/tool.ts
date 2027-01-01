@@ -9,9 +9,10 @@ import type {
 import { forgetStep } from "../interrupts.js"
 import {
   adopt,
-  closeChunk,
+  endItem,
   ensureStep,
-  lane,
+  openId,
+  switchTo,
   type ToolCall,
   type ViewState,
 } from "../state.js"
@@ -72,7 +73,7 @@ export function toolCallStart(
   event: ToolCallStartEvent,
 ): void {
   const { toolCallId: id, subagentRunId: owner, timestamp } = event
-  closeChunk(state, owner, undefined, timestamp)
+  switchTo(state, owner, { type: "tool", id }, timestamp)
   openCall(state, id, event.toolCallName, owner, timestamp)
 }
 
@@ -87,6 +88,7 @@ export function toolCallArgs(state: ViewState, event: ToolCallArgsEvent): void {
 
 export function toolCallEnd(state: ViewState, event: ToolCallEndEvent): void {
   // Only the arguments are complete. The call ends with its result.
+  endItem(state, "tool", event.toolCallId)
   const call = state.calls.get(event.toolCallId)
   if (call) call.ended = true
 }
@@ -96,13 +98,9 @@ export function toolCallChunk(
   event: ToolCallChunkEvent,
 ): void {
   const { subagentRunId: owner, toolCallName: name, delta, timestamp } = event
-  const open = lane(state, owner)
-  const id =
-    event.toolCallId ??
-    (open.chunk?.type === "tool" ? open.chunk.id : undefined)
+  const id = event.toolCallId ?? openId(state, "tool", owner)
   if (!id) return
-  closeChunk(state, owner, id, timestamp)
-  open.chunk = { type: "tool", id }
+  switchTo(state, owner, { type: "tool", id, chunked: true }, timestamp)
   const known = state.calls.get(id)
   if (!known || (known.ended && name))
     openCall(state, id, name ?? id, owner, timestamp)
@@ -116,7 +114,8 @@ export function toolCallResult(
   event: ToolCallResultEvent,
 ): void {
   const { subagentRunId: owner, timestamp } = event
-  closeChunk(state, owner, undefined, timestamp)
+  switchTo(state, owner, undefined, timestamp)
+  endItem(state, "tool", event.toolCallId)
   const { step, call } = ensureCall(state, event.toolCallId, owner)
   call.ended = call.result = true
   step.output = event.content
