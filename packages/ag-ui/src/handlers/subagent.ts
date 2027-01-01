@@ -3,7 +3,7 @@ import type {
   SubagentErrorEvent,
   SubagentFinishedEvent,
   SubagentStartedEvent,
-} from "../events.js"
+} from "../event/index.js"
 import { forgetStep, waitFor } from "../interrupts.js"
 import {
   adopt,

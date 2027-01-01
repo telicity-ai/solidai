@@ -1,5 +1,5 @@
 import type { Step } from "@solidai/core"
-import type { AgUiEvent } from "./events.js"
+import type { AgUiEvent } from "./event/index.js"
 import { dispatch } from "./handlers/index.js"
 import { answerInterrupt } from "./interrupts.js"
 import { createState, type ViewState } from "./state.js"

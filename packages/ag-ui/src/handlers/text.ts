@@ -3,7 +3,7 @@ import type {
   TextMessageContentEvent,
   TextMessageEndEvent,
   TextMessageStartEvent,
-} from "../events.js"
+} from "../event/index.js"
 import {
   endItem,
   ensureMessage,

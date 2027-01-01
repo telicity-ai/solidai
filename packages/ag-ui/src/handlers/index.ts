@@ -1,4 +1,4 @@
-import type { AgUiEvent, AgUiEventType, EventByType } from "../events.js"
+import type { AgUiEvent, AgUiEventType, EventByType } from "../event/index.js"
 import type { ViewState } from "../state.js"
 import {
   reasoningEnd,

@@ -2,7 +2,7 @@ import type {
   CustomEvent,
   MessagesSnapshotEvent,
   StateSnapshotEvent,
-} from "../events.js"
+} from "../event/index.js"
 import type { ViewState } from "../state.js"
 
 export function stateSnapshot(

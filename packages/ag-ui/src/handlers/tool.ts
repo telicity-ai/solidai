@@ -5,7 +5,7 @@ import type {
   ToolCallEndEvent,
   ToolCallResultEvent,
   ToolCallStartEvent,
-} from "../events.js"
+} from "../event/index.js"
 import { forgetStep } from "../interrupts.js"
 import {
   adopt,

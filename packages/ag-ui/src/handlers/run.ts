@@ -3,7 +3,7 @@ import type {
   RunErrorEvent,
   RunFinishedEvent,
   RunStartedEvent,
-} from "../events.js"
+} from "../event/index.js"
 import { openInterrupts } from "../interrupts.js"
 import {
   addUsage,

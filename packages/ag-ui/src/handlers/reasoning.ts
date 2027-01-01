@@ -6,7 +6,7 @@ import type {
   ReasoningMessageEndEvent,
   ReasoningMessageStartEvent,
   ReasoningStartEvent,
-} from "../events.js"
+} from "../event/index.js"
 import {
   adopt,
   endItem,
