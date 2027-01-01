@@ -20,9 +20,9 @@
 - 고쳐 쓸 일이 적고 틀리기 쉬운 것(SDK 어댑터, 스크롤 제어, 마크다운 해석)은 npm 패키지로 배포한다. 복사된 코드에는 버그 수정을 전할 방법이 없기 때문이다.
 - 판단 기준: "사용자가 디자인을 바꾸려고 열어 볼 파일인가?" 그렇다면 레지스트리다.
 
-### 2. 새 패키지는 다섯 개
+### 2. 새 패키지는 여섯 개
 
-`@solidai/core`, `primitives`, `markdown`, `ai-sdk`, `tanstack-ai`. 상세는 [packages.md](packages.md).
+`@solidai/core`, `primitives`, `markdown`, `ai-sdk`, `tanstack-ai`, `ag-ui`. 상세는 [packages.md](packages.md).
 
 만들지 **않는** 것과 이유:
 

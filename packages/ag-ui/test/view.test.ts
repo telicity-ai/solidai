@@ -243,9 +243,9 @@ test("one answer frees both the subagent and the tool call it points at", () => 
     suspended("i1"),
     interrupted({ id: "i1", toolCallId: "c1" }),
   )
-  expect(states(view)).toEqual({ c1: "waiting", s1: "waiting" })
+  expect(states(view)).toEqual({ c1: "waiting", "subagent:s1": "waiting" })
   expect(view.respond("i1", true)).toBeDefined()
-  expect(states(view)).toEqual({ c1: "queued", s1: "queued" })
+  expect(states(view)).toEqual({ c1: "queued", "subagent:s1": "queued" })
   expect(view.snapshot().run?.state).toBe("queued")
 })
 
@@ -275,7 +275,7 @@ test("one denial stops a subagent, after every interrupt is answered", () => {
     interrupted({ id: "i1" }, { id: "i2" }),
   )
   view.respond("i1", false)
-  expect(states(view)).toEqual({ s1: "waiting" })
+  expect(states(view)).toEqual({ "subagent:s1": "waiting" })
   expect(view.respond("i2", true)).toEqual(toResume("i2", true))
   expect(view.snapshot().steps[0]).toMatchObject({
     state: "stopped",
@@ -290,7 +290,7 @@ test("an answer given before the run reports the interrupt is kept", () => {
   view.apply(interrupted({ id: "i1" }))
   expect(view.snapshot()).toMatchObject({
     run: { state: "queued" },
-    steps: [{ id: "s1", state: "queued" }],
+    steps: [{ id: "subagent:s1", state: "queued" }],
     interrupts: [],
   })
 })
@@ -299,7 +299,10 @@ test("a subagent suspended without ids does not hold the run", () => {
   const view = viewOf(started("r"), suspended(), interrupted({ id: "i1" }))
   view.respond("i1", true)
   expect(view.snapshot().run?.state).toBe("queued")
-  expect(states(view)).toEqual({ s1: "queued", "interrupt:i1": "queued" })
+  expect(states(view)).toEqual({
+    "subagent:s1": "queued",
+    "interrupt:i1": "queued",
+  })
 })
 
 test("a new run replaces interrupts answered elsewhere", () => {
@@ -373,7 +376,7 @@ test("a subagent suspended after the run ended is stopped, not waiting", () => {
     { type: "RUN_ERROR", message: "boom" },
     suspended("i1"),
   )
-  expect(states(view)).toEqual({ s1: "stopped" })
+  expect(states(view)).toEqual({ "subagent:s1": "stopped" })
   expect(view.respond("i1", true)).toBeUndefined()
 })
 
@@ -419,4 +422,204 @@ test("event types that collide with Object.prototype are ignored", () => {
   for (const type of ["__proto__", "constructor", "toString"])
     view.apply({ type } as unknown as AgUiEvent)
   expect(view.snapshot().steps).toEqual([])
+})
+
+const T = { threadId: "t" }
+const end = (timestamp?: number): AgUiEvent => ({
+  type: "RUN_FINISHED",
+  runId: "r",
+  timestamp,
+  ...T,
+})
+const result = (toolCallId: string, timestamp?: number): AgUiEvent => ({
+  type: "TOOL_CALL_RESULT",
+  messageId: `result:${toolCallId}`,
+  toolCallId,
+  content: "ok",
+  timestamp,
+})
+
+test("a denied call stays stopped when its result arrives", () => {
+  const view = viewOf(
+    started("r"),
+    toolCall("c1"),
+    interrupted({ id: "i1", toolCallId: "c1" }),
+  )
+  view.respond("i1", false)
+  view.apply(started("r2"))
+  view.apply(result("c1"))
+  expect(view.snapshot().steps[0]).toMatchObject({
+    state: "stopped",
+    output: "ok",
+    request: { answer: "denied" },
+  })
+})
+
+test("subagent work is nested and its text is not in the messages", () => {
+  const view = viewOf(
+    started("r"),
+    { type: "SUBAGENT_STARTED", subagentRunId: "a", name: "A" },
+    {
+      type: "SUBAGENT_STARTED",
+      subagentRunId: "b",
+      parentSubagentRunId: "a",
+      name: "B",
+    },
+    { type: "TEXT_MESSAGE_START", messageId: "m1", subagentRunId: "a" },
+    { type: "TEXT_MESSAGE_CONTENT", messageId: "m1", delta: "inner" },
+    {
+      type: "TOOL_CALL_START",
+      toolCallId: "a",
+      toolCallName: "read",
+      subagentRunId: "b",
+    },
+  )
+  const snap = view.snapshot()
+  expect(snap.messages).toEqual([])
+  expect(snap.steps).toMatchObject([
+    {
+      id: "subagent:a",
+      steps: [{ id: "subagent:b", steps: [{ id: "a", kind: "tool" }] }],
+    },
+  ])
+})
+
+test("chunks without an id continue the open call of their agent", () => {
+  const view = viewOf(
+    started("r"),
+    {
+      type: "TOOL_CALL_CHUNK",
+      toolCallId: "c1",
+      toolCallName: "read",
+      delta: '{"path":',
+    },
+    {
+      type: "TOOL_CALL_CHUNK",
+      toolCallId: "c2",
+      toolCallName: "ls",
+      delta: "{",
+      subagentRunId: "s1",
+    },
+    { type: "TOOL_CALL_CHUNK", delta: '"a.ts"}' },
+    { type: "TOOL_CALL_CHUNK", delta: "}", subagentRunId: "s1" },
+    { type: "TOOL_CALL_CHUNK", toolCallId: "c1" },
+  )
+  expect(view.snapshot().steps).toMatchObject([
+    { id: "c1", title: "read", input: { path: "a.ts" } },
+    { id: "subagent:s1", steps: [{ id: "c2", input: {} }] },
+  ])
+})
+
+test.each<[string, AgUiEvent[], string]>([
+  ["finish", [end()], "done"],
+  ["error", [{ type: "RUN_ERROR", message: "boom" }], "stopped"],
+])("a run %s closes messages and reasoning", (_, last, state) => {
+  const view = viewOf(
+    started("r"),
+    { type: "REASONING_MESSAGE_CHUNK", messageId: "r1", delta: "plan" },
+    { type: "TEXT_MESSAGE_START", messageId: "m1" },
+    { type: "TEXT_MESSAGE_CHUNK", messageId: "m2", delta: "hi" },
+    ...last,
+  )
+  const snap = view.snapshot()
+  expect(snap.messages.map((m) => m.state)).toEqual([state, state])
+  expect(snap.steps[0]).toMatchObject({ title: "Thought" })
+})
+
+test("a chunked item closes when another starts", () => {
+  const view = viewOf(
+    started("r"),
+    { type: "TEXT_MESSAGE_CHUNK", messageId: "m1", delta: "hi" },
+    toolCall("c1"),
+  )
+  expect(view.snapshot().messages[0]?.state).toBe("done")
+})
+
+test("the title follows the input and state", () => {
+  const view = createView({
+    title: (_, input, state) => `${state} ${JSON.stringify(input)}`,
+  })
+  view.apply(toolCall("c1"))
+  view.apply({ type: "TOOL_CALL_ARGS", toolCallId: "c1", delta: "1" })
+  view.apply(result("c1"))
+  expect(view.snapshot().steps[0]?.title).toBe("done 1")
+})
+
+test("a call ends with its result, not with its arguments", () => {
+  const view = viewOf(
+    started("r"),
+    { ...toolCall("c1"), timestamp: 1000 } as AgUiEvent,
+    { type: "TOOL_CALL_END", toolCallId: "c1", timestamp: 1200 },
+  )
+  expect(view.snapshot().steps[0]?.endedAt).toBeUndefined()
+  view.apply(result("c1", 61000))
+  expect(view.snapshot().steps[0]?.endedAt).toBe(61000)
+})
+
+test("a reopened call does not double its arguments", () => {
+  const args: AgUiEvent = {
+    type: "TOOL_CALL_ARGS",
+    toolCallId: "c1",
+    delta: '{"cmd":"ls"}',
+  }
+  const view = viewOf(
+    started("r"),
+    toolCall("c1"),
+    args,
+    { type: "TOOL_CALL_END", toolCallId: "c1" },
+    interrupted({ id: "i1", toolCallId: "c1" }),
+  )
+  view.respond("i1", true)
+  for (const e of [started("r2"), toolCall("c1"), args]) view.apply(e)
+  expect(view.snapshot().steps[0]?.input).toEqual({ cmd: "ls" })
+})
+
+test("without pendingToolCallIds, calls with no result stay running", () => {
+  const view = viewOf(
+    started("r"),
+    toolCall("c1"),
+    { type: "TOOL_CALL_END", toolCallId: "c1" },
+    end(),
+  )
+  expect(states(view)).toEqual({ c1: "running" })
+})
+
+test("one reasoning span is one step", () => {
+  const message = (messageId: string): AgUiEvent[] => [
+    { type: "REASONING_MESSAGE_START", messageId },
+    { type: "REASONING_MESSAGE_CONTENT", messageId, delta: messageId },
+    { type: "REASONING_MESSAGE_END", messageId },
+  ]
+  const view = viewOf(
+    started("r"),
+    { type: "REASONING_START", messageId: "span" },
+    ...message("a"),
+    ...message("b"),
+  )
+  expect(view.snapshot().steps).toMatchObject([
+    { state: "running", title: "Thinking", output: "a\n\nb" },
+  ])
+  view.apply({ type: "REASONING_END", messageId: "span" })
+  expect(view.snapshot().steps).toMatchObject([
+    { state: "done", title: "Thought" },
+  ])
+})
+
+test("a messages snapshot replaces by id and appends the rest", () => {
+  const view = viewOf(
+    { type: "TEXT_MESSAGE_CHUNK", messageId: "m1", delta: "old" },
+    {
+      type: "MESSAGES_SNAPSHOT",
+      messages: [
+        { id: "u1", role: "user", content: [{ type: "text", text: "hi" }] },
+        { id: "m1", role: "assistant", content: "new" },
+        { id: "m2", role: "assistant", toolCalls: [] },
+        { id: "t1", role: "tool", content: "x", toolCallId: "c1" },
+      ],
+    },
+  )
+  expect(view.snapshot().messages.map((m) => [m.id, m.text])).toEqual([
+    ["m1", "new"],
+    ["u1", "hi"],
+  ])
 })

@@ -60,7 +60,7 @@ mockup/                   화면 기준
 ```
 
 - JSX가 없는 패키지(`core`, 어댑터)는 `types`와 `default`만 둔다.
-- 버전은 changesets로 관리하고 다섯 패키지의 번호를 맞춘다(fixed). 0.x 동안은 마이너에서 바뀔 수 있다고 README에 적는다.
+- 버전은 changesets로 관리하고 여섯 패키지의 번호를 맞춘다(fixed). 0.x 동안은 마이너에서 바뀔 수 있다고 README에 적는다.
 
 ### TypeScript
 

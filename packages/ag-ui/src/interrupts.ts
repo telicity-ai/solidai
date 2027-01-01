@@ -1,5 +1,5 @@
-import { isSettled, type Step, type StepRequest } from "@solidh/core"
-import { ensureStep, type ViewState } from "./state.js"
+import { isSettled, type Step, type StepRequest } from "@solidai/core"
+import { adopt, ensureStep, type ViewState } from "./state.js"
 import type { Interrupt } from "./types.js"
 
 const stepsWaitingOn = (state: ViewState, id: string): Step[] =>
@@ -46,7 +46,8 @@ export function openInterrupts(
   state: ViewState,
   interrupts: readonly Interrupt[],
 ): void {
-  for (const { id, message, reason, toolCallId } of interrupts) {
+  for (const interrupt of interrupts) {
+    const { id, message, reason, toolCallId, subagentRunId } = interrupt
     // A suspended subagent may already ask for this id. Reuse its step.
     const steps = new Set(stepsWaitingOn(state, id))
     if (toolCallId) steps.add(ensureStep(state, toolCallId, "tool", toolCallId))
@@ -59,7 +60,11 @@ export function openInterrupts(
           message ?? "Approval needed",
         ),
       )
-    for (const step of steps) waitFor(state, step, id, message ?? reason)
+    for (const step of steps) {
+      // A suspended subagent asking for itself is not its own child.
+      adopt(state, step, subagentRunId)
+      waitFor(state, step, id, message ?? reason)
+    }
   }
   // A subagent's request can be answered before the run reports it.
   state.interrupts = interrupts.filter(

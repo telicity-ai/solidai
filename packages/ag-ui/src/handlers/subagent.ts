@@ -1,26 +1,51 @@
-import { isSettled } from "@solidh/core"
+import { isSettled } from "@solidai/core"
 import type {
   SubagentErrorEvent,
   SubagentFinishedEvent,
   SubagentStartedEvent,
 } from "../events.js"
 import { forgetStep, waitFor } from "../interrupts.js"
-import { ensureStep, type ViewState } from "../state.js"
+import {
+  adopt,
+  closeChunk,
+  ensureSubagent,
+  finishReasoning,
+  type ViewState,
+} from "../state.js"
+
+/** Closes what the subagent's chunks and reasoning left open. */
+function closeLane(
+  state: ViewState,
+  runId: string,
+  to: "done" | "stopped",
+  timestamp?: number,
+): void {
+  closeChunk(state, runId, undefined, timestamp)
+  state.lanes.delete(runId)
+  const parent = ensureSubagent(state, runId)
+  for (const [step, owner] of state.parents)
+    if (owner === parent && step.kind === "reasoning") {
+      state.spans.delete(step)
+      finishReasoning(step, to, timestamp)
+    }
+}
 
 export function subagentStarted(
   state: ViewState,
   event: SubagentStartedEvent,
 ): void {
-  const title = event.name ?? "Subagent"
-  const step = ensureStep(state, event.subagentRunId, "subagent", title)
+  const step = ensureSubagent(state, event.subagentRunId)
+  step.title = event.name ?? "Subagent"
   step.startedAt = event.timestamp
+  adopt(state, step, event.parentSubagentRunId)
 }
 
 export function subagentFinished(
   state: ViewState,
   event: SubagentFinishedEvent,
 ): void {
-  const step = ensureStep(state, event.subagentRunId, "subagent", "Subagent")
+  closeLane(state, event.subagentRunId, "done", event.timestamp)
+  const step = ensureSubagent(state, event.subagentRunId)
   step.endedAt = event.timestamp
   if (event.outcome?.type === "suspended") {
     // Nobody can answer for a run that already ended.
@@ -42,7 +67,8 @@ export function subagentError(
   state: ViewState,
   event: SubagentErrorEvent,
 ): void {
-  const step = ensureStep(state, event.subagentRunId, "subagent", "Subagent")
+  closeLane(state, event.subagentRunId, "stopped", event.timestamp)
+  const step = ensureSubagent(state, event.subagentRunId)
   step.state = "failed"
   step.error = event.message
   step.endedAt = event.timestamp

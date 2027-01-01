@@ -1,21 +1,21 @@
 {
-  "name": "@solidh/ag-ui",
-  "description": "An AG-UI 1.0 adapter that folds agent events into solidh steps, messages and approvals.",
+  "name": "@solidai/ag-ui",
+  "description": "An AG-UI 1.0 adapter that folds agent events into solidai steps, messages and approvals.",
   "keywords": [
     "solid-js",
     "ag-ui",
     "chat",
     "tool-approval"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/docs/#ag-ui",
+  "homepage": "https://github.com/telicity-ai/solidai/tree/main/packages/ag-ui#readme",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/ag-ui"
   },
   "type": "module",
@@ -38,6 +38,6 @@
     "build": "node ../../scripts/build.mjs"
   },
   "dependencies": {
-    "@solidh/core": "workspace:*"
+    "@solidai/core": "workspace:*"
   }
 }

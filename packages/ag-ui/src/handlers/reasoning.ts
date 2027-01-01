@@ -1,4 +1,4 @@
-import type { Step } from "@solidh/core"
+import type { Step } from "@solidai/core"
 import type {
   ReasoningEndEvent,
   ReasoningMessageChunkEvent,
@@ -7,39 +7,107 @@ import type {
   ReasoningMessageStartEvent,
   ReasoningStartEvent,
 } from "../events.js"
-import { ensureStep, type ViewState } from "../state.js"
+import {
+  adopt,
+  closeChunk,
+  ensureStep,
+  finishReasoning,
+  lane,
+  type ViewState,
+} from "../state.js"
 
-const stepId = (messageId: string) => `reasoning:${messageId}`
+function ensureReasoning(
+  state: ViewState,
+  id: string,
+  owner?: string,
+  timestamp?: number,
+): Step {
+  const step = ensureStep(state, `reasoning:${id}`, "reasoning", "Thinking")
+  step.startedAt ??= timestamp
+  adopt(state, step, owner)
+  return step
+}
 
-const ensureReasoning = (state: ViewState, messageId: string): Step =>
-  ensureStep(state, stepId(messageId), "reasoning", "Thinking")
+/** One step per span. A message outside any span gets its own. */
+function openMessage(
+  state: ViewState,
+  messageId: string,
+  owner?: string,
+  timestamp?: number,
+): Step {
+  let step = state.reasoning.get(messageId)
+  if (step) return step
+  const span = lane(state, owner).span
+  step = ensureReasoning(state, span ?? messageId, owner, timestamp)
+  state.reasoning.set(messageId, step)
+  if (step.output) step.output = `${step.output}\n\n`
+  return step
+}
 
-/** The block and the message inside it share an id, so either may open the step. */
 export function reasoningStart(
   state: ViewState,
-  event: ReasoningStartEvent | ReasoningMessageStartEvent,
+  event: ReasoningStartEvent,
 ): void {
-  state.lastReasoningId = event.messageId
-  ensureReasoning(state, event.messageId).startedAt ??= event.timestamp
+  const { messageId: id, subagentRunId: owner, timestamp } = event
+  closeChunk(state, owner, undefined, timestamp)
+  lane(state, owner).span = id
+  state.spans.add(ensureReasoning(state, id, owner, timestamp))
+}
+
+export function reasoningMessageStart(
+  state: ViewState,
+  event: ReasoningMessageStartEvent,
+): void {
+  const { messageId: id, subagentRunId: owner, timestamp } = event
+  closeChunk(state, owner, id, timestamp)
+  openMessage(state, id, owner, timestamp)
+}
+
+function append(step: Step, delta: string | undefined): void {
+  if (!delta) return
+  step.output = `${typeof step.output === "string" ? step.output : ""}${delta}`
 }
 
 export function reasoningMessageContent(
   state: ViewState,
-  event: ReasoningMessageContentEvent | ReasoningMessageChunkEvent,
+  event: ReasoningMessageContentEvent,
 ): void {
-  const id = event.messageId ?? state.lastReasoningId
-  if (!id || !event.delta) return
-  const step = ensureReasoning(state, id)
-  step.output = `${typeof step.output === "string" ? step.output : ""}${event.delta}`
+  const { messageId: id, subagentRunId: owner } = event
+  append(openMessage(state, id, owner), event.delta)
 }
 
-export function reasoningEnd(
+export function reasoningMessageChunk(
   state: ViewState,
-  event: ReasoningEndEvent | ReasoningMessageEndEvent,
+  event: ReasoningMessageChunkEvent,
 ): void {
-  const step = state.steps.get(stepId(event.messageId))
-  if (step?.state !== "running") return
-  step.state = "done"
-  step.title = "Thought"
-  step.endedAt = event.timestamp
+  const { subagentRunId: owner, timestamp } = event
+  const open = lane(state, owner)
+  const id =
+    event.messageId ??
+    (open.chunk?.type === "reasoning" ? open.chunk.id : undefined)
+  if (!id) return
+  closeChunk(state, owner, id, timestamp)
+  open.chunk = { type: "reasoning", id }
+  append(openMessage(state, id, owner, timestamp), event.delta)
+}
+
+export function reasoningMessageEnd(
+  state: ViewState,
+  event: ReasoningMessageEndEvent,
+): void {
+  const step = state.reasoning.get(event.messageId)
+  // Inside a span, more messages may follow.
+  if (step && !state.spans.has(step))
+    finishReasoning(step, "done", event.timestamp)
+}
+
+export function reasoningEnd(state: ViewState, event: ReasoningEndEvent): void {
+  const { messageId: id, subagentRunId: owner, timestamp } = event
+  closeChunk(state, owner, undefined, timestamp)
+  const open = lane(state, owner)
+  if (open.span === id) open.span = undefined
+  const step = state.steps.get(`reasoning:${id}`)
+  if (!step) return
+  state.spans.delete(step)
+  finishReasoning(step, "done", timestamp)
 }

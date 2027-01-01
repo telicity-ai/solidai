@@ -2,11 +2,14 @@ import type { AgUiEvent, AgUiEventType, EventByType } from "../events.js"
 import type { ViewState } from "../state.js"
 import {
   reasoningEnd,
+  reasoningMessageChunk,
   reasoningMessageContent,
+  reasoningMessageEnd,
+  reasoningMessageStart,
   reasoningStart,
 } from "./reasoning.js"
 import { runError, runFinished, runStarted } from "./run.js"
-import { custom, stateSnapshot } from "./state.js"
+import { custom, messagesSnapshot, stateSnapshot } from "./state.js"
 import { subagentError, subagentFinished, subagentStarted } from "./subagent.js"
 import {
   textMessageChunk,
@@ -47,10 +50,10 @@ const Exec: Handlers = {
   TOOL_CALL_RESULT: toolCallResult,
 
   REASONING_START: reasoningStart,
-  REASONING_MESSAGE_START: reasoningStart,
+  REASONING_MESSAGE_START: reasoningMessageStart,
   REASONING_MESSAGE_CONTENT: reasoningMessageContent,
-  REASONING_MESSAGE_CHUNK: reasoningMessageContent,
-  REASONING_MESSAGE_END: reasoningEnd,
+  REASONING_MESSAGE_CHUNK: reasoningMessageChunk,
+  REASONING_MESSAGE_END: reasoningMessageEnd,
   REASONING_END: reasoningEnd,
   // Opaque to clients.
   REASONING_ENCRYPTED_VALUE: noop,
@@ -62,8 +65,7 @@ const Exec: Handlers = {
   STATE_SNAPSHOT: stateSnapshot,
   // Needs a JSON Patch implementation. State only moves on snapshots.
   STATE_DELTA: noop,
-  // Messages are folded from the stream itself.
-  MESSAGES_SNAPSHOT: noop,
+  MESSAGES_SNAPSHOT: messagesSnapshot,
   // App-defined content with no matching step kind.
   ACTIVITY_SNAPSHOT: noop,
   ACTIVITY_DELTA: noop,

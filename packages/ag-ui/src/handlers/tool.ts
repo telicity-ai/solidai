@@ -1,3 +1,4 @@
+import { isSettled, type Step } from "@solidai/core"
 import type {
   ToolCallArgsEvent,
   ToolCallChunkEvent,
@@ -6,28 +7,63 @@ import type {
   ToolCallStartEvent,
 } from "../events.js"
 import { forgetStep } from "../interrupts.js"
-import { ensureStep, type ViewState } from "../state.js"
+import {
+  adopt,
+  closeChunk,
+  ensureStep,
+  lane,
+  type ToolCall,
+  type ViewState,
+} from "../state.js"
 
+function ensureCall(state: ViewState, id: string, owner?: string) {
+  const step = ensureStep(state, id, "tool", id)
+  adopt(state, step, owner)
+  let call = state.calls.get(id)
+  if (!call) {
+    call = { name: id, args: "", runId: state.run?.id }
+    state.calls.set(id, call)
+  }
+  return { step, call }
+}
+
+function nameCall(
+  state: ViewState,
+  step: Step,
+  call: ToolCall,
+  name: string,
+): void {
+  call.name = name
+  step.kind = state.options.kind?.(name) ?? "tool"
+}
+
+/** Starts the call over: a reopened call sends its arguments again. */
 function openCall(
   state: ViewState,
   id: string,
   name: string,
+  owner?: string,
   timestamp?: number,
 ): void {
-  const { kind, title } = state.options
-  const step = ensureStep(state, id, kind?.(name) ?? "tool", name)
-  step.title = title?.(name, step.input, step.state) ?? name
+  const { step, call } = ensureCall(state, id, owner)
+  nameCall(state, step, call, name)
+  call.args = ""
+  call.runId = state.run?.id
+  call.ended = false
+  call.result = false
+  step.input = step.output = step.error = step.endedAt = undefined
   step.startedAt ??= timestamp
+  // A refused call stays refused.
+  if (isSettled(step.state) && step.request?.answer !== "denied")
+    step.state = "running"
 }
 
-function appendArgs(state: ViewState, id: string, delta: string): void {
-  const raw = (state.args.get(id) ?? "") + delta
-  state.args.set(id, raw)
-  const step = ensureStep(state, id, "tool", id)
+function appendArgs(step: Step, call: ToolCall, delta: string): void {
+  call.args += delta
   try {
-    step.input = JSON.parse(raw)
+    step.input = JSON.parse(call.args)
   } catch {
-    step.input = raw
+    step.input = call.args
   }
 }
 
@@ -35,34 +71,56 @@ export function toolCallStart(
   state: ViewState,
   event: ToolCallStartEvent,
 ): void {
-  openCall(state, event.toolCallId, event.toolCallName, event.timestamp)
+  const { toolCallId: id, subagentRunId: owner, timestamp } = event
+  closeChunk(state, owner, undefined, timestamp)
+  openCall(state, id, event.toolCallName, owner, timestamp)
 }
 
 export function toolCallArgs(state: ViewState, event: ToolCallArgsEvent): void {
-  appendArgs(state, event.toolCallId, event.delta)
+  const { step, call } = ensureCall(
+    state,
+    event.toolCallId,
+    event.subagentRunId,
+  )
+  appendArgs(step, call, event.delta)
 }
 
 export function toolCallEnd(state: ViewState, event: ToolCallEndEvent): void {
-  const step = state.steps.get(event.toolCallId)
-  if (step) step.endedAt = event.timestamp
+  // Only the arguments are complete. The call ends with its result.
+  const call = state.calls.get(event.toolCallId)
+  if (call) call.ended = true
 }
 
 export function toolCallChunk(
   state: ViewState,
   event: ToolCallChunkEvent,
 ): void {
-  const { toolCallId: id, toolCallName, delta, timestamp } = event
+  const { subagentRunId: owner, toolCallName: name, delta, timestamp } = event
+  const open = lane(state, owner)
+  const id =
+    event.toolCallId ??
+    (open.chunk?.type === "tool" ? open.chunk.id : undefined)
   if (!id) return
-  openCall(state, id, toolCallName ?? id, timestamp)
-  if (delta) appendArgs(state, id, delta)
+  closeChunk(state, owner, id, timestamp)
+  open.chunk = { type: "tool", id }
+  const known = state.calls.get(id)
+  if (!known || (known.ended && name))
+    openCall(state, id, name ?? id, owner, timestamp)
+  const { step, call } = ensureCall(state, id, owner)
+  if (name) nameCall(state, step, call, name)
+  if (delta) appendArgs(step, call, delta)
 }
 
 export function toolCallResult(
   state: ViewState,
   event: ToolCallResultEvent,
 ): void {
-  const step = ensureStep(state, event.toolCallId, "tool", event.toolCallId)
+  const { subagentRunId: owner, timestamp } = event
+  closeChunk(state, owner, undefined, timestamp)
+  const { step, call } = ensureCall(state, event.toolCallId, owner)
+  call.ended = call.result = true
   step.output = event.content
-  step.state = "done"
+  step.endedAt = timestamp
+  step.state = step.request?.answer === "denied" ? "stopped" : "done"
   forgetStep(state, step)
 }

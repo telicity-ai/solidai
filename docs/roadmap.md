@@ -184,7 +184,7 @@ WP12는 12a와 12b를 동시에 하고, 둘을 합친 뒤 12c를 한다.
 ### 저장소와 npm 소개
 
 - `README.md`: 첫 화면에서 무엇인지, 어떻게 설치하는지, 무엇이 들어 있는지 답한다. 개발 안내까지 모두 영어로 쓴다. npm에 아직 없다는 안내는 WP14에서 지운다.
-- 패키지 다섯 개의 `package.json`에 서로 다른 `description`, `keywords`, `homepage`(그 패키지에 맞는 문서 주소), `bugs`를 넣는다. 사람 이름과 메일 주소는 넣지 않는다.
+- 각 패키지의 `package.json`에 서로 다른 `description`, `keywords`, `homepage`(그 패키지에 맞는 문서 주소), `bugs`를 넣는다. 사람 이름과 메일 주소는 넣지 않는다.
 - 패키지 README는 npm에서 그것만 읽는 사람을 위한 글이다. 첫 문장에서 무엇인지 말하고 `npm install` 명령을 둔다. 상대 링크는 npm에서 깨지니 절대 주소로 바꾼다. 측정 조건과 고지는 지우지 않는다.
 
 **완료:** `node apps/www/seo.test.mjs`가 빌드된 사이트에서 위 규칙을 모두 확인한다(모든 페이지의 제목과 설명이 다르고 길이가 맞음, canonical과 sitemap이 같음, JSON-LD가 파싱됨, `h1`이 하나, 공유 이미지가 1200×630, `llms.txt`와 화면의 내부 링크가 모두 열림, charset 위치). `pnpm test:site`에 넣어 CI와 Pages가 함께 돌린다. 화면은 Docs의 Questions 말고는 달라지지 않는다.

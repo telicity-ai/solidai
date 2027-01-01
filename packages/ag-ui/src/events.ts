@@ -50,23 +50,27 @@ export interface StepFinishedEvent {
 }
 
 export interface TextMessageStartEvent {
+  readonly subagentRunId?: string
   readonly type: "TEXT_MESSAGE_START"
   readonly messageId: string
   readonly role?: string
 }
 
 export interface TextMessageContentEvent {
+  readonly subagentRunId?: string
   readonly type: "TEXT_MESSAGE_CONTENT"
   readonly messageId: string
   readonly delta: string
 }
 
 export interface TextMessageEndEvent {
+  readonly subagentRunId?: string
   readonly type: "TEXT_MESSAGE_END"
   readonly messageId: string
 }
 
 export interface TextMessageChunkEvent {
+  readonly subagentRunId?: string
   readonly type: "TEXT_MESSAGE_CHUNK"
   readonly messageId?: string
   readonly role?: string
@@ -74,6 +78,7 @@ export interface TextMessageChunkEvent {
 }
 
 export interface ToolCallStartEvent {
+  readonly subagentRunId?: string
   readonly type: "TOOL_CALL_START"
   readonly toolCallId: string
   readonly toolCallName: string
@@ -82,18 +87,21 @@ export interface ToolCallStartEvent {
 }
 
 export interface ToolCallArgsEvent {
+  readonly subagentRunId?: string
   readonly type: "TOOL_CALL_ARGS"
   readonly toolCallId: string
   readonly delta: string
 }
 
 export interface ToolCallEndEvent {
+  readonly subagentRunId?: string
   readonly type: "TOOL_CALL_END"
   readonly toolCallId: string
   readonly timestamp?: number
 }
 
 export interface ToolCallChunkEvent {
+  readonly subagentRunId?: string
   readonly type: "TOOL_CALL_CHUNK"
   readonly toolCallId?: string
   readonly toolCallName?: string
@@ -102,10 +110,13 @@ export interface ToolCallChunkEvent {
 }
 
 export interface ToolCallResultEvent {
+  readonly subagentRunId?: string
   readonly type: "TOOL_CALL_RESULT"
   readonly messageId: string
   readonly toolCallId: string
-  readonly content: string
+  /** Text, or the content parts of a multimodal result. */
+  readonly content: string | readonly unknown[]
+  readonly timestamp?: number
 }
 
 export interface StateSnapshotEvent {
@@ -138,12 +149,14 @@ export interface ActivityDeltaEvent {
 }
 
 export interface ReasoningStartEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_START"
   readonly messageId: string
   readonly timestamp?: number
 }
 
 export interface ReasoningMessageStartEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_MESSAGE_START"
   readonly messageId: string
   readonly role?: string
@@ -151,18 +164,21 @@ export interface ReasoningMessageStartEvent {
 }
 
 export interface ReasoningMessageContentEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_MESSAGE_CONTENT"
   readonly messageId: string
   readonly delta: string
 }
 
 export interface ReasoningMessageEndEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_MESSAGE_END"
   readonly messageId: string
   readonly timestamp?: number
 }
 
 export interface ReasoningMessageChunkEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_MESSAGE_CHUNK"
   readonly messageId?: string
   readonly delta?: string
@@ -170,6 +186,7 @@ export interface ReasoningMessageChunkEvent {
 }
 
 export interface ReasoningEndEvent {
+  readonly subagentRunId?: string
   readonly type: "REASONING_END"
   readonly messageId: string
   readonly timestamp?: number
@@ -187,6 +204,7 @@ export interface SubagentStartedEvent {
   readonly subagentRunId: string
   readonly name?: string
   readonly parentToolCallId?: string
+  readonly parentSubagentRunId?: string
   readonly timestamp?: number
 }
 

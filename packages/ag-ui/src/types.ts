@@ -1,10 +1,15 @@
-import type { Run, Step, StepKind, StepState } from "@solidh/core"
+import type { Run, Step, StepKind, StepState } from "@solidai/core"
 
 export interface Interrupt {
   id: string
   reason?: string
   message?: string
   toolCallId?: string
+  subagentRunId?: string
+  /** JSON Schema of the expected answer. Present when yes or no is not enough. */
+  responseSchema?: Record<string, unknown>
+  /** ISO 8601. The interrupt cannot be answered after this. */
+  expiresAt?: string
 }
 
 export interface AgUiUsage {
