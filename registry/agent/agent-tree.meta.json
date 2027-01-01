@@ -2,13 +2,13 @@
   "name": "agent-tree",
   "type": "registry:component",
   "description": "Explore a tree of agents and their child runs. Collapsed branches still show the most urgent state inside.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/tree",
-    "@solidh/state-icon",
-    "@solidh/icon",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/tree",
+    "@solidai/state-icon",
+    "@solidai/icon",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

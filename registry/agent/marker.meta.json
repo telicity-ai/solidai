@@ -3,7 +3,7 @@
   "type": "registry:component",
   "description": "Place a short note between chat turns with divider lines that screen readers skip.",
   "dependencies": ["clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/marker.tsx",

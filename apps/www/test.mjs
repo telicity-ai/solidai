@@ -180,7 +180,7 @@ try {
   await page.getByRole("button", { name: "Narrow preview" }).click()
   await page.getByRole("button", { name: "Toggle preview theme" }).click()
   assert.equal(await page.locator(".stage.light").count(), 1)
-  assert.equal(await page.title(), "Code Block component for Solid 2 · solidh")
+  assert.equal(await page.title(), "Code Block component for Solid 2 · solidai")
   await page.getByRole("button", { name: "Toggle theme", exact: true }).click()
   await page.reload()
   assert.equal(await page.locator("html.dark").count(), 0)

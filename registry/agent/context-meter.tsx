@@ -1,4 +1,4 @@
-import type { ContextUsage } from "@solidh/core"
+import type { ContextUsage } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { createMemo, For, omit, Show } from "solid-js"

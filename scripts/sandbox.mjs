@@ -76,7 +76,7 @@ async function upload(base, id) {
   const dir = resolve("packages", id)
   await run("pnpm", ["pack", "--pack-destination", temp], dir)
   const pkg = json(`${dir}/package.json`)
-  const file = `solidh-${id}-${pkg.version}.tgz`
+  const file = `solidai-${id}-${pkg.version}.tgz`
   const tar = readFileSync(join(temp, file))
   const manifest = JSON.parse(
     execFileSync("tar", ["-xOf", join(temp, file), "package/package.json"], {
@@ -113,7 +113,7 @@ async function main(task) {
       storage: join(temp, "storage"),
       self_path: join(temp, "config.yaml"),
       uplinks: {},
-      packages: { "@solidh/*": { access: "$all", publish: "$all" } },
+      packages: { "@solidai/*": { access: "$all", publish: "$all" } },
       log: { type: "stdout", level: "error" },
     }),
   )
@@ -140,7 +140,7 @@ async function main(task) {
 async function install(item, base, url, setup) {
   const app = join(temp, item)
   mkdirSync(app)
-  writeFileSync(join(app, ".npmrc"), `@solidh:registry=${base}/\n`)
+  writeFileSync(join(app, ".npmrc"), `@solidai:registry=${base}/\n`)
   const write = (path, value) =>
     writeFileSync(
       join(app, path),
@@ -170,7 +170,7 @@ async function install(item, base, url, setup) {
   await run("npm", ["install"], app)
   const args = [
     "add",
-    ...(setup?.items ?? [item]).map((name) => `@solidh/${name}`),
+    ...(setup?.items ?? [item]).map((name) => `@solidai/${name}`),
     "-y",
   ]
   if (!setup && process.env.TEST_SITE)
@@ -190,12 +190,12 @@ async function install(item, base, url, setup) {
     if (/node_modules\/(react|react-dom|@types\/react)(\/|$)/.test(name))
       throw Error(name)
     if (
-      name.includes("node_modules/@solidh/") &&
+      name.includes("node_modules/@solidai/") &&
       !pkg.resolved.startsWith(`${base}/`)
     )
       throw Error(`Non-local package ${name}`)
   }
-  if (item === "probe" && !lock["node_modules/@solidh/core"])
+  if (item === "probe" && !lock["node_modules/@solidai/core"])
     throw Error("Missing core")
   for (const path of readdirSync(join(app, "src"), {
     recursive: true,
@@ -221,7 +221,7 @@ async function install(item, base, url, setup) {
     item === "tokens" ||
     data.items
       .find((i) => i.name === item)
-      ?.registryDependencies?.includes("@solidh/tokens")
+      ?.registryDependencies?.includes("@solidai/tokens")
   ) {
     const css = readdirSync(cssDir)
       .filter((path) => path.endsWith(".css"))

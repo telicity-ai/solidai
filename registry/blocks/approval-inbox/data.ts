@@ -1,4 +1,4 @@
-import type { FileChange, Step } from "@solidh/core"
+import type { FileChange, Step } from "@solidai/core"
 import type { RequestCardData } from "~/registry/blocks/block-frame"
 
 export interface InboxRequest extends RequestCardData {

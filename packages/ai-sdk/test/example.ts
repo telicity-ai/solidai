@@ -1,4 +1,4 @@
-import { createChat } from "@solidh/ai-sdk"
+import { createChat } from "@solidai/ai-sdk"
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 
 export function useConversation() {

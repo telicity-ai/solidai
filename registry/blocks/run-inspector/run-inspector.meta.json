@@ -2,16 +2,16 @@
   "name": "run-inspector",
   "type": "registry:block",
   "description": "Select a span in a run’s waterfall to examine timing, cost, context usage and errors in a detail panel.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [
-    "@solidh/waterfall",
-    "@solidh/usage",
-    "@solidh/context-meter",
-    "@solidh/split-frame",
-    "@solidh/now",
-    "@solidh/timeline",
-    "@solidh/button",
-    "@solidh/tokens"
+    "@solidai/waterfall",
+    "@solidai/usage",
+    "@solidai/context-meter",
+    "@solidai/split-frame",
+    "@solidai/now",
+    "@solidai/timeline",
+    "@solidai/button",
+    "@solidai/tokens"
   ],
   "files": [
     {

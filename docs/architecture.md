@@ -24,19 +24,19 @@ mockup/                   화면 기준
 ```
 
 - 패키지 관리자는 pnpm, 작업 공간은 `packages/*`와 `apps/*`.
-- 루트 `package.json`의 `devDependencies`에 레지스트리 코드가 쓰는 것을 모두 둔다. `registry/`는 작업 공간 패키지가 아니라 루트에서 찾기 때문이다: `solid-js`, `@solidjs/web`, `@kobalte/core`, `lucide`, `clsx`, `tailwind-merge`, `class-variance-authority`, `shiki`, 그리고 `@solidh/*`는 `workspace:*`로.
+- 루트 `package.json`의 `devDependencies`에 레지스트리 코드가 쓰는 것을 모두 둔다. `registry/`는 작업 공간 패키지가 아니라 루트에서 찾기 때문이다: `solid-js`, `@solidjs/web`, `@kobalte/core`, `lucide`, `clsx`, `tailwind-merge`, `class-variance-authority`, `shiki`, 그리고 `@solidai/*`는 `workspace:*`로.
 - `registry/`는 배포 패키지가 아니라 **소스 원본**이다. 문서 사이트가 이 파일을 그대로 불러와 예제를 그린다. 문서용 사본을 따로 만들지 않는다.
 - 의존 방향은 한쪽이다. `registry/blocks` → `registry/agent` → `registry/ui` → `registry/lib` → `packages/*`. 패키지는 레지스트리를 모르고, `core`는 아무것도 모른다.
 - 어댑터(`ai-sdk`, `tanstack-ai`)를 import하는 컴포넌트가 있으면 잘못된 것이다.
 
 ### 이름이 겹치지 않게
 
-`@solidh/...`은 두 군데에서 쓴다. 헷갈리면 빌드가 엉뚱한 것을 설치한다.
+`@solidai/...`은 두 군데에서 쓴다. 헷갈리면 빌드가 엉뚱한 것을 설치한다.
 
 | 쓰는 곳 | 뜻 | 예 |
 |---|---|---|
-| `npx shadcn add`, `registryDependencies` | 레지스트리 항목 | `@solidh/trace` |
-| `import`, `dependencies` | npm 패키지 | `@solidh/core` |
+| `npx shadcn add`, `registryDependencies` | 레지스트리 항목 | `@solidai/trace` |
+| `import`, `dependencies` | npm 패키지 | `@solidai/core` |
 
 규칙: **레지스트리 항목 이름으로 `core`, `primitives`, `markdown`, `ai-sdk`, `tanstack-ai`를 쓰지 않는다.**
 
@@ -93,12 +93,12 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 ```json
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "solidh",
+  "name": "solidai",
   "homepage": "https://example.com",
   "items": [
     {
       "name": "cn",
-      "description": "Combine conditional class names and resolve conflicting Tailwind utilities, including the custom radii used by solidh.",
+      "description": "Combine conditional class names and resolve conflicting Tailwind utilities, including the custom radii used by solidai.",
       "type": "registry:lib",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [{ "path": "registry/lib/cn.ts", "type": "registry:lib" }]
@@ -119,8 +119,8 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
       "type": "registry:component",
       "title": "Trace",
       "description": "Follow an agent run step by step and expand individual rows to inspect details or nested activity.",
-      "dependencies": ["clsx", "@solidh/core", "@kobalte/core"],
-      "registryDependencies": ["@solidh/tokens", "@solidh/cn", "@solidh/icon", "@solidh/collapsible"],
+      "dependencies": ["clsx", "@solidai/core", "@kobalte/core"],
+      "registryDependencies": ["@solidai/tokens", "@solidai/cn", "@solidai/icon", "@solidai/collapsible"],
       "files": [
         { "path": "registry/agent/trace.tsx", "type": "registry:component", "target": "@components/agent/trace.tsx" }
       ]
@@ -134,11 +134,11 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 ### 지킬 것
 
 1. **서로를 부를 때는 `~/registry/ui/button`처럼 쓴다.** 설치할 때 CLI가 `~/components/ui/button`으로 바꾼다.
-2. **import한 레지스트리 파일은 빠짐없이 `registryDependencies`에 적는다.** 같은 설치에 포함된 파일만 경로가 바뀐다. `@solidh/cn`을 빠뜨리면 사용자 코드에 `~/registry/lib/cn`이 그대로 남아 깨진다. 이 검사는 스크립트로 만들어 CI에서 돌린다(WP0).
+2. **import한 레지스트리 파일은 빠짐없이 `registryDependencies`에 적는다.** 같은 설치에 포함된 파일만 경로가 바뀐다. `@solidai/cn`을 빠뜨리면 사용자 코드에 `~/registry/lib/cn`이 그대로 남아 깨진다. 이 검사는 스크립트로 만들어 CI에서 돌린다(WP0).
 3. npm 패키지는 `dependencies`에 적는다. `solid-js`와 `@solidjs/web`은 적지 않는다. 사용자 프로젝트에 이미 있고, 적으면 설치할 때 버전이 바뀔 수 있다.
 4. 에이전트 컴포넌트는 `target: "@components/agent/<이름>.tsx"`, 기본 부품은 `type: "registry:ui"`로 두고 target을 쓰지 않는다.
 5. 한 컴포넌트는 한 파일이다. 파일 이름, 항목 이름, 문서 주소가 같은 kebab-case를 쓴다.
-6. 색이나 움직임 토큰을 쓰면 `@solidh/tokens`를 의존성에 넣는다.
+6. 색이나 움직임 토큰을 쓰면 `@solidai/tokens`를 의존성에 넣는다.
 7. `description`은 검색 결과와 shadcn CLI, MCP에 쓰인다. 항목의 기능과 쓰임을 70~160자의 고유한 영어 문장으로 적는다. 화면의 짧은 설명은 `.doc.md` 첫 줄에 둔다. 검색 창은 두 설명을 모두 찾는다.
 
 **`cn`을 `lib/utils.ts`에 두지 않는다.** shadcn을 쓰던 프로젝트에는 그 파일이 이미 있다. 덮어쓰면 사용자 코드를 잃고, 그대로 두면 우리 토큰을 모르는 `cn`이 쓰인다. 그래서 파일을 따로 둔다. `button`처럼 이름이 같은 기본 부품은 사용자 파일과 겹칠 수 있다. CLI가 덮어쓰기 전에 어떻게 묻는지 설치 시험에서 확인하고 설치 안내에 적는다.
@@ -148,7 +148,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 사용자 쪽 설정은 이것뿐이다.
 
 ```json
-{ "registries": { "@solidh": "https://example.com/r/{name}.json" } }
+{ "registries": { "@solidai": "https://example.com/r/{name}.json" } }
 ```
 
 ## 토큰
@@ -157,7 +157,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 
 루트 Vite 설정의 `registryStyles()`가 CSS의 `@registry-styles;` 자리에 두 메타 파일의 변수를 넣는다. 데모와 문서 사이트는 이 플러그인을 Tailwind 앞에 둔다. 데모에서는 루트에 `.neutral`을 붙이면 기본 색은 shadcn neutral로 돌아간다.
 
-### `@solidh/theme`: 기본 색을 바꾼다 (선택 설치)
+### `@solidai/theme`: 기본 색을 바꾼다 (선택 설치)
 
 | shadcn 변수 | DESIGN 토큰 | 밝은 화면 | 어두운 화면 |
 |---|---|---|---|
@@ -172,7 +172,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 | `badge-ink` | ink-muted | `var(--muted-foreground)` | `var(--muted-foreground)` |
 | `destructive` | failure | `#c01c28` | `#ff8088` |
 
-### `@solidh/tokens`: 없는 것만 더한다 (자동 설치)
+### `@solidai/tokens`: 없는 것만 더한다 (자동 설치)
 
 | 변수 | DESIGN 토큰 | 밝은 화면 | 어두운 화면 | 쓰는 곳 |
 |---|---|---|---|---|
@@ -215,7 +215,7 @@ shadcn CLI 4.24.1과 Solid 2 프로젝트로 아래 내용을 시험했다. 설�
 import { omit } from "solid-js"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
-import type { StepState } from "@solidh/core"
+import type { StepState } from "@solidai/core"
 import { cn } from "~/registry/lib/cn"
 
 export function TraceLine(props: ComponentProps<"div"> & { state?: StepState }) {
@@ -264,7 +264,7 @@ export function TraceLine(props: ComponentProps<"div"> & { state?: StepState }) 
 | 어댑터 | vitest와 가짜 전송 | 모델에 실제로 전달된 메시지, 승인과 거절, 중지, 정리 |
 | 컴포넌트 | vitest와 jsdom | 상태별 렌더, 이벤트, 키보드, `aria-*` |
 | 스크롤, 크기, 포커스 | vitest 브라우저 모드(Chromium) | jsdom에는 레이아웃이 없다. `message-scroller`는 여기서만 믿을 수 있다 |
-| 레지스트리 | 빈 Solid 2 프로젝트에 설치. `@solidh/*` npm 패키지는 아직 배포되지 않았으니 로컬 npm 레지스트리(Verdaccio)에 올려 쓴다 | 설치, `tsc`, 빌드 통과. `~/registry` 문자열이 남지 않음 |
+| 레지스트리 | 빈 Solid 2 프로젝트에 설치. `@solidai/*` npm 패키지는 아직 배포되지 않았으니 로컬 npm 레지스트리(Verdaccio)에 올려 쓴다 | 설치, `tsc`, 빌드 통과. `~/registry` 문자열이 남지 않음 |
 | 서버 렌더링 | `ssr: true` 빌드 | 오류 없이 그려지고 hydration 경고가 없음 |
 
 시험 안에서는 값을 쓴 뒤 `flush()`를 부르고, owner가 필요한 코드는 `createRoot`로 감싼다. 시험을 통과했어도 화면은 목업 옆에 두고 눈으로 본다. 너비 1440, 768, 390, 320과 밝은 화면, 어두운 화면을 확인한다.

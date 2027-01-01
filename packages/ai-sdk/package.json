@@ -1,5 +1,5 @@
 {
-  "name": "@solidh/ai-sdk",
+  "name": "@solidai/ai-sdk",
   "description": "A Solid 2 adapter for AI SDK chat with streaming messages, tool approvals and a send queue.",
   "keywords": [
     "solid-js",
@@ -7,15 +7,15 @@
     "chat",
     "tool-approval"
   ],
-  "homepage": "https://telicity-ai.github.io/solidh/docs/#ai-sdk",
+  "homepage": "https://telicity-ai.github.io/solidai/docs/#ai-sdk",
   "bugs": {
-    "url": "https://github.com/telicity-ai/solidh/issues"
+    "url": "https://github.com/telicity-ai/solidai/issues"
   },
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/telicity-ai/solidh.git",
+    "url": "git+https://github.com/telicity-ai/solidai.git",
     "directory": "packages/ai-sdk"
   },
   "type": "module",
@@ -42,6 +42,6 @@
     "ai": "^7.1.21"
   },
   "dependencies": {
-    "@solidh/core": "workspace:*"
+    "@solidai/core": "workspace:*"
   }
 }

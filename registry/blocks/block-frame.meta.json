@@ -2,12 +2,12 @@
   "name": "block-frame",
   "type": "registry:component",
   "description": "Build a responsive workspace around a selectable list of runs and reuse its request card for command approvals.",
-  "dependencies": ["@solidh/core", "clsx"],
+  "dependencies": ["@solidai/core", "clsx"],
   "registryDependencies": [
-    "@solidh/agent-inbox",
-    "@solidh/approval",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/agent-inbox",
+    "@solidai/approval",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

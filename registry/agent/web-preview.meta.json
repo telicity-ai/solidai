@@ -2,12 +2,12 @@
   "name": "web-preview",
   "type": "registry:component",
   "description": "View a page in a sandboxed frame with an address bar, reload control and optional navigation and close actions.",
-  "dependencies": ["clsx", "lucide", "@solidh/markdown"],
+  "dependencies": ["clsx", "lucide", "@solidai/markdown"],
   "registryDependencies": [
-    "@solidh/tokens",
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/icon"
+    "@solidai/tokens",
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/icon"
   ],
   "files": [
     {

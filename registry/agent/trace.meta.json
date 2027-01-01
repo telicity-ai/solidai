@@ -2,13 +2,13 @@
   "name": "trace",
   "type": "registry:component",
   "description": "Follow an agent run step by step and expand individual rows to inspect details or nested activity.",
-  "dependencies": ["@solidh/core", "lucide", "clsx"],
+  "dependencies": ["@solidai/core", "lucide", "clsx"],
   "registryDependencies": [
-    "@solidh/state-icon",
-    "@solidh/icon",
-    "@solidh/cn",
-    "@solidh/tokens",
-    "@solidh/now"
+    "@solidai/state-icon",
+    "@solidai/icon",
+    "@solidai/cn",
+    "@solidai/tokens",
+    "@solidai/now"
   ],
   "files": [
     {

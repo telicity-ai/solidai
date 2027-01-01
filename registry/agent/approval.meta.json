@@ -2,13 +2,13 @@
   "name": "approval",
   "type": "registry:component",
   "description": "Review the exact command an agent wants to run, approve or deny it and see the outcome in the same card.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/button",
-    "@solidh/state-icon",
-    "@solidh/icon",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/button",
+    "@solidai/state-icon",
+    "@solidai/icon",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

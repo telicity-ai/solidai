@@ -2,12 +2,12 @@
   "name": "file-tree",
   "type": "registry:component",
   "description": "Browse changed files by folder, compare line counts and see both paths when an agent renames a file.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/tree",
-    "@solidh/icon",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/tree",
+    "@solidai/icon",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

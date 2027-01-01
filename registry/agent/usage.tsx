@@ -1,4 +1,4 @@
-import { formatCost, formatTokens, type TokenUsage } from "@solidh/core"
+import { formatCost, formatTokens, type TokenUsage } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { createMemo, omit, Show } from "solid-js"

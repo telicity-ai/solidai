@@ -19,7 +19,7 @@ export function guide(sdk, pkg, ts) {
     "@hono/node-server@2.2.0",
     "hono@5.0.6",
     "@types/node@24",
-    "@solidh/" + sdk,
+    "@solidai/" + sdk,
     ...(sdk === "ai-sdk"
       ? ["ai@7.1.21", "@ai-sdk/openai@4.0.145", "zod@4"]
       : [

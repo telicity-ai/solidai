@@ -1,4 +1,4 @@
-import { formatDuration, type TestCase, type TestReport } from "@solidh/core"
+import { formatDuration, type TestCase, type TestReport } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"

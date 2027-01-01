@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Render Lucide node data as an inline SVG in Solid 2 and size the decorative icon with CSS classes.",
   "dependencies": ["lucide", "clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/icon.tsx",

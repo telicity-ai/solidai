@@ -1,4 +1,4 @@
-import { type Run, type StepState, summarize } from "@solidh/core"
+import { type Run, type StepState, summarize } from "@solidai/core"
 import type { ClassValue } from "clsx"
 import { ChevronRight } from "lucide"
 import { createMemo, For, omit, Show } from "solid-js"

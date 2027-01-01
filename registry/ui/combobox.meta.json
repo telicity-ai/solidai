@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Filter a list of choices as the user types and let them pick a matching item from the popup.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [{ "path": "registry/ui/combobox.tsx", "type": "registry:ui" }]
 }

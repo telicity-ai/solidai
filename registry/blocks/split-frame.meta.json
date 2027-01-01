@@ -2,8 +2,8 @@
   "name": "split-frame",
   "type": "registry:component",
   "description": "Arrange two panels side by side or stack them in narrow spaces and total known costs while flagging missing prices.",
-  "dependencies": ["@solidh/core", "clsx"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "dependencies": ["@solidai/core", "clsx"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/blocks/split-frame.tsx",

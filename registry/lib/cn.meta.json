@@ -1,7 +1,7 @@
 {
   "name": "cn",
   "type": "registry:lib",
-  "description": "Combine conditional class names and resolve conflicting Tailwind utilities, including the custom radii used by solidh.",
+  "description": "Combine conditional class names and resolve conflicting Tailwind utilities, including the custom radii used by solidai.",
   "dependencies": ["clsx", "tailwind-merge"],
   "registryDependencies": [],
   "files": [

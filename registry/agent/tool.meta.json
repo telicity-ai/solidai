@@ -2,12 +2,12 @@
   "name": "tool",
   "type": "registry:component",
   "description": "Inspect an agent’s tool call, expand long input or output and read the error when a call fails.",
-  "dependencies": ["@solidh/core", "clsx"],
+  "dependencies": ["@solidai/core", "clsx"],
   "registryDependencies": [
-    "@solidh/trace",
-    "@solidh/button",
-    "@solidh/cn",
-    "@solidh/tokens"
+    "@solidai/trace",
+    "@solidai/button",
+    "@solidai/cn",
+    "@solidai/tokens"
   ],
   "files": [
     {

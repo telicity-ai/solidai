@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Hide optional content behind a trigger that readers can open or close with Enter or Space.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/collapsible.tsx",

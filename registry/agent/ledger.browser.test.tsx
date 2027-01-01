@@ -1,5 +1,5 @@
 import "../../demo.css"
-import type { LedgerEntry, Run } from "@solidh/core"
+import type { LedgerEntry, Run } from "@solidai/core"
 import { render } from "@solidjs/web"
 import axe from "axe-core"
 import { createSignal, type Element, flush } from "solid-js"

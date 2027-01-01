@@ -2,12 +2,12 @@
   "name": "checkpoint",
   "type": "registry:component",
   "description": "Mark a point in an agent run and offer a restore action so the user can return to that checkpoint.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/icon",
-    "@solidh/tokens"
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/icon",
+    "@solidai/tokens"
   ],
   "files": [
     {

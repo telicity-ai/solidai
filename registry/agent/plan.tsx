@@ -1,4 +1,4 @@
-import type { Step } from "@solidh/core"
+import type { Step } from "@solidai/core"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { omit } from "solid-js"

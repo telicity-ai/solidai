@@ -31,7 +31,7 @@ function quickstart(sdk, title) {
   const sections = [
     [
       title,
-      "From the solidh checkout with Node 24 and OPENAI_API_KEY in the server environment, run this to create a temporary app. Open the printed URL. Ask “What time?” and approve the clock read. Ask again and deny it. Request a long story and press Stop while it streams.",
+      "From the solidai checkout with Node 24 and OPENAI_API_KEY in the server environment, run this to create a temporary app. Open the printed URL. Ask “What time?” and approve the clock read. Ask again and deny it. Request a long story and press Stop while it streams.",
       "npx -y pnpm@12.31.0 example:" + sdk,
       "sh",
     ],
@@ -59,7 +59,7 @@ function quickstart(sdk, title) {
         "echo '@import \"tailwindcss\";' > src/app.css",
         "npm install",
         "npx shadcn@4.24.1 add " +
-          chatItems.map((name) => "@solidh/" + name).join(" ") +
+          chatItems.map((name) => "@solidai/" + name).join(" ") +
           " -y",
       ].join("\n"),
       "sh",
@@ -89,20 +89,20 @@ function quickstart(sdk, title) {
     ...rest,
   ])
 }
-const install = (name) => "npx shadcn@4.24.1 add @solidh/" + name
+const install = (name) => "npx shadcn@4.24.1 add @solidai/" + name
 const config = JSON.stringify(
-  { registries: { "@solidh": homepage + "/r/{name}.json" } },
+  { registries: { "@solidai": homepage + "/r/{name}.json" } },
   null,
   2,
 )
 const notice =
-  "The @solidh npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
+  "The @solidai npm packages are unpublished. Components with package dependencies and SDK examples need a local package registry."
 const mcp = "npx shadcn@4.24.1 mcp init --client claude"
 const questions = [
-  ["Does solidh work with Solid 1?", "No. Use solid-js 2 and @solidjs/web 2."],
+  ["Does solidai work with Solid 1?", "No. Use solid-js 2 and @solidjs/web 2."],
   [
     "How does it differ from shadcn/ui and AI Elements for React?",
-    "Those are React components. solidh is written for Solid 2 and needs no React runtime. The same shadcn CLI copies its source into your project.",
+    "Those are React components. solidai is written for Solid 2 and needs no React runtime. The same shadcn CLI copies its source into your project.",
   ],
   [
     "Which SDKs can I use?",
@@ -110,11 +110,11 @@ const questions = [
   ],
   [
     "Do I install a package or copy source?",
-    "The registry supplies editable components and blocks. Shared types, primitives, Markdown and SDK adapters live in separate @solidh packages that are still unpublished.",
+    "The registry supplies editable components and blocks. Shared types, primitives, Markdown and SDK adapters live in separate @solidai packages that are still unpublished.",
   ],
   [
     "How can a coding agent install a component?",
-    "Add @solidh to components.json, then run the command below to connect the shadcn MCP server to Claude Code. For another agent, replace claude with codex, cursor, vscode or opencode. Then ask it to add @solidh/code-block.",
+    "Add @solidai to components.json, then run the command below to connect the shadcn MCP server to Claude Code. For another agent, replace claude with codex, cursor, vscode or opencode. Then ask it to add @solidai/code-block.",
   ],
 ]
 const docs = [
@@ -141,8 +141,8 @@ const docs = [
     "Quick starts",
     "Choose one SDK. Both examples use a local registry for unpublished packages. Clone the repository and install its dependencies once.",
     [
-      "git clone https://github.com/telicity-ai/solidh.git",
-      "cd solidh",
+      "git clone https://github.com/telicity-ai/solidai.git",
+      "cd solidai",
       "npx -y pnpm@12.31.0 install --frozen-lockfile",
     ].join("\n"),
     "sh",

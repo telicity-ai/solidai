@@ -1,4 +1,4 @@
-import { isSettled, type StepState } from "@solidh/core"
+import { isSettled, type StepState } from "@solidai/core"
 import { createMemo, createSignal, For, omit, onSettled, Show } from "solid-js"
 import {
   TraceContent,

@@ -1,13 +1,13 @@
-# Six npm packages
+# npm 패키지 여섯 개
 
 | 패키지 | 하는 일 | peer | 의존 | 참고 코드 | 난이도 |
 |---|---|---|---|---|---|
-| [`@solidh/core`](#solidhcore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
-| [`@solidh/ai-sdk`](#solidhai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
-| [`@solidh/tanstack-ai`](#solidhtanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
-| [`@solidh/ag-ui`](#solidhag-ui) | Folds AG-UI 1.0 events into steps | none | `core` | none | medium |
-| [`@solidh/markdown`](#solidhmarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
-| [`@solidh/primitives`](#solidhprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
+| [`@solidai/core`](#solidaicore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
+| [`@solidai/ai-sdk`](#solidaiai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
+| [`@solidai/tanstack-ai`](#solidaitanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
+| [`@solidai/ag-ui`](#solidaiag-ui) | AG-UI 1.0 이벤트를 단계로 접음 | 없음 | `core` | 없음 | 중간 |
+| [`@solidai/markdown`](#solidaimarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
+| [`@solidai/primitives`](#solidaiprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
 
 참고 코드는 [reference/src](reference/src)에 있고 시험을 통과했다. 그대로 옮긴 뒤 아래 "더 할 일"을 채운다. 옮길 때는 시험도 같이 옮긴다.
 
@@ -15,7 +15,7 @@
 
 ---
 
-## @solidh/core
+## @solidai/core
 
 Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야 한다.
 
@@ -72,12 +72,12 @@ Solid도 DOM도 모르는 패키지다. 서버 코드에서도 쓸 수 있어야
 
 ---
 
-## @solidh/ai-sdk
+## @solidai/ai-sdk
 
 `ai`의 `AbstractChat`에 Solid 2용 상태를 붙인다. 전송, 스트리밍 해석, 도구 실행은 `ai`가 한다.
 
 ```tsx
-import { createChat, toSteps } from "@solidh/ai-sdk"
+import { createChat, toSteps } from "@solidai/ai-sdk"
 import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 
 const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses })
@@ -144,9 +144,9 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ---
 
-## @solidh/tanstack-ai
+## @solidai/tanstack-ai
 
-`@tanstack/ai-client`의 `ChatClient`를 Solid 2에 붙인다. 공개 이름은 `@solidh/ai-sdk`와 최대한 같게 해서 import만 바꾸면 되게 한다.
+`@tanstack/ai-client`의 `ChatClient`를 Solid 2에 붙인다. 공개 이름은 `@solidai/ai-sdk`와 최대한 같게 해서 import만 바꾸면 되게 한다.
 
 `createChat(options)`가 돌려주는 값: `messages`, `status()`, `error()`, `queue()`, `removeQueued(id)`, `sendMessage`, `stop`, `respond(id, approved)`, `blocked()`, 원본 `client`.
 
@@ -183,27 +183,31 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 
 ---
 
-## @solidh/ag-ui
+## @solidai/ag-ui
 
-A pure reducer that folds an AG-UI 1.0 event stream into the six step states. Transport and a Solid binding are not included yet.
+AG-UI 1.0 이벤트 흐름을 여섯 단계 상태로 접는 순수 리듀서다. 전송(SSE 해석, `RunAgentInput` 보내기)과 Solid 연결은 아직 없다.
 
 ```ts
-import { createView } from "@solidh/ag-ui"
+import { createView } from "@solidai/ag-ui"
 
 const view = createView()
 for (const event of events) view.apply(event)
 const { run, steps, messages } = view.snapshot()
 ```
 
-- Text collects into `messages`, not steps. Tool calls, reasoning, and subagents are steps.
-- Approval arrives as a `RUN_FINISHED` interrupt outcome. The step becomes `waiting` and `request.id` is the interrupt id. `respond(id, approved, reason?)` returns the entry to put in the next `RunAgentInput.resume`, or `undefined` for an unknown id, an already-answered interrupt, or a finished run. The payload `{approved, reason}` is this adapter's convention.
-- If approved while another interrupt remains, the step is `queued`. It returns to `running` on the next `RUN_STARTED`.
-- `RUN_ERROR` makes the run `failed` and open steps `stopped`. `usage` is summed into core `TokenUsage`.
-- `CUSTOM` is not rendered. It is only forwarded through `onCustom(name, value)`.
+- 글은 단계가 아니라 `messages`에 모은다. 도구 호출, 추론, 하위 에이전트가 단계다.
+- 하위 에이전트의 단계는 `subagent:<subagentRunId>` 단계의 `steps`에 들어간다. 하위 에이전트의 글은 `messages`에 넣지 않는다.
+- `MESSAGES_SNAPSHOT`은 같은 id의 메시지를 바꾸고 처음 보는 메시지를 뒤에 붙인다. 스냅샷의 도구 호출로 단계를 만들지는 않는다.
+- `STATE_DELTA`는 적용하지 않는다. `state`는 `STATE_SNAPSHOT`이 올 때만 바뀐다.
+- 승인은 `RUN_FINISHED`의 interrupt 결과로 온다. 단계는 `waiting`이 되고 `request.id`가 interrupt id다. `respond(id, approved, reason?)`는 다음 `RunAgentInput.resume`에 넣을 항목 하나를 돌려준다. 모르는 id, 이미 답한 interrupt, 끝난 실행이면 `undefined`다. `{approved, reason}` 형식은 이 어댑터의 약속이다.
+- 답할 interrupt가 남아 있는 동안 승인한 단계는 `queued`이고, 다음 `RUN_STARTED`에서 `running`이 된다. 거절한 호출은 결과가 와도 `stopped`다.
+- 성공한 `RUN_FINISHED`에 `pendingToolCallIds`가 없으면 이 실행에서 결과가 없는 호출을 모두 진행 중으로 본다.
+- `RUN_ERROR`는 실행을 `failed`로, 열린 단계와 메시지를 `stopped`로 만든다. `usage`는 core의 `TokenUsage`로 더한다.
+- `CUSTOM`은 그리지 않고 `onCustom(name, value)`로만 넘긴다.
 
 ---
 
-## @solidh/markdown
+## @solidai/markdown
 
 글이 들어오는 동안 마크다운을 그린다. 스타일은 없다. 레지스트리의 Stream Text가 감싸서 모양을 준다.
 
@@ -227,7 +231,7 @@ const { run, steps, messages } = view.snapshot()
 
 ---
 
-## @solidh/primitives
+## @solidai/primitives
 
 `@shadcn/react` 0.3.1(MIT)의 `message-scroller`와 `questionnaire`를 Solid 2로 옮긴다. React 코드를 줄마다 옮기지 말고 **동작을 옮긴다.** 원본은 `npm pack @shadcn/react@0.3.1`로 받아 `dist/*/index.js`(각 약 20KB)와 타입 선언을 본다. 문서는 ui.shadcn.com의 Message Scroller와 Questionnaire 페이지다. 파일 머리에 출처를, 패키지에 MIT 고지를 넣는다.
 

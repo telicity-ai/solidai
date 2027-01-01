@@ -1,5 +1,5 @@
 // biome-ignore-all lint/a11y/noNoninteractiveTabindex: Scrollable regions need keyboard access even when they contain only text.
-import type { DiffHunk } from "@solidh/core"
+import type { DiffHunk } from "@solidai/core"
 import {
   createMemo,
   createSignal,

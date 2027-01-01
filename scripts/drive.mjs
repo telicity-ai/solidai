@@ -128,7 +128,11 @@ export async function drive(app, sdk, env, children, real, run) {
         assert.equal(log.match(/Reading clock/g)?.length, 1)
       }
       await send("time?")
-      await press(button("Deny"))
+      await press(
+        page
+          .locator("[data-slot=approval][data-state=waiting]")
+          .getByRole("button", { name: "Deny", exact: true }),
+      )
       await page.keyboard.press("Enter")
       await visible("Skipped")
       await page.locator("[data-slot=approval][data-state=stopped]").waitFor()

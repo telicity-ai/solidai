@@ -1,5 +1,5 @@
 // Example data
-import { isSettled } from "@solidh/core"
+import { isSettled } from "@solidai/core"
 import { createSignal } from "solid-js"
 import {
   createExampleMission,

@@ -2,11 +2,11 @@
   "name": "recap",
   "type": "registry:component",
   "description": "Catch up on completed, failed and stopped runs since a given time and see requests that still need an answer.",
-  "dependencies": ["clsx", "@solidh/core"],
+  "dependencies": ["clsx", "@solidai/core"],
   "registryDependencies": [
-    "@solidh/tokens",
-    "@solidh/cn",
-    "@solidh/state-icon"
+    "@solidai/tokens",
+    "@solidai/cn",
+    "@solidai/state-icon"
   ],
   "files": [
     {

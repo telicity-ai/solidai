@@ -6,17 +6,17 @@ const attr = (text) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;")
 const image = homepage + "/og.png"
-const alt = "solidh approval card and file diff for a staging migration"
-const repo = "https://github.com/telicity-ai/solidh"
+const alt = "solidai approval card and file diff for a staging migration"
+const repo = "https://github.com/telicity-ai/solidai"
 
 function structured(entry, url, title, description) {
   const graph = []
   if (url === homepage + "/") {
     graph.push(
-      { "@type": "WebSite", name: "solidh", url, description },
+      { "@type": "WebSite", name: "solidai", url, description },
       {
         "@type": "SoftwareSourceCode",
-        name: "solidh",
+        name: "solidai",
         url,
         description,
         codeRepository: repo,
@@ -31,7 +31,7 @@ function structured(entry, url, title, description) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          ["solidh", homepage + "/"],
+          ["solidai", homepage + "/"],
           [section, homepage + "/" + entry.section + "/"],
           [entry.title, url],
         ].map(([name, item], i) => ({
@@ -69,7 +69,7 @@ export function head({ title, description, url, md, entry }) {
     ...shared,
     url,
     type: entry ? "article" : "website",
-    site_name: "solidh",
+    site_name: "solidai",
     "image:width": "1200",
     "image:height": "630",
   }

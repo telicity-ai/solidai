@@ -2,8 +2,8 @@
   "name": "run-card",
   "type": "registry:component",
   "description": "Summarize a single agent run with its state, elapsed time and cost, with room for actions below the activity.",
-  "dependencies": ["@solidh/core", "clsx"],
-  "registryDependencies": ["@solidh/trace", "@solidh/cn", "@solidh/tokens"],
+  "dependencies": ["@solidai/core", "clsx"],
+  "registryDependencies": ["@solidai/trace", "@solidai/cn", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/run-card.tsx",

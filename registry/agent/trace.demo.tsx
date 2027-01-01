@@ -1,4 +1,4 @@
-import type { Step } from "@solidh/core"
+import type { Step } from "@solidai/core"
 import { createSignal, Show } from "solid-js"
 import {
   Trace,

@@ -1,7 +1,7 @@
 {
   "name": "theme",
   "type": "registry:style",
-  "description": "Apply the optional solidh light and dark palettes to base colors such as the page background, text and cards.",
+  "description": "Apply the optional solidai light and dark palettes to base colors such as the page background, text and cards.",
   "cssVars": {
     "light": {
       "background": "#ffffff",
@@ -66,5 +66,5 @@
       "color-destructive": "var(--destructive)"
     }
   },
-  "registryDependencies": ["@solidh/tokens"]
+  "registryDependencies": ["@solidai/tokens"]
 }

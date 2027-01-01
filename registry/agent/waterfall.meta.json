@@ -2,15 +2,15 @@
   "name": "waterfall",
   "type": "registry:component",
   "description": "Inspect nested spans on a time axis and find the step that spent the most time outside its children.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/tree",
-    "@solidh/state-icon",
-    "@solidh/icon",
-    "@solidh/cn",
-    "@solidh/tokens",
-    "@solidh/timeline",
-    "@solidh/now"
+    "@solidai/tree",
+    "@solidai/state-icon",
+    "@solidai/icon",
+    "@solidai/cn",
+    "@solidai/tokens",
+    "@solidai/timeline",
+    "@solidai/now"
   ],
   "files": [
     {

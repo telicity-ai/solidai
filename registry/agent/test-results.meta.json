@@ -2,13 +2,13 @@
   "name": "test-results",
   "type": "registry:component",
   "description": "Scan a test report by outcome and open an individual test case to investigate a failure.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/icon",
-    "@solidh/state-icon",
-    "@solidh/tokens"
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/icon",
+    "@solidai/state-icon",
+    "@solidai/tokens"
   ],
   "files": [
     {

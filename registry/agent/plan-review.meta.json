@@ -2,14 +2,14 @@
   "name": "plan-review",
   "type": "registry:component",
   "description": "Let people rename, reorder or remove steps in an agent’s proposed plan before starting or rejecting it.",
-  "dependencies": ["@solidh/core", "clsx", "lucide"],
+  "dependencies": ["@solidai/core", "clsx", "lucide"],
   "registryDependencies": [
-    "@solidh/plan",
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/reorder",
-    "@solidh/icon",
-    "@solidh/tokens"
+    "@solidai/plan",
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/reorder",
+    "@solidai/icon",
+    "@solidai/tokens"
   ],
   "files": [
     {

@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "description": "Present a modal dialog with a title, description and close button that returns focus to the trigger.",
   "dependencies": ["clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens"],
   "files": [{ "path": "registry/ui/dialog.tsx", "type": "registry:ui" }]
 }

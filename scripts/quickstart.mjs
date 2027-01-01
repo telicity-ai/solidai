@@ -11,7 +11,7 @@ await sandbox(
   async ({ base, url, install, run, env, children }) => {
     if (real === "registry") {
       console.log(
-        `Copy into .npmrc:\n@solidh:registry=${base}/\nRegistry URL for components.json:\n${url}/{name}.json`,
+        `Copy into .npmrc:\n@solidai:registry=${base}/\nRegistry URL for components.json:\n${url}/{name}.json`,
       )
       await new Promise(() => {})
     }

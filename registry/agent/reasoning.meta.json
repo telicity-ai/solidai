@@ -2,11 +2,11 @@
   "name": "reasoning",
   "type": "registry:component",
   "description": "Expand an agent’s reasoning text and see how long the step took from its start and end times.",
-  "dependencies": ["@solidh/core"],
+  "dependencies": ["@solidai/core"],
   "registryDependencies": [
-    "@solidh/trace",
-    "@solidh/stick-to-bottom",
-    "@solidh/tokens"
+    "@solidai/trace",
+    "@solidai/stick-to-bottom",
+    "@solidai/tokens"
   ],
   "files": [
     {

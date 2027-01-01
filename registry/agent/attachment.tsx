@@ -1,5 +1,5 @@
-import type { Attachment as FileInfo } from "@solidh/core"
-import { safeHref } from "@solidh/markdown"
+import type { Attachment as FileInfo } from "@solidai/core"
+import { safeHref } from "@solidai/markdown"
 import type { ComponentProps } from "@solidjs/web"
 import type { ClassValue } from "clsx"
 import { FileText, X } from "lucide"

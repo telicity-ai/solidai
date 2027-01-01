@@ -4,10 +4,10 @@
   "description": "Display a code snippet with a copy button, an optional file title and a hook for syntax highlighting.",
   "dependencies": ["lucide", "clsx"],
   "registryDependencies": [
-    "@solidh/cn",
-    "@solidh/button",
-    "@solidh/icon",
-    "@solidh/tokens"
+    "@solidai/cn",
+    "@solidai/button",
+    "@solidai/icon",
+    "@solidai/tokens"
   ],
   "files": [
     {

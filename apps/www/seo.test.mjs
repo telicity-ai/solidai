@@ -34,7 +34,7 @@ for (const item of items) {
   unique(registryDescriptions, item.description, 70, 160)
   assert.ok(full.includes(item.description), item.name)
   assert.ok(
-    full.includes("npx shadcn@4.24.1 add @solidh/" + item.name + "\n"),
+    full.includes("npx shadcn@4.24.1 add @solidai/" + item.name + "\n"),
     item.name,
   )
   assert.equal(
@@ -42,7 +42,7 @@ for (const item of items) {
     item.description,
   )
 }
-assert.match(index, /^# solidh\n\n> .+/)
+assert.match(index, /^# solidai\n\n> .+/)
 for (const fact of [
   "Solid 2 only",
   "Tailwind CSS",
@@ -51,7 +51,7 @@ for (const fact of [
   "MIT",
   notice,
   homepage + "/r/{name}.json",
-  "npx shadcn@4.24.1 add @solidh/code-block",
+  "npx shadcn@4.24.1 add @solidai/code-block",
   "npx shadcn@4.24.1 mcp init --client claude",
   "## Docs",
   "## Components",
@@ -153,11 +153,11 @@ for (const path of paths) {
   })
   const types = graph.map((node) => node["@type"])
   if (!path) {
-    assert.equal(title, "solidh · Agent UI components for Solid 2")
+    assert.equal(title, "solidai · Agent UI components for Solid 2")
     assert.deepEqual(types, ["WebSite", "SoftwareSourceCode"])
     assert.equal(
       graph[1].codeRepository,
-      "https://github.com/telicity-ai/solidh",
+      "https://github.com/telicity-ai/solidai",
     )
   } else if (entry) {
     const kind =
@@ -166,7 +166,7 @@ for (const path of paths) {
         : entry.section === "blocks"
           ? "block"
           : "component"
-    assert.equal(title, `${entry.title} ${kind} for Solid 2 · solidh`)
+    assert.equal(title, `${entry.title} ${kind} for Solid 2 · solidai`)
     assert.equal(
       description,
       items.find((i) => i.name === entry.name).description,
@@ -193,7 +193,7 @@ for (const path of paths) {
     for (const s of entry.sources)
       assert.ok(!full.includes(s.code.trim()), s.path)
   } else {
-    assert.match(title, /Solid 2 · solidh$/)
+    assert.match(title, /Solid 2 · solidai$/)
     if (path === "/docs") {
       assert.equal(
         one("article section:last-child h2").textContent,

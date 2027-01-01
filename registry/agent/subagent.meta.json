@@ -2,8 +2,8 @@
   "name": "subagent",
   "type": "registry:component",
   "description": "Show work delegated to another agent inside a step and let the reader open the child run for details.",
-  "dependencies": ["@solidh/core"],
-  "registryDependencies": ["@solidh/trace", "@solidh/tokens"],
+  "dependencies": ["@solidai/core"],
+  "registryDependencies": ["@solidai/trace", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/agent/subagent.tsx",

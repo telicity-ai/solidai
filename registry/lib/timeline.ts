@@ -1,4 +1,4 @@
-import { formatDuration, type Span, type StepState } from "@solidh/core"
+import { formatDuration, type Span, type StepState } from "@solidai/core"
 
 type Interval = { start: number; end: number }
 const elapsed = (a: number, b: number) => Math.min(Number.MAX_VALUE, b - a)

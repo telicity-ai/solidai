@@ -2,8 +2,8 @@
   "name": "message-scroller",
   "type": "registry:component",
   "description": "Follow a streaming reply until the reader scrolls up, preserve their place as history loads and offer a jump back to the end.",
-  "dependencies": ["clsx", "lucide", "@solidh/primitives"],
-  "registryDependencies": ["@solidh/cn", "@solidh/tokens", "@solidh/icon"],
+  "dependencies": ["clsx", "lucide", "@solidai/primitives"],
+  "registryDependencies": ["@solidai/cn", "@solidai/tokens", "@solidai/icon"],
   "files": [
     {
       "path": "registry/agent/message-scroller.tsx",

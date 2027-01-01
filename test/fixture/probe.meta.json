@@ -2,7 +2,7 @@
   "name": "probe",
   "type": "registry:lib",
   "description": "Installation fixture",
-  "dependencies": ["@solidh/core"],
-  "registryDependencies": ["@solidh/cn"],
+  "dependencies": ["@solidai/core"],
+  "registryDependencies": ["@solidai/cn"],
   "files": [{ "path": "test/fixture/probe.ts", "type": "registry:lib" }]
 }

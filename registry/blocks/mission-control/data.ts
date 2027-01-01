@@ -1,4 +1,4 @@
-import type { Question, Run, Span, StepState } from "@solidh/core"
+import type { Question, Run, Span, StepState } from "@solidai/core"
 import type { RequestCardData } from "~/registry/blocks/block-frame"
 
 export type MissionRequest = {

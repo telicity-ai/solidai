@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "description": "Let users toggle a labeled checkbox and show a partial selection when only some child options are checked.",
   "dependencies": ["lucide", "clsx", "@kobalte/core@2.1.2"],
-  "registryDependencies": ["@solidh/cn", "@solidh/icon", "@solidh/tokens"],
+  "registryDependencies": ["@solidai/cn", "@solidai/icon", "@solidai/tokens"],
   "files": [
     {
       "path": "registry/ui/checkbox.tsx",
