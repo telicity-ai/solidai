@@ -48,6 +48,7 @@ for (const fact of [
   "Tailwind CSS",
   "AI SDK",
   "TanStack AI",
+  "AG-UI",
   "MIT",
   notice,
   homepage + "/r/{name}.json",
@@ -209,6 +210,13 @@ for (const path of paths) {
         ),
       )
       assert.ok(doc.body.textContent.includes(notice))
+      assert.equal(one('aside a[href="#ag-ui"]').textContent, "AG-UI")
+      assert.ok(doc.body.textContent.includes("npm install @solidai/ag-ui"))
+      assert.ok(
+        doc.body.textContent.includes(
+          "for (const event of events) view.apply(event)",
+        ),
+      )
       assert.ok(index.includes(homepage + "/docs.md"))
     } else {
       assert.deepEqual(

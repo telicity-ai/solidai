@@ -194,15 +194,6 @@ importers:
       '@kobalte/core':
         specifier: 2.1.2
         version: 2.1.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
-      '@solidjs/router':
-        specifier: 2.0.1
-        version: 2.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
-      '@solidjs/vite-plugin':
-        specifier: 3.0.1
-        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
-      '@solidjs/web':
-        specifier: 2.0.6
-        version: 2.0.6(solid-js@2.0.6)
       '@solidai/ai-sdk':
         specifier: workspace:*
         version: link:packages/ai-sdk
@@ -218,6 +209,15 @@ importers:
       '@solidai/tanstack-ai':
         specifier: workspace:*
         version: link:packages/tanstack-ai
+      '@solidjs/router':
+        specifier: 2.0.1
+        version: 2.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
@@ -275,6 +275,12 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
+
+  packages/ag-ui:
+    dependencies:
+      '@solidai/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/ai-sdk:
     dependencies:

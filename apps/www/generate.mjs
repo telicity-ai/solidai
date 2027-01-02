@@ -105,8 +105,8 @@ const questions = [
     "Those are React components. solidai is written for Solid 2 and needs no React runtime. The same shadcn CLI copies its source into your project.",
   ],
   [
-    "Which SDKs can I use?",
-    "Adapters map AI SDK and TanStack AI messages to steps. You can also supply steps from your own backend.",
+    "Which integrations can I use?",
+    "Adapters map AI SDK and TanStack AI messages to steps. The AG-UI reducer turns protocol events into steps and messages. You can also supply steps from your own backend.",
   ],
   [
     "Do I install a package or copy source?",
@@ -139,7 +139,7 @@ const docs = [
   ],
   [
     "Quick starts",
-    "Choose one SDK. Both examples use a local registry for unpublished packages. Clone the repository and install its dependencies once.",
+    "Clone the repository and install its dependencies. The guides below use a local registry for unpublished packages.",
     [
       "git clone https://github.com/telicity-ai/solidai.git",
       "cd solidai",
@@ -149,6 +149,66 @@ const docs = [
   ],
   ...quickstart("ai-sdk", "AI SDK"),
   ...quickstart("tanstack-ai", "TanStack AI"),
+  [
+    "AG-UI",
+    "Reduce AG-UI 1.0 events into run state, tool steps and messages. With Node 24, start the local registry from the checkout set up above and leave it running.",
+    "npx -y pnpm@12.31.0 example:registry",
+    "sh",
+  ],
+  [
+    "AG-UI / Install",
+    "In a separate terminal, copy the printed @solidai:registry line into your project’s .npmrc, then install the adapter. For a new project, run npm init -y first.",
+    "npm install @solidai/ag-ui",
+    "sh",
+  ],
+  [
+    "AG-UI / example.mts",
+    "Save this as example.mts and run node example.mts with Node 24. The sample events produce a completed run, a completed tool step and an assistant message.",
+    `import { createView, type AgUiEvent } from "@solidai/ag-ui"
+
+const events: AgUiEvent[] = [
+  { type: "RUN_STARTED", threadId: "thread-1", runId: "run-1" },
+  {
+    type: "TOOL_CALL_START",
+    toolCallId: "call-1",
+    toolCallName: "readClock",
+  },
+  { type: "TOOL_CALL_ARGS", toolCallId: "call-1", delta: "{}" },
+  { type: "TOOL_CALL_END", toolCallId: "call-1" },
+  {
+    type: "TOOL_CALL_RESULT",
+    messageId: "tool-1",
+    toolCallId: "call-1",
+    content: "09:30 UTC",
+  },
+  {
+    type: "TEXT_MESSAGE_CHUNK",
+    messageId: "assistant-1",
+    role: "assistant",
+    delta: "It is 09:30 UTC.",
+  },
+  { type: "TEXT_MESSAGE_END", messageId: "assistant-1" },
+  { type: "RUN_FINISHED", threadId: "thread-1", runId: "run-1" },
+]
+
+const view = createView()
+for (const event of events) view.apply(event)
+
+const { run, steps, messages } = view.snapshot()
+console.log(run?.state, steps[0]?.title, steps[0]?.state)
+// done readClock done
+console.log(messages[0]?.text)
+// It is 09:30 UTC.`,
+    "ts",
+  ],
+  [
+    "AG-UI / Connect a stream",
+    "Use one view per conversation and call apply(event) as your transport receives each decoded AG-UI event. In Solid, store each snapshot in a signal, pass its steps to Trace and render its messages in your conversation. Your app owns the connection and sends RunAgentInput.",
+  ],
+  [
+    "AG-UI / Resume after approval",
+    "For a yes-or-no interrupt, use the waiting step’s request.id with view.respond(id, approved). Collect the returned entries and send them in RunAgentInput.resume after the run finishes with an interrupt and every open request has an answer. Validate the answers on the server.",
+  ],
   [
     "Six states",
     "queued — Ready to start. running — Work in progress. waiting — Your turn to answer. done — Finished. failed — An error occurred. stopped — Work was interrupted.",

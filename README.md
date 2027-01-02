@@ -33,7 +33,7 @@ npx shadcn@4.24.1 add @solidai/code-block
 | [docs/decisions.md](docs/decisions.md) | What is decided, why, and what is still open |
 | [docs/architecture.md](docs/architecture.md) | Repository, registry, tokens and tests |
 | [docs/solid-2.md](docs/solid-2.md) | Rules for writing Solid 2 code here |
-| [docs/packages.md](docs/packages.md) | The five npm packages |
+| [docs/packages.md](docs/packages.md) | The six npm packages |
 | [docs/components.md](docs/components.md) | 23 primitives, 37 components, 4 blocks |
 | [docs/roadmap.md](docs/roadmap.md) | Work packages, order and definition of done |
 | [docs/reference](docs/reference) | Code that was run and tested |
@@ -50,4 +50,4 @@ Use Node 24 and pnpm 12.31.0, then run `pnpm install`. If pnpm is not installed,
 - `pnpm test:install cn` installs that item's source into a temporary project. Use `probe` instead of `cn` to also test the local npm packages and path rewriting. Both need an internet connection to download other dependencies.
 - `*.browser.test.tsx` files run in Chromium and other `*.test.tsx` files run in jsdom. If a test should cause a warning, call `expectWarning(/WARNING_CODE/)` from `~/test/setup` once in that test.
 
-The five packages share one version number. During 0.x, the public API can change in a minor release.
+The six packages share one version number. During 0.x, the public API can change in a minor release.

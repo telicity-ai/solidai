@@ -1,10 +1,11 @@
-# npm 패키지 다섯 개
+# npm 패키지 여섯 개
 
 | 패키지 | 하는 일 | peer | 의존 | 참고 코드 | 난이도 |
 |---|---|---|---|---|---|
 | [`@solidai/core`](#solidaicore) | 공통 타입과 순수 함수 | 없음 | 없음 | `core.ts` | 낮음 |
 | [`@solidai/ai-sdk`](#solidaiai-sdk) | AI SDK를 Solid 2에 연결 | `solid-js ^2.0.6`, `ai ^7.1.21` | `core` | `ai-sdk.ts`, `ai-sdk-steps.ts` | 중간 |
 | [`@solidai/tanstack-ai`](#solidaitanstack-ai) | TanStack AI를 Solid 2에 연결 | `solid-js ^2.0.6`, `@tanstack/ai-client ^1.6.0` | `core` | `tanstack.ts`, `tanstack-steps.ts`, `clone.ts` | 중간 |
+| [`@solidai/ag-ui`](#solidaiag-ui) | AG-UI 1.0 이벤트를 단계로 접음 | 없음 | `core` | 없음 | 중간 |
 | [`@solidai/markdown`](#solidaimarkdown) | 스트리밍 마크다운을 안전하게 그림 | `solid-js`, `@solidjs/web ^2.0.6` | `marked ^18` | `markdown.tsx` | 중간 |
 | [`@solidai/primitives`](#solidaiprimitives) | 메시지 스크롤과 질문지의 동작 | `solid-js`, `@solidjs/web ^2.0.6` | 없음 | 없음 | 높음 |
 
@@ -179,6 +180,30 @@ const chat = createChat({ sendAutomaticallyWhen: lastAssistantMessageIsCompleteW
 - `chat()`에서 라우터로 실행한 하위 에이전트의 승인도 상위 `getInterrupts()`에 나타난다. 같은 `respond`로 답한다.
 - 승인 전송이 실패하고 요청이 `error`로 남으면 다시 답할 수 있다. 저장한 승인 대기를 다시 불러와 답하는 시험도 있다.
 - `threadId`가 바뀌면 다시 만든다. [예제와 측정 조건](../packages/tanstack-ai/README.md)을 참고한다.
+
+---
+
+## @solidai/ag-ui
+
+AG-UI 1.0 이벤트 흐름을 여섯 단계 상태로 접는 순수 리듀서다. 전송(SSE 해석, `RunAgentInput` 보내기)과 Solid 연결은 아직 없다.
+
+```ts
+import { createView } from "@solidai/ag-ui"
+
+const view = createView()
+for (const event of events) view.apply(event)
+const { run, steps, messages } = view.snapshot()
+```
+
+- 글은 단계가 아니라 `messages`에 모은다. 도구 호출, 추론, 하위 에이전트가 단계다.
+- 하위 에이전트의 단계는 `subagent:<subagentRunId>` 단계의 `steps`에 들어간다. 하위 에이전트의 글은 `messages`에 넣지 않는다.
+- `MESSAGES_SNAPSHOT`은 같은 id의 메시지를 바꾸고 처음 보는 메시지를 뒤에 붙인다. 스냅샷의 도구 호출로 단계를 만들지는 않는다.
+- `STATE_DELTA`는 적용하지 않는다. `state`는 `STATE_SNAPSHOT`이 올 때만 바뀐다.
+- 승인은 `RUN_FINISHED`의 interrupt 결과로 온다. 단계는 `waiting`이 되고 `request.id`가 interrupt id다. `respond(id, approved, reason?)`는 다음 `RunAgentInput.resume`에 넣을 항목 하나를 돌려준다. 모르는 id, 이미 답한 interrupt, 끝난 실행이면 `undefined`다. `{approved, reason}` 형식은 이 어댑터의 약속이다.
+- 답할 interrupt가 남아 있는 동안 승인한 단계는 `queued`이고, 다음 `RUN_STARTED`에서 `running`이 된다. 거절한 호출은 결과가 와도 `stopped`다.
+- 성공한 `RUN_FINISHED`에 `pendingToolCallIds`가 없으면 이 실행에서 결과가 없는 호출을 모두 진행 중으로 본다.
+- `RUN_ERROR`는 실행을 `failed`로, 열린 단계와 메시지를 `stopped`로 만든다. `usage`는 core의 `TokenUsage`로 더한다.
+- `CUSTOM`은 그리지 않고 `onCustom(name, value)`로만 넘긴다.
 
 ---
 

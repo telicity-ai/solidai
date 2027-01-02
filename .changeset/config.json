@@ -7,7 +7,8 @@
       "@solidai/markdown",
       "@solidai/primitives",
       "@solidai/ai-sdk",
-      "@solidai/tanstack-ai"
+      "@solidai/tanstack-ai",
+      "@solidai/ag-ui"
     ]
   ],
   "linked": [],
