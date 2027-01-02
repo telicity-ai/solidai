@@ -32,7 +32,7 @@ const guide = docs
 const intro =
   "Build agent interfaces in Solid 2 with editable chat, tool call and approval components from the solidai shadcn registry."
 const setup =
-  "Configure the solidai registry, add components to a Solid 2 project and connect a chat to AI SDK or TanStack AI."
+  "Configure the solidai registry, add components to a Solid 2 project and connect AI SDK, TanStack AI or AG-UI."
 const pages = [
   [
     "/",
@@ -135,7 +135,7 @@ writeFileSync(
 > ${intro}
 
 - Solid 2 only. Use solid-js 2, @solidjs/web 2 and Tailwind CSS.
-- The shadcn CLI copies editable source. Adapters support AI SDK and TanStack AI. You can also supply your own steps.
+- The shadcn CLI copies editable source. Adapters support AI SDK, TanStack AI and AG-UI. You can also supply your own steps.
 - ${notice}
 - License: MIT.
 - In components.json, set registries["@solidai"] to \`${homepage}/r/{name}.json\`.
